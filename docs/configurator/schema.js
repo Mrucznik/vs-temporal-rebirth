@@ -246,17 +246,17 @@ window.TR_SCHEMA = {
   "presets": [
     { "id": "Ghost", "icon": "Ghost", "tag": "Domyślny", "set": {},
       "text": "Duch w miejscu śmierci do jutra rana. Rytuał przy nim przywraca go na miejscu." },
-    { "id": "Rift", "icon": "Ghost", "tag": "Dla ekipy", "set": { "Time.Duration": "forever", "Ritual.Where": "Rift", "Ritual.ReviveAt": "Caster" },
+    { "id": "Rift", "icon": "Rift", "tag": "Dla ekipy", "set": { "Time.Duration": "forever", "Ritual.Where": "Rift", "Ritual.ReviveAt": "Caster" },
       "text": "Duch czeka, aż ktoś odprawi rytuał przy wyrwie." },
     { "id": "Drifter", "icon": "Zombie", "tag": "Zostajesz w grze", "set": { "OutOfLives": "Zombie", "Zombie.Look": "Drifter", "Place.Radius": 0, "Time.Duration": "0.5h", "Return.At": "Spawn", "Ritual.Where": "NearPlayer", "Ritual.ReviveAt": "InPlace", "Ritual.HealthCost": 2, "Ritual.SelfAtRift": true },
       "text": "Pół godziny jako dryfter: bez przedmiotów, rzuca kamieniami, inne dryftery go nie ruszają. Rytuał przy nim przywraca go na miejscu, a w wyrwie wraca sam za kawałek zdrowia." },
     { "id": "Exile", "icon": "Exile", "tag": "Przetrwaj daleko", "set": { "OutOfLives": "Player", "Place.At": "Fixed", "Place.Radius": 128, "Time.Duration": "24h", "Return.Lives": -1, "Return.DieAtEnd": true, "Ritual.Where": "Disabled" },
       "text": "24 godziny w odległym miejscu. Na koniec ginie i wraca z pełną pulą żyć." },
-    { "id": "Timeout", "icon": "Ban", "tag": "Przerwa", "set": { "OutOfLives": "Ban", "Time.Duration": "24h", "Ritual.Where": "Rift", "Ritual.ReviveAt": "Caster" },
+    { "id": "Timeout", "icon": "Timeout", "tag": "Przerwa", "set": { "OutOfLives": "Ban", "Time.Duration": "24h", "Ritual.Where": "Rift", "Ritual.ReviveAt": "Caster" },
       "text": "Ban na 24 godziny. Rytuał przy wyrwie go zdejmuje." },
-    { "id": "DontStarve", "icon": "Ghost", "tag": "Jak w Don't Starve", "set": { "Time.Duration": "forever", "Place.Radius": 0, "Ritual.Where": "Rift", "Ritual.ReviveAt": "InPlace", "Ritual.HealthCost": 2, "Ritual.SelfAtRift": true },
+    { "id": "DontStarve", "icon": "DontStarve", "tag": "Jak w Don't Starve", "set": { "Time.Duration": "forever", "Place.Radius": 0, "Ritual.Where": "Rift", "Ritual.ReviveAt": "InPlace", "Ritual.HealthCost": 2, "Ritual.SelfAtRift": true },
       "text": "Duch do skutku. Przy wyrwie wraca sam albo z pomocą żywego, za każdym razem tracąc kawałek zdrowia. Zębatka ofiarowana wyrwie je oddaje." },
-    { "id": "Hardcore", "icon": "Ban", "tag": "Bez litości", "set": { "OutOfLives": "Ban", "Time.Duration": "7d", "Ritual.Where": "Disabled" },
+    { "id": "Hardcore", "icon": "Hardcore", "tag": "Bez litości", "set": { "OutOfLives": "Ban", "Time.Duration": "7d", "Ritual.Where": "Disabled" },
       "text": "Ban na 7 dni, bez rytuału." }
   ]
 };

@@ -119,9 +119,11 @@ class Display:
 
 
 class Client:
-    def __init__(self, display):
+    def __init__(self, display, sink=None):
+        """sink: a sound output of its own (see Sink), so the game is recorded and never heard on the desktop."""
+        sound = [f"--env=PULSE_SINK={sink}"] if sink else []
         command = ["nice", "-n", "10", "dbus-run-session", "--", "flatpak", "run", "--filesystem=xdg-videos/Vintagestory:create",
-                   "--env=LP_NUM_THREADS=6", "at.vintagestory.VintageStory", "--dataPath", str(CLIENT), "--connect", f"127.0.0.1:{PORT}"]
+                   "--env=LP_NUM_THREADS=6", *sound, "at.vintagestory.VintageStory", "--dataPath", str(CLIENT), "--connect", f"127.0.0.1:{PORT}"]
         self.log = open(clip.OUT / "client.log", "w")
         if os.environ.get("TRT_GPU"):
             # The group that may use the GPU is not in this login yet; sg gives it to the client only.
@@ -284,10 +286,25 @@ LEVEL = math.pi + 0.06
 GROUND = math.pi + 0.45
 
 
-def film(d, path):
-    """Records the display in real time until stopped; for a client drawing at least 30 frames a second."""
-    return subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "x11grab", "-framerate", "30", "-video_size", f"{WIDTH}x{HEIGHT}", "-draw_mouse", "0",
-                             "-i", d.name, "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", str(path)],
+class Sink:
+    """A sound output that goes nowhere but to the recorder: the client plays into it, ffmpeg records its monitor."""
+    NAME = "trt_recording"
+
+    def __init__(self):
+        self.module = subprocess.run(["pactl", "load-module", "module-null-sink", f"sink_name={self.NAME}",
+                                      "sink_properties=device.description=trt-recording"], capture_output=True, text=True, check=True).stdout.strip()
+
+    def close(self):
+        subprocess.run(["pactl", "unload-module", self.module], capture_output=True)
+
+
+def film(d, path, sink=None):
+    """Records the display in real time until stopped; for a client drawing at least 30 frames a second. With a sink, its
+    sound too (both stamped with the wall clock, so they stay together)."""
+    sound = ["-thread_queue_size", "1024", "-f", "pulse", "-i", f"{sink}.monitor"] if sink else []
+    audio = ["-c:a", "aac", "-b:a", "160k"] if sink else []
+    return subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-thread_queue_size", "1024", "-f", "x11grab", "-framerate", "30", "-video_size", f"{WIDTH}x{HEIGHT}", "-draw_mouse", "0",
+                             "-i", d.name, *sound, "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", *audio, str(path)],
                             env=d.env, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 

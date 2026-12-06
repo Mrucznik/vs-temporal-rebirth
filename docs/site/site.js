@@ -37,9 +37,13 @@
     }
   }, { threshold: 0.35 });
 
+  const hasSound = (name) => (window.TR_SOUND || []).includes(name);
+
   function setClip(video, name) {
     if (video.dataset.clip === name) return;
     video.dataset.clip = name;
+    video.muted = true;
+    video.dispatchEvent(new Event("soundchange"));
     video.poster = "media/" + name + ".jpg";
     video.src = "media/" + name + ".mp4";
     if (video.dataset.visible && !reduced.matches) video.play().catch(() => {});
@@ -74,7 +78,22 @@
     const btn = el("button", { type: "button", class: "clip-btn", "aria-label": L.video.enlarge }, video, line,
       el("span", { class: "clip-zoom", "aria-hidden": "true" }, "⤢"));
     btn.addEventListener("click", () => openLightbox(video.dataset.clip, cap.innerHTML));
-    const fig = el("figure", { class: "clip " + cls }, btn, cap);
+    // Muted by default (browsers play nothing else by themselves); a few clips offer their sound.
+    const sound = el("button", { type: "button", class: "clip-sound" });
+    const showSound = () => {
+      sound.hidden = !hasSound(video.dataset.clip);
+      sound.textContent = video.muted ? "🔇" : "🔊";
+      sound.setAttribute("aria-label", video.muted ? L.video.soundOn : L.video.soundOff);
+      sound.setAttribute("aria-pressed", String(!video.muted));
+    };
+    sound.addEventListener("click", () => {
+      video.muted = !video.muted;
+      if (!video.muted) video.play().catch(() => {});
+      showSound();
+    });
+    video.addEventListener("soundchange", showSound);
+    showSound();
+    const fig = el("figure", { class: "clip " + cls }, el("div", { class: "clip-box" }, btn, sound), cap);
     fig.set = (n, c) => { setClip(video, n); cap.innerHTML = c || ""; };
     return fig;
   }
@@ -82,6 +101,8 @@
   function openLightbox(name, caption) {
     const d = $("lightbox"), v = $("lightboxVideo");
     v.dataset.clip = name;
+    // Opened with a click, so a clip with sound may play it.
+    v.muted = !hasSound(name);
     v.poster = "media/" + name + ".jpg";
     v.src = "media/" + name + ".mp4";
     $("lightboxCaption").innerHTML = caption;

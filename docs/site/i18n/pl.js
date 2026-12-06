@@ -37,7 +37,7 @@
       video: "Przyjaciel widzi ognik, bierze zębatkę do ręki i widzi echo. Odprawia rytuał, a gracz wraca do gry.",
       facts: ["7 gotowych presetów", "Obsługuje mod Downed"],
     },
-    video: { enlarge: "Powiększ film", close: "Zamknij", play: "Odtwórz", unsupported: "Twoja przeglądarka nie odtworzy tego filmu." },
+    video: { enlarge: "Powiększ film", close: "Zamknij", play: "Odtwórz", soundOn: "Włącz dźwięk", soundOff: "Wyłącz dźwięk", unsupported: "Twoja przeglądarka nie odtworzy tego filmu." },
 
     how: {
       title: "Jak to działa",

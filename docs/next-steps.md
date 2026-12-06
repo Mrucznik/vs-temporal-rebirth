@@ -144,7 +144,13 @@ ModDB gallery cuts under 2 MB (M1, M2-ghost, M2-exile, M2-ban, M3, M4, M5) are i
    hint, 7 presets, the drifter), new ModDB text (`docs/moddb-description.html`), GitHub release notes
    (`docs/release-1.0.md`), README for 1.0. A scenario starts a server with the whole file 0.6.1 wrote (`old061`).
    Recording scenes D1–D4 written in `shoot.py`, M2's drifter clip is now `M2-drifter`; not recorded yet.
-5. After the recordings: the page's videos (Drifter → D4, form Zombie → D1, DontStarve → M6; M2-zombie and W8 go).
+   Since then: the recording client draws no chat (except in clips about commands, `.recchat show`); scenes add short
+   timed captions (`c.caption`), laid over the page's videos per language and burnt into GIFs in English. The game's
+   sound goes to a sink of its own (`auto.Sink`) and is recorded; music is off. So every video on the page is recorded
+   again, not only M and D: W4–W7, W9–W11, W14–W16 too. After each clip the log says its sound peak (NO SOUND = the
+   flatpak did not take PULSE_SINK).
+5. After the recordings: the page's videos (Drifter → D4, form Zombie → D1, DontStarve → M6; M2-zombie and W8 go);
+   `docs/site/media.py` writes `docs/media/captions.js`; sound stays in M1, W16, M6, D4, D2 (button on the video).
 6. Release 1.0 in place of 0.6.1 (GitHub, ModDB, mruserv). mruserv runs 0.6.1 with an old config: watch the migration
    once on the real world.
 

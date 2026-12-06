@@ -22,6 +22,10 @@ CLIPS = {
 }
 
 
+# Clips whose sound says something (the ritual, a rift, a thrown stone); the page offers to turn it on. The rest are silent.
+SOUND = {"M1", "W16", "M6", "D4", "D2"}
+
+
 def find(root, name):
     for sub in ("modpage", "wiki"):
         for ext in (".mkv", ".mp4"):
@@ -41,14 +45,16 @@ def main():
             captions[name] = [{**c, "at": round(c["at"] - start, 2)} for c in json.loads(lines.read_text(encoding="utf8"))
                               if c["at"] + c["for"] > start and c["at"] - start < end]
         trim = ["-ss", str(start)] + (["-t", str(length)] if length else [])
-        subprocess.run(["ffmpeg", "-v", "error", "-y", *trim, "-i", str(src), "-an", "-vf", "scale=960:540:flags=lanczos,fps=30",
+        sound = ["-c:a", "aac", "-b:a", "96k", "-af", "loudnorm=I=-20:TP=-2"] if name in SOUND else ["-an"]
+        subprocess.run(["ffmpeg", "-v", "error", "-y", *trim, "-i", str(src), *sound, "-vf", "scale=960:540:flags=lanczos,fps=30",
                         "-c:v", "libx264", "-preset", "slow", "-crf", "28", "-pix_fmt", "yuv420p", "-profile:v", "high",
                         "-movflags", "+faststart", str(OUT / (name + ".mp4"))], check=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(poster), "-i", str(OUT / (name + ".mp4")), "-frames:v", "1",
                         "-q:v", "5", str(OUT / (name + ".jpg"))], check=True)
         print(name, (OUT / (name + ".mp4")).stat().st_size // 1024, "KB")
     (OUT / "captions.js").write_text("// Made by docs/site/media.py from the captions of the recordings.\nwindow.TR_CAPTIONS = "
-                                     + json.dumps(captions, ensure_ascii=False, indent=1) + ";\n", encoding="utf8")
+                                     + json.dumps(captions, ensure_ascii=False, indent=1) + ";\nwindow.TR_SOUND = "
+                                     + json.dumps(sorted(SOUND)) + ";\n", encoding="utf8")
     print("total", sum(p.stat().st_size for p in OUT.iterdir()) // 1024, "KB")
 
 

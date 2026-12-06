@@ -31,7 +31,7 @@
       video: "A friend sees a wisp, takes a gear in hand and sees the echo. They perform the ritual and the player is back.",
       facts: ["7 ready presets", "Works with the Downed mod"],
     },
-    video: { enlarge: "Enlarge video", close: "Close", play: "Play", unsupported: "Your browser cannot play this video." },
+    video: { enlarge: "Enlarge video", close: "Close", play: "Play", soundOn: "Turn the sound on", soundOff: "Turn the sound off", unsupported: "Your browser cannot play this video." },
 
     how: {
       title: "How it works",

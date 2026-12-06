@@ -13,7 +13,7 @@ import argparse, base64, contextlib, json, math, signal, sys, time
 from pathlib import Path
 
 import auto, clip
-from auto import GROUND, LEVEL, Client, Display, aim, close_dialogs, dismiss_intro, film, glide, join, log, restore_screen
+from auto import GROUND, LEVEL, Client, Display, Sink, aim, close_dialogs, dismiss_intro, film, glide, join, log, restore_screen
 from play import meadow, point
 from stage import AIR, GRASS, STONE, Camera, Failed, Stage, harness, use
 
@@ -177,7 +177,7 @@ class Ctx:
             self.finish(name, folder, file, trim)
 
     def film(self, file):
-        recorder = film(self.d, file)
+        recorder = film(self.d, file, Sink.NAME)
         self.started, self.captions = time.monotonic(), []
         return recorder
 
@@ -196,6 +196,9 @@ class Ctx:
         clip.OUT = out
         before = set(out.iterdir())
         ok = clip.report(file, name, trim=trim, captions=self.captions)
+        loud = clip.run("ffmpeg", "-hide_banner", "-i", file, "-map", "0:a:0?", "-af", "volumedetect", "-f", "null", "-").stderr
+        peak = next((float(l.split(":")[1].split()[0]) for l in loud.splitlines() if "max_volume" in l), None)
+        log(f"{name}: sound peak {peak} dB" if peak is not None and peak > -60 else f"{name}: NO SOUND in the recording")
         for f in [f for f in out.iterdir() if f not in before and f.name.startswith(name + "-")]:
             f.replace(out / (name + f.suffix))
         captions = out / f"{name}.captions.json"
@@ -996,7 +999,11 @@ def uninstall_recorder():
     settings = mods.parent / "clientsettings.json"
     if settings.exists():
         text = settings.read_text(encoding="utf8")
-        settings.write_text(text.replace('"showMinimapHud": false', '"showMinimapHud": true'), encoding="utf8")
+        settings.write_text(text.replace('"showMinimapHud": false', '"showMinimapHud": true').replace('"musicLevel": 0', f'"musicLevel": {MUSIC}'), encoding="utf8")
+
+
+# The music level of the client's own settings; no music in the clips, only the game's sounds.
+MUSIC = 20
 
 
 def install_mod():
@@ -1028,8 +1035,8 @@ def install_mod():
     settings = mods.parent / "clientsettings.json"
     if settings.exists():
         text = settings.read_text(encoding="utf8")
-        settings.write_text(text.replace('"showMinimapHud": true', '"showMinimapHud": false'), encoding="utf8")
-    log("recording helper installed, minimap off")
+        settings.write_text(text.replace('"showMinimapHud": true', '"showMinimapHud": false').replace(f'"musicLevel": {MUSIC}', '"musicLevel": 0'), encoding="utf8")
+    log("recording helper installed, minimap and music off")
 
 
 def main():
@@ -1057,13 +1064,14 @@ def main():
     if auto.others_running():
         sys.exit("another test server or test/run.py is running")
     signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))
-    stage = display = client = c = None
+    stage = display = client = c = sink = None
     code = 0
     try:
         display = Display(args.display, True)
         stage = Stage(False, mods)
         stage.do = lambda *a, **k: None
-        client = Client(display)
+        sink = Sink()
+        client = Client(display, Sink.NAME)
         join(stage, display)
         time.sleep(3)
         stage.w.console(f"/op {stage.camera.name}")
@@ -1105,7 +1113,7 @@ def main():
                 restore_screen(display, c.cleaned)
                 client.stop()
                 time.sleep(3)
-                client = Client(display)
+                client = Client(display, Sink.NAME)
                 join(stage, display)
                 time.sleep(3)
                 stage.camera = Camera(stage.w, stage.camera.name, True)
@@ -1124,6 +1132,8 @@ def main():
         if client:
             client.stop()
         uninstall_recorder()
+        if sink:
+            sink.close()
         if stage:
             stage.stop()
         for process in harness.RUNNING:

@@ -126,18 +126,23 @@ As of 2026-12-06, `main` has 0.10.0-dev.1 and branch `drifter` has 1.0.0-dev.1. 
 
 ## Next
 
-1. A second test session for what changed on 2026-11-25 (T12 rituals with aiming, motes and the end sound; the barrier at
-   the top, in a cave, near the edge and under the player; zone walls; T13 zombie swing; T14 Downed; T15 Don't Starve), on a
-   client; then one with two real players.
-2. The drifter on a client: see "Not verified".
-3. Media (re-recorded 2026-11-27: M1-M4, W1, W2, W4-W12, W14-W17, M5; site videos in `docs/media` rebuilt). Still to do:
-   M6 (DontStarve: a ghost back alone at a rift) is recorded but the spot is bad (terrain in the shot, the rift hardly seen):
-   pick an open spot and record again, then use it for the DontStarve preset on the site (now W15 stands in). GIFs over
-   2 MB (M3, M4) need short cuts for the ModDB gallery; in the description they can be linked from GitHub.
-   The mod's page uses videos, the GitHub wiki needs no GIFs. ModDB takes a YouTube trailer and YouTube embeds in the
-   description; gallery images at most 2 MB each (12). Decide ModDB media, then re-record what changed (barrier, rituals).
-4. Publish the configurator; new ModDB text and README.
-5. Release 1.0 in place of 0.6.1 (GitHub, ModDB, mruserv). Wiki pages Zombie, Presets and Settings-Guide `#zombie` follow the drifter.
+Done on 2026-12-06: the drifter is on `main`; the configurator is live on GitHub Pages
+(https://mrucznik.github.io/vs-temporal-rebirth/configurator/, linked from README and wiki); the wiki has no GIFs any more;
+ModDB gallery cuts under 2 MB (M1, M2-ghost, M2-exile, M2-ban, M3, M4, M5) are in `~/Videos/temporal-rebirth/moddb/`
+(made from the recordings, not in the repo; M3 only 360 px wide).
+
+1. A second test session on a client (plan as an artifact, agreed with the user): what changed on 2026-11-25 (T12 rituals
+   with aiming, motes and the end sound; the barrier at the top, in a cave, near the edge and under the player; zone walls;
+   T13 zombie swing; T14 Downed; T15 Don't Starve) and the drifter (see "Not verified"); then one with two real players.
+2. Fixes from those sessions.
+3. Media (plan as an artifact, agreed with the user). M2-zombie (the Drifter preset's video on the site) and W8 still show
+   the tinted zombie; M6 (DontStarve: a ghost back alone at a rift) needs an open spot; re-record what changed (barrier,
+   rituals); then new ModDB gallery cuts. ModDB takes a YouTube trailer and YouTube embeds in the description; gallery
+   images at most 2 MB each (12).
+4. The mod's page in English (`docs/site/i18n/en.js`; now Polish only), before 1.0: ModDB readers mostly read English.
+5. New ModDB text (`docs/moddb-description.html` is from 0.6.1) and README read through for 1.0.
+6. Release 1.0 in place of 0.6.1 (GitHub, ModDB, mruserv). mruserv runs 0.6.1 with an old config: watch the migration
+   once on the real world.
 
 ## Ideas (not decided)
 

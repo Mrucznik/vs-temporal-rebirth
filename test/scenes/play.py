@@ -4,9 +4,9 @@
 Prints what to do and when. --check plays the scenes without a client (a bot stands in), --list names them,
 --no-build skips the build. Never start this while test/run.py of someone else is running.
 """
-import argparse, os, shutil, subprocess, sys, time, zipfile
+import argparse, json, os, shutil, subprocess, sys, time, zipfile
 from pathlib import Path
-from stage import AIR, GLASS, GRASS, LAVA, LEAVES, STONE, WATER, Failed, Guide, Stage, harness, use
+from stage import AIR, GLASS, GRASS, LAVA, LEAVES, STONE, WATER, PORT, Failed, Guide, SceneControl, Stage, harness, use
 
 GEAR_USE = "hold right mouse on the ground block for 4 s"
 SCENES = {}
@@ -428,7 +428,7 @@ def t12(s):
     s.do("Come back, look at Funia's wisp (in the air, not at the ground) and hold right mouse until the ritual completes. Rising sound, rust motes gathering on her, a bar, an end sound, a flash.", "hold right mouse")
     s.stand_in(f"/rebirth revive {funia.name}")
     funia.until(mode="Survival", alive=True, timeout=60)
-    s.note(f"Funia is back; gears left with you: {cam.state()['gears']} (0 expected)")
+    s.verify("the gear was taken", cam.state()["gears"] == 0, f"{cam.state()['gears']} gears")
     s.do("Was the gear taken? Did Funia rise where her ghost was, turned towards you?")
     s.back(funia)
     funia = ghost_of(s, "Funia", dx=5, dz=-2, **here)
@@ -441,7 +441,7 @@ def t12(s):
     mira = ghost_of(s, "Mira", dx=5, dz=2, **here)
     s.wear(cam, gear)
     s.do("Both are ghosts again. Hold the gear at the ground between them: a chooser opens. Close it with Esc; the gear stays.", "key 1, hold right mouse at the ground, Esc")
-    s.note(f"gears after closing the chooser: {cam.state()['gears']} (1 expected)")
+    s.verify("the gear stays after closing the chooser", cam.state()["gears"] == 1, f"{cam.state()['gears']} gears")
     s.back(funia, mira)
     use(s.w, "Ghost", **{**here, "Ritual.CooldownHours": 2})
     funia = ghost_of(s, "Funia", dx=5, **{**here, "Ritual.CooldownHours": 2})
@@ -505,7 +505,8 @@ def t14(s):
     cam.kill()
     time.sleep(6)
     st = cam.state()
-    s.note(f"after the last death: mode {st['mode']}, form {st['form']}, lives {st['lives']}, alive {st['alive']}")
+    s.verify("a ghost after the last death", st["mode"] == "Spectator" and st["lives"] == 0 and st["alive"],
+             f"mode {st['mode']}, form {st['form']}, lives {st['lives']}, alive {st['alive']}")
     s.do("Are you a ghost (wisp, timer, leash)? Look around, then say you are done; the server stops after this.")
 
 
@@ -523,10 +524,10 @@ def t15(s):
     if s.check:
         s.w.trt(f"move {cam.name} 6 0 0")
     cam.until(mode="Survival", alive=True, timeout=120)
-    s.note(f"max health now {cam.state()['maxHealth']} (13 expected)")
+    s.verify("max health 13 after coming back alone", cam.state()["maxHealth"] == 13, cam.state()["maxHealth"])
     s.w.trt(f"wear {cam.name} game:gear-temporal")
     s.do("You stand at the rift with a gear. Its hint offers it to the rift (+2 health). Hold it: the bar is full again.", "key 1, hold right mouse")
-    s.note(f"max health now {cam.state()['maxHealth']} (15 expected)")
+    s.verify("max health 15 after the gear was offered", cam.state()["maxHealth"] == 15, cam.state()["maxHealth"])
     s.put(funia, 4, 0)
     s.lose(funia)
     s.w.trt(f"riftnear {cam.name} 4 1 0 3")
@@ -534,18 +535,20 @@ def t15(s):
          "back. Hold the right button without a gear until she rises.", "key 2, hold right mouse")
     s.stand_in(f"/rebirth revive {funia.name}")
     funia.until(mode="Survival", alive=True, timeout=60)
-    s.note(f"Funia max health {funia.state()['maxHealth']} (13 expected); your gears unchanged")
+    s.verify("Funia came back with max health 13", funia.state()["maxHealth"] == 13, funia.state()["maxHealth"])
     s.w.trt("clearrifts")
     use(s.w, "Drifter", **{"Time.Duration": "24h"})
     s.lose(cam, "Survival")
     s.age_revive()
+    health = cam.state()["maxHealth"]
     s.w.trt(f"riftnear {cam.name} 5 1 0 3")
     s.do("You are a drifter. A rift opened 5 blocks east. Walk into it and stand there: a bar fills, then you come back in "
          "your own body with 2 health less.", "walk east, stay in the rift")
     if s.check:
         s.w.trt(f"move {cam.name} 5 0 0")
     cam.until(form=None, mode="Survival", alive=True, timeout=120)
-    s.note(f"max health now {cam.state()['maxHealth']}")
+    s.verify("back in your own body, 2 max health less", cam.state()["form"] is None and cam.state()["maxHealth"] == health - 2,
+             f"form {cam.state()['form']}, max health {cam.state()['maxHealth']} (was {health})")
     s.w.trt("clearrifts")
 
 
@@ -564,11 +567,17 @@ def t16(s):
     s.do("Camera height: your eyes are at a player's 1.7 blocks over a body about 1.35 high. Keep it, or lower the eyes and "
          "the collision box to the drifter? Say which.")
     s.do("Sneak, standing and walking: the drifter crawls.", "hold Shift, then Shift+W")
+    s.verify("you are a drifter", cam.state()["form"] == "Drifter", cam.state()["form"])
+    thrown = s.w.trt(f"stones {cam.name}")["total"]
     s.do("Finn stands 7 blocks east. Empty hand, hold the right button about 0.7 s: the arm swings, the stone flies where you "
          "look and hits him. Try again at once (nothing before 3 s), then running, up and down. Stones vanish after landing.",
          "key 2, hold right mouse, W, look up/down")
+    s.verify("stones were thrown", s.check or s.w.trt(f"stones {cam.name}")["total"] > thrown,
+             s.w.trt(f"stones {cam.name}")["total"] - thrown)
+    health = cam.state()["health"]
     s.do("Temporal stability is at zero on your screen: the glitches, fog and sounds; the gear meter in the corner at zero; "
          "your health does not drop.", "look around for a minute")
+    s.verify("instability took no health", cam.state()["health"] >= health, f"{health} -> {cam.state()['health']}")
     s.do("The timer at the top says 'Drifter: back to life in ...'.")
     s.time("23:00")
     for dx, dz in ((6, 3), (8, -3), (10, 0)):
@@ -578,6 +587,7 @@ def t16(s):
     s.time("12:00")
     s.w.console(f"/rebirth revive {cam.name}")
     cam.until(form=None, mode="Survival", alive=True, timeout=20)
+    s.verify("back to life, no form left", cam.state()["form"] is None)
     s.do("Back to life: your own body again (skin, hair, clothes), stability on screen back to normal.", "F5")
     funia = zombie_of(s, "Funia", dx=4)
     s.do("Funia is a drifter 4 blocks east: look at her close up, standing still.", "F5 if you like")
@@ -716,12 +726,68 @@ def others_running():
     return False
 
 
+STEPS = Path(os.environ["TRT_WORK"]) / "steps.json"
+
+
+def launch_client():
+    """The test client on this desktop, already connecting; the tester only has to play. TRT_DISPLAY=7 puts it on a
+    display of test/scenes/gpu-display.sh instead (for trying the session without a person)."""
+    if os.environ.get("TRT_DISPLAY"):
+        import auto
+        return auto.Client(auto.Display(int(os.environ["TRT_DISPLAY"]), True)).proc
+    log = open(Path(os.environ["TRT_WORK"]) / "client.log", "w")
+    # Its own session bus: without one (a terminal outside the desktop, an agent) flatpak finds no document portal.
+    return subprocess.Popen(["dbus-run-session", "--", "flatpak", "run", "at.vintagestory.VintageStory", "--dataPath", str(CLIENT), "--connect", f"127.0.0.1:{PORT}"],
+                            stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+
+
+def stop_client(client):
+    if client and client.poll() is None:
+        import signal
+        try:
+            os.killpg(client.pid, signal.SIGTERM)
+            client.wait(15)
+        except Exception:
+            pass
+
+
+def tail(path, lines=300):
+    try:
+        return "\n".join(Path(path).read_text(encoding="utf8", errors="replace").splitlines()[-lines:]) + "\n"
+    except OSError as e:
+        return f"({e})\n"
+
+
+def reporter(stage_of):
+    """What goes into a report folder besides the tester's words: the screenshot, everyone's state, the config, the logs."""
+    def report(folder, reply):
+        stage = stage_of()
+        shot = Path(reply.get("Shot") or "")
+        if shot.name and shot.exists():
+            shutil.move(str(shot), folder / "screen.png")
+        state = {"reply": reply, "time": time.strftime("%H:%M:%S")}
+        if stage:
+            people = [stage.camera, *stage.bots.values()] if stage.camera else list(stage.bots.values())
+            state["people"] = {who.name: who.state() for who in people}
+            state["registry"] = stage.w.trt("registry")
+            if stage.w.config_path.exists():
+                (folder / "config.json").write_text(stage.w.config_path.read_text(encoding="utf8"), encoding="utf8")
+            (folder / "server.log").write_text(tail(stage.w.dir / "server.log"), encoding="utf8")
+        (folder / "state.json").write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf8")
+        (folder / "client.log").write_text(tail(CLIENT / "Logs/client-main.log"), encoding="utf8")
+        print(f"       report saved in {folder}", flush=True)
+    return report
+
+
 def main():
     options = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     options.add_argument("names", nargs="*")
     options.add_argument("--check", action="store_true")
     options.add_argument("--list", action="store_true")
     options.add_argument("--no-build", action="store_true")
+    options.add_argument("--session", action="store_true",
+                         help="a manual session: check the scenes first, then start the client here and keep it connected")
+    options.add_argument("--from", dest="start", default="", help="resume at a scene or a step: T16 or T16.3")
     args = options.parse_args()
     if args.list or not args.names:
         for name, (_, about, mods) in SCENES.items():
@@ -730,18 +796,32 @@ def main():
     unknown = [n for n in args.names if n not in SCENES]
     if unknown:
         sys.exit("no such scene: " + ", ".join(unknown))
+    start_scene, _, start_step = args.start.partition(".")
+    if start_scene and start_scene not in args.names:
+        sys.exit(f"--from {args.start}: {start_scene} is not among the scenes")
+    names = args.names[args.names.index(start_scene):] if start_scene else args.names
     if others_running():
         sys.exit("a test server or test/run.py is already running; not starting another one")
     if not args.no_build:
         harness.build()
-    guide = None
+    if args.session and not args.check:
+        print("Checking the scenes without a client first…", flush=True)
+        checked = subprocess.run([sys.executable, __file__, "--check", "--no-build", *names])
+        if checked.returncode:
+            sys.exit("a scene fails without a client; fix it before the session")
+    guide, client = None, None
     if not args.check:
         install_guide()
         guide = Guide(CLIENT / "guide", REPO / "docs/sessions" / time.strftime("%Y-%m-%d") / "notes.md")
         print(f"Test guide installed in the client; notes go to {guide.notes}", flush=True)
-    stage, failed = None, []
+    counts = json.loads(STEPS.read_text(encoding="utf8")) if STEPS.exists() else {}
+    stage, failed, step_counts = None, [], {}
+    if guide:
+        guide.on_report = reporter(lambda: stage)
     try:
-        for name in args.names:
+        index = 0
+        while index < len(names):
+            name = names[index]
             if args.check and others_running():
                 print("stopping: other test servers were started")
                 break
@@ -749,12 +829,17 @@ def main():
             if stage is None or stage.mods != mods:
                 if stage:
                     stage.stop()
+                stop_client(client)
                 stage = Stage(args.check, mods)
-                stage.guide = guide
+                stage.guide, stage.counts = guide, step_counts
+                if args.session and not args.check:
+                    client = launch_client()
                 stage.wait_for_camera()
             print(f"\n=== {name}: {about} ===", flush=True)
             stage.number, stage.scene, stage.about = 0, name, about
+            stage.resume_at = int(start_step) if name == start_scene and start_step.isdigit() else 0
             if guide:
+                guide.progress = {"sceneIndex": index + 1, "sceneCount": len(names), "total": counts.get(name, 0)}
                 guide.show(scene=name, about=about, number=0, kind="wait")
             began = time.monotonic()
             try:
@@ -762,15 +847,32 @@ def main():
                 stage.put(stage.camera, 0, 0)
                 play(stage)
                 print(f"=== {name} done in {time.monotonic() - began:.0f} s ===", flush=True)
+            except SceneControl as e:
+                print(f"=== {name}: {e.kind} asked by the tester ===", flush=True)
+                if e.kind == "redo":
+                    stage.resume_at = 0
+                    continue
             except Failed as e:
                 failed.append(name)
                 print(f"=== {name} FAILED: {e} ===", flush=True)
+                if guide:
+                    guide.auto(name, f"the scene stopped: {e}")
+            index += 1
+        if args.check:
+            STEPS.write_text(json.dumps({**counts, **step_counts}), encoding="utf8")
     finally:
         if stage and not args.check:
             # Whoever plays should see the end of the last step before the server goes away.
             if guide:
-                done = guide.show(scene="", about="", number=0, kind="do", text="All scenes done. F9 stops the server.")
-                guide.wait(done, "\nAll scenes done. [Enter or F9 stops the server] ")
+                guide.handle_reports()
+                guide.progress = {}
+                done = guide.show(scene="", about="", number=0, kind="do", text="All scenes done. End stops the server.")
+                try:
+                    guide.wait(done, "\nAll scenes done. [Enter or End stops the server] ")
+                except SceneControl:
+                    pass
+                guide.handle_reports()
+                guide.summary()
             else:
                 try:
                     input("\nAll scenes done. [Enter stops the server] ")
@@ -778,6 +880,7 @@ def main():
                     pass
         if stage:
             stage.stop()
+        stop_client(client)
         harness.kill_everything()
     return 1 if failed else 0
 

@@ -13,7 +13,7 @@
 |---|---|
 | `bots/` | players without graphics: join, chat, respawn, leave |
 | `helper/` | server mod for tests only: reads state, uses gears, adds rifts, deals damage, moves clocks |
-| `guide/` | client mod for manual sessions (`scenes/play.py` installs it): the current step in the top left corner of the game; End, F9 or `.d` in chat = done; `.ok`, `.bug <text>`, `.idea <text>`, `.n <text>` go to `docs/sessions/<date>/notes.md`. Talks to play.py through files in the client's `guide/` folder, so the server never knows. F9 sent by xdotool does not reach the game; End and `.d` do |
+| `guide/` | client mod for manual sessions (`scenes/play.py` installs it): the current step, progress and the server's own checks (✓/✗) in the top left corner of the game. End (or `.d`) = done, Home = report a problem (screenshot + a few words), F10 hides it; `.ok`, `.bug`, `.idea <text>`, `.n <text>`, `.skip` (next scene), `.redo` (scene again). Talks to play.py through files in the client's `guide/` folder, so the server never knows. F9 sent by xdotool does not reach the game |
 | `harness.py` | starts servers and bots, waits for what should happen |
 | `steps.py` | steps the scenarios share: waiting for a phase, setting up a ghost or a zone, changing settings |
 | `scenarios/<mechanic>.py` | one file per mechanic: `lives`, `forms`, `places`, `returns`, `rituals`, `bans`, `config`, `downed` |
@@ -27,6 +27,12 @@ waits until they arrive; fixed waits fail at random under load.
 `@known_bug(text, failure)` expects the test to fail with `failure`. When the bug is fixed the run reports `FIXED`: remove the mark.
 
 - `node test/configurator/ui.mjs file://$PWD/docs/configurator/index.html <out dir>` — drives the page in headless Chrome, screenshots included.
+
+Manual session: `test/scenes/play.py --session T12 T3 T4 T13 T15 T16 T14` checks the scenes without a client, then starts the
+test client on this desktop and reconnects it whenever a scene needs another server. `--from T16.3` resumes there. Notes go to
+`docs/sessions/<date>/notes.md`, each report to a folder beside it (screenshot, everyone's state, config, both logs), a summary
+at the end. `TRT_DISPLAY=7` puts the client on a display of `scenes/gpu-display.sh` (to try a session without a person). The
+helper marks the character of a real client as made, so a fresh world opens no character dialog.
 
 Not covered: anything drawn on a client (timer, wisp, echo, leash, dialogs) and real item input. Bots do not move on their own.
 

@@ -33,25 +33,39 @@ class Camera(Bot):
             super().respawn()
 
 
-class Guide:
-    """The in-game box of test/guide: the step goes to guide/step.json in the client's data folder, F9 and the chat notes
-    come back in guide/replies.jsonl. Notes are appended to docs/sessions/<date>/notes.md as they arrive."""
 
-    LABELS = {"ok": "OK", "bug": "BŁĄD", "idea": "POMYSŁ", "note": "UWAGA"}
+class SceneControl(Exception):
+    """The tester asked to leave the scene (.skip) or start it again (.redo)."""
+
+    def __init__(self, kind):
+        super().__init__(kind)
+        self.kind = kind
+
+
+class Guide:
+    """The in-game box of test/guide: the step goes to guide/step.json in the client's data folder; End, Home and the chat
+    commands come back in guide/replies.jsonl. Notes are appended to docs/sessions/<date>/notes.md as they arrive; a
+    report (Home, .bug) gets its own folder there with the screenshot, the state of everyone, the config and both logs."""
+
+    LABELS = {"ok": "OK", "bug": "BŁĄD", "idea": "POMYSŁ", "note": "UWAGA", "auto": "AUTO ✗"}
 
     def __init__(self, folder, notes):
         self.dir, self.notes = Path(folder), Path(notes)
-        self.dir.mkdir(parents=True, exist_ok=True)
+        (self.dir / "shots").mkdir(parents=True, exist_ok=True)
         self.replies = self.dir / "replies.jsonl"
         self.offset = self.replies.stat().st_size if self.replies.exists() else 0
         self.step, self.next_id, self.done = {}, int(time.time()), set()
+        self.progress = {}
+        self.control = None
+        self.reports, self.on_report = [], None
+        self.counts, self.bad = {}, []
         self.lock = threading.Lock()
         threading.Thread(target=self._poll, daemon=True).start()
 
     def show(self, **step):
         with self.lock:
             self.next_id += 1
-            self.step = {"id": self.next_id, "notes": [], "keys": "", "text": "", **step}
+            self.step = {"id": self.next_id, "notes": [], "keys": "", "text": "", **self.progress, **step}
             self._write()
             return self.next_id
 
@@ -68,18 +82,45 @@ class Guide:
                 self._write()
 
     def wait(self, step_id, prompt):
-        """Until F9 in the game for this step, or Enter in the terminal when it is one."""
+        """Until End in the game for this step, or Enter in the terminal when it is one. Reports are handled meanwhile."""
         tty = sys.stdin.isatty()
         if tty:
             print(prompt, end="", flush=True)
         while step_id not in self.done:
+            self.handle_reports()
+            if self.control:
+                kind, self.control = self.control, None
+                raise SceneControl(kind)
             if tty and select.select([sys.stdin], [], [], 0.3)[0]:
                 sys.stdin.readline()
                 return
             if not tty:
                 time.sleep(0.3)
         if tty:
-            print("(F9)", flush=True)
+            print("(End)", flush=True)
+
+    def handle_reports(self):
+        """On the main thread: the server and its log are only asked from here."""
+        while self.reports:
+            folder, reply = self.reports.pop(0)
+            try:
+                if self.on_report:
+                    self.on_report(folder, reply)
+            except Exception as e:  # a report must never end the session
+                print(f"       (report incomplete: {e})", flush=True)
+
+    def auto(self, where, text):
+        """A check the server made failed: it goes to the notes like a report, without a screenshot."""
+        self._append(f"- {time.strftime('%H:%M:%S')} **{where}** {self.LABELS['auto']}: {text}", "auto", where, text)
+
+    def summary(self):
+        if not self.notes.exists():
+            return
+        counts = ", ".join(f"{self.LABELS[k]}: {n}" for k, n in self.counts.items())
+        lines = ["", f"## Podsumowanie ({time.strftime('%H:%M')})", "", counts or "Bez uwag.", ""]
+        lines += [f"- {line}" for line in self.bad]
+        with open(self.notes, "a", encoding="utf8") as f:
+            f.write("\n".join(lines) + "\n")
 
     def close(self):
         (self.dir / "step.json").unlink(missing_ok=True)
@@ -106,30 +147,45 @@ class Guide:
                 kind = reply.get("Kind")
                 if kind == "next":
                     self.done.add(reply.get("Id"))
+                elif kind in ("skip", "redo"):
+                    self.control = kind
                 elif kind in self.LABELS:
                     self._note(reply)
 
     def _note(self, reply):
         with self.lock:
-            step = self.step if self.step.get("id") == reply.get("Id") else {}
+            step = dict(self.step) if self.step.get("id") == reply.get("Id") else {}
         where = f"{step['scene']}.{step['number']}" if step.get("number") else (step.get("scene") or "—")
-        label = self.LABELS[reply["Kind"]]
-        text = reply.get("Text", "")
+        label, text = self.LABELS[reply["Kind"]], reply.get("Text", "")
         line = f"- {reply.get('Time', '')} **{where}** {label}" + (f": {text}" if text else "")
+        if reply["Kind"] == "bug":
+            folder = self.notes.parent / "reports" / f"{time.strftime('%H%M%S')}-{where}"
+            folder.mkdir(parents=True, exist_ok=True)
+            line += f" ([zgłoszenie](reports/{folder.name}/))"
+            self.reports.append((folder, {**reply, "where": where, "step": step}))
         if step.get("text"):
             line += f"\n  _krok: {step['text'][:110]}{'…' if len(step['text']) > 110 else ''}_"
+        self._append(line, reply["Kind"], where, text)
+
+    def _append(self, line, kind, where, text):
         if not self.notes.exists():
             self.notes.parent.mkdir(parents=True, exist_ok=True)
             self.notes.write_text(f"# Sesja testowa {time.strftime('%Y-%m-%d')} — uwagi\n\n", encoding="utf8")
         with open(self.notes, "a", encoding="utf8") as f:
             f.write(line + "\n")
-        print(f"       >> {label} {where}: {text}", flush=True)
-
+        self.counts[kind] = self.counts.get(kind, 0) + 1
+        if kind in ("bug", "auto"):
+            self.bad.append(f"**{where}** {self.LABELS[kind]}: {text}")
+        print(f"       >> {self.LABELS[kind]} {where}: {text}", flush=True)
 
 class Stage:
     def __init__(self, check, mods=()):
         self.check, self.mods, self.number = check, mods, 0
         self.scene, self.about, self.guide = "", "", None
+        # Resuming (--from T16.3): steps of that scene before this number pass without waiting.
+        self.resume_at = 0
+        # Steps per scene, counted in a check, for "step 5/14" in the game.
+        self.counts = {}
         # "unstable" is no mod: the world gets temporal stability and hostile creatures (scenes of the drifter among drifters).
         real = tuple(m for m in mods if m != "unstable")
         self.w = World("scene", lives=3, mods=real, flat=False, files={"ModConfig/downed.json": {"DurationSeconds": int(os.environ.get("TRT_DOWNED_SECONDS", "15"))}} if "downed" in mods else None)
@@ -257,8 +313,12 @@ class Stage:
     def _step(self, kind, text, keys, prompt, label):
         """One step for the human: printed, shown in the game, and waited for (F9 in the game or Enter here)."""
         self.number += 1
+        self.counts[self.scene] = self.number
         print(f"  {self.number:2}.  {label}: {text}" + (f"\n       keys: {keys}" if keys else ""), flush=True)
         if self.check:
+            return
+        if self.number < self.resume_at:
+            print("       (passed: resuming later)", flush=True)
             return
         if not self.guide:
             input(prompt)
@@ -266,6 +326,15 @@ class Stage:
         step_id = self.guide.show(scene=self.scene, about=self.about, number=self.number, kind=kind, text=text, keys=keys)
         self.guide.wait(step_id, prompt)
         self.guide.set_kind("wait")
+
+    def verify(self, text, ok, have=""):
+        """What the server can check by itself: shown in the game as ✓ or ✗; a ✗ also goes to the notes."""
+        line = ("✓ " if ok else "✗ ") + text + ("" if ok or have == "" else f" (is: {have})")
+        print("       " + line, flush=True)
+        if self.guide:
+            self.guide.add_note(line)
+            if not ok:
+                self.guide.auto(f"{self.scene}.{self.number}", text + (f" (is: {have})" if have != "" else ""))
 
     def stand_in(self, command):
         """In a check, a console command does what the human would (a ritual, say); with a human it does nothing."""

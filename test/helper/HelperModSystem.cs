@@ -4,6 +4,7 @@ using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
+using Vintagestory.API.Util;
 using Vintagestory.GameContent;
 
 namespace TemporalRebirth.TestHelper;
@@ -27,6 +28,24 @@ public sealed class HelperModSystem : ModSystem
         var neighbour = new HarmonyLib.Harmony("trt.helper.neighbour");
         neighbour.Patch(typeof(EntityPlayer).GetMethod(nameof(EntityPlayer.ShouldReceiveDamage)),
             postfix: new HarmonyLib.HarmonyMethod(typeof(HelperModSystem).GetMethod(nameof(NoOp), BindingFlags.Static | BindingFlags.NonPublic)));
+        // A real client (a test session, a recording) joins a fresh world every time; without this the character dialog
+        // opens over everything. Bots never get one.
+        // This mod loads before the game's survival mod, so this runs before it asks whether a character was made.
+        api.Event.PlayerJoin += p =>
+        {
+            if (!p.PlayerUID.StartsWith("bot-") && p.GetModdata("createCharacter") == null)
+            {
+                p.SetModdata("createCharacter", SerializerUtil.Serialize(true));
+            }
+        };
+        api.Event.PlayerNowPlaying += p =>
+        {
+            if (!p.PlayerUID.StartsWith("bot-") && p.Entity.WatchedAttributes.GetString("characterClass") == null)
+            {
+                p.Entity.WatchedAttributes.SetString("characterClass", "commoner");
+                Dress(p, 1);
+            }
+        };
         var parsers = api.ChatCommands.Parsers;
         var root = api.ChatCommands.Create("trt").WithDescription("Test helper").RequiresPrivilege(Privilege.controlserver);
 

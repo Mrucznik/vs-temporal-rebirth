@@ -134,7 +134,14 @@ ModDB gallery cuts under 2 MB (M1, M2-ghost, M2-exile, M2-ban, M3, M4, M5) are i
 1. A second test session on a client (plan as an artifact, agreed with the user): what changed on 2026-11-25 (T12 rituals
    with aiming, motes and the end sound; the barrier at the top, in a cave, near the edge and under the player; zone walls;
    T13 zombie swing; T14 Downed; T15 Don't Starve) and the drifter (see "Not verified"); then one with two real players.
-2. Fixes from those sessions.
+2. Fixes from those sessions. Session 2026-12-06 (`docs/sessions/2026-12-06/notes.md`) fixed: barrier bolts on the
+   wall's own grid (no sliding, no stretching over another wall), no time leap, thin rust strands instead of black
+   smears, contour lines faded at grazing angles; a gear offered only looking at the rift (test rifts survive the game's
+   cap); the revived body turns to the caster; a zombie swings once per 0.7 s; drifter stones in the inventory thrown
+   the game's way (`DrifterStones`, the empty-hand throw is gone); drifter eyes at 1.3 (lower crawling); a downed
+   drifter crawls; lost health marked in rust on a full-length bar; scenes level the ground. Not mod bugs: T12.7 (a
+   pick, not a close), wolves (test worlds have creatureHostility off), T15.3 (Funia stood in the rift).
+   Next session: only `play.py --session F1 F2 F3 F4 F5`, one scene per group of changes.
 3. Media (plan as an artifact, agreed with the user). M2-zombie (the Drifter preset's video on the site) and W8 still show
    the tinted zombie; M6 (DontStarve: a ghost back alone at a rift) needs an open spot; re-record what changed (barrier,
    rituals); then new ModDB gallery cuts. ModDB takes a YouTube trailer and YouTube embeds in the description; gallery

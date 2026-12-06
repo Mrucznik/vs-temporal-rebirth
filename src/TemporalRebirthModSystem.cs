@@ -43,6 +43,9 @@ public sealed class TemporalRebirthModSystem : ModSystem
         TryPatchOnce(api, typeof(InstabilityPatch));
         // Without it a drifter sees from a player's height.
         TryPatchOnce(api, typeof(DrifterEyesPatch));
+        // Without them health lost to rifts makes the bar's pieces fewer instead of marking them.
+        TryPatch(api, typeof(LostHealthBarPatch));
+        TryPatch(api, typeof(LostHealthDrawPatch));
         var ghosts = new Ghosts(api);
         ghosts.Start();
         new WispLook(api, ghosts).Start();

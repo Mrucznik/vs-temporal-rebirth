@@ -495,7 +495,7 @@ def t13(s):
     s.back(cam)
 
 
-@scene("T14", "Downed: a zombie downed (timer and Downed texts), then the last death after a Downed revive", mods=("downed",))
+@scene("T14", "Downed: a drifter downed (timer and Downed texts), then the last death after a Downed revive", mods=("downed",))
 def t14(s):
     cam = s.camera
     level(s)
@@ -503,7 +503,7 @@ def t14(s):
     s.lose(cam, "Survival")
     use(s.w, "Ghost", **{"Lives.Count": "Downs"})
     time.sleep(3)
-    s.cue("a zombie out of lives gets downed: Downed's texts and the timer together")
+    s.cue("a drifter out of lives gets downed: Downed's texts and the timer together")
     s.w.trt(f"hurt {cam.name} 500")
     s.do("Look at the screen while downed: Downed's texts, the timer, anything overlapping?")
     s.w.console(f"/downed revive {cam.name}")
@@ -540,10 +540,11 @@ def t15(s):
     s.w.trt(f"wear {cam.name} game:gear-temporal")
     s.do("You stand at the rift with a gear. Its hint offers it to the rift (+2 health). Hold it: the bar is full again.", "key 1, hold right mouse")
     s.verify("max health 15 after the gear was offered", s.check or cam.state()["maxHealth"] == 15, cam.state()["maxHealth"])
-    s.put(funia, 4, 0)
+    # Not in the rift: in Don't Starve a ghost hanging in one comes back alone.
+    s.put(funia, 4, -4)
     s.lose(funia)
     s.w.trt(f"riftnear {cam.name} 4 1 0 3")
-    s.do("Funia is a ghost at the rift (4 blocks east). Take an empty slot: a line under the crosshair says you can call her "
+    s.do("Funia is a ghost by the rift (4 blocks east, 4 north of it). Take an empty slot: a line under the crosshair says you can call her "
          "back. Hold the right button without a gear until she rises.", "key 2, hold right mouse")
     s.stand_in(f"/rebirth revive {funia.name}")
     funia.until(mode="Survival", alive=True, timeout=60)
@@ -581,10 +582,11 @@ def t16(s):
     s.do("Sneak, standing and walking: the drifter crawls.", "hold Shift, then Shift+W")
     s.verify("you are a drifter", cam.state()["form"] == "Drifter", cam.state()["form"])
     thrown = s.w.trt(f"stones {cam.name}")["total"]
-    s.do("Finn stands 7 blocks east. Empty hand, hold the right button about 0.7 s: the arm swings, the stone flies where you "
-         "look and hits him. Try again at once (nothing before 3 s), then running, up and down. Stones vanish after landing.",
-         "key 2, hold right mouse, W, look up/down")
-    s.verify("stones were thrown", s.check or s.w.trt(f"stones {cam.name}")["total"] > thrown,
+    s.do("Finn stands 7 blocks east. Take the stones in your hotbar and throw at him the game's way (hold the right button, "
+         "let go). Stones vanish after landing.", "the stones' key, hold right mouse")
+    if s.check:
+        s.w.trt(f"throw {cam.name}")
+    s.verify("stones were thrown", s.w.trt(f"stones {cam.name}")["total"] > thrown,
              s.w.trt(f"stones {cam.name}")["total"] - thrown)
     health = cam.state()["health"]
     s.do("Temporal stability is at zero on your screen: the glitches, fog and sounds; the gear meter in the corner at zero; "
@@ -604,6 +606,157 @@ def t16(s):
     funia = zombie_of(s, "Funia", dx=4)
     s.do("Funia is a drifter 4 blocks east: look at her close up, standing still.", "F5 if you like")
     s.back(funia)
+
+
+# ---------- F: the fixes of the session of 2026-12-06, one scene per group of changes ----------
+
+@scene("F1", "rifts: lost health on the bar, a gear offered looking at the rift, revival without a gear, turned to the helper")
+def f1(s):
+    cam = s.camera
+    level(s)
+    funia = s.bot("Funia")
+    s.put(funia, -6, 0)
+    s.weather("clearsky")
+    use(s.w, "DontStarve")
+    s.w.trt("clearrifts")
+    s.lose(cam)
+    s.w.trt(f"riftnear {cam.name} 6 1 0 3")
+    s.do("You are a ghost. Fly into the rift 6 blocks east and hang there until you come back.", "fly east, stay in the rift")
+    if s.check:
+        s.w.trt(f"move {cam.name} 6 0 0")
+    cam.until(mode="Survival", alive=True, timeout=120)
+    s.verify("max health 13 after coming back alone", cam.state()["maxHealth"] == 13, cam.state()["maxHealth"])
+    s.do("The health bar keeps its full length; its last part (2 of 15) is dark rust: health lost for good.", "look at the health bar")
+    s.w.trt("clearrifts")
+    s.w.trt(f"riftnear {cam.name} 4 1 0 3")
+    s.wear(cam, "game:gear-temporal")
+    s.do("A rift 4 blocks east. Hold the gear looking at the ground beside it: nothing starts, a line says to look at the rift.",
+         "key 1, hold right mouse at the ground")
+    s.verify("the gear stays", cam.state()["gears"] == 1, f"{cam.state()['gears']} gears")
+    s.do("Now look at the rift itself and hold: the gear goes, the bar is whole again (15) and the rift stays.", "hold right mouse at the rift")
+    if s.check:
+        s.w.trt(f"facerift {cam.name}")
+        s.w.trt(f"gear {cam.name}")
+    s.verify("max health 15 after the gear was offered", cam.state()["maxHealth"] == 15, cam.state()["maxHealth"])
+    s.put(funia, 4, -4)
+    s.lose(funia)
+    s.do("Funia is a ghost 4 blocks north of the rift, not in it: she must not come back by herself. Empty slot, stand by the "
+         "rift, hold the right button without a gear until she rises.", "key 2, hold right mouse")
+    s.stand_in(f"/rebirth revive {funia.name}")
+    funia.until(mode="Survival", alive=True, timeout=60)
+    s.do("Did Funia rise turned towards you?")
+    s.w.trt("clearrifts")
+    use(s.w, "Ghost", **{"Time.Duration": "24h", "Ritual.Where": "NearPlayer", "Ritual.ReviveAt": "InPlace"})
+    s.put(funia, 3, 0)
+    s.lose(cam)
+    s.w.trt(f"face {funia.name} {cam.name}")
+    s.cue("Funia performs the ritual on you: you rise turned towards her")
+    s.w.trt(f"face {funia.name} {cam.name}")
+    s.w.trt(f"gear {funia.name}")
+    cam.until(mode="Survival", alive=True, timeout=30)
+    s.do("Do you face Funia (3 blocks east)?")
+
+
+@scene("F2", "the drifter: eyes at a drifter's height, stones in the inventory thrown the game's way, swings at its pace")
+def f2(s):
+    cam = s.camera
+    level(s)
+    finn = s.bot("Finn")
+    s.weather("clearsky")
+    s.time("12:00")
+    s.put(finn, 5, 0)
+    use(s.w, "Drifter", **{"Time.Duration": "24h"})
+    s.lose(cam, "Survival")
+    s.age_revive()
+    s.do("You are a drifter: your eyes are lower than a player's (a drifter's 1.3 blocks). Sneak: the view sinks smoothly to the "
+         "crawl, and rises again.", "Shift, then let go")
+    end = time.monotonic() + 8
+    while s.w.trt(f"stones {cam.name}")["held"] < 1 and time.monotonic() < end:
+        time.sleep(0.5)
+    s.verify("stones in the inventory", s.w.trt(f"stones {cam.name}")["held"] >= 1, s.w.trt(f"stones {cam.name}"))
+    thrown = s.w.trt(f"stones {cam.name}")["total"]
+    s.do("A hotbar slot has loose stones of the rock here (up to 5, one more every 3 s). Take them and throw at Finn (5 east) "
+         "the game's way: hold the right button, aim with the crosshair, let go. Landed stones vanish; you cannot pick them up.",
+         "the stones' key, hold and let go right mouse")
+    if s.check:
+        s.w.trt(f"throw {cam.name}")
+    s.verify("stones were thrown", s.w.trt(f"stones {cam.name}")["total"] > thrown, s.w.trt(f"stones {cam.name}")["total"] - thrown)
+    s.do("Hit Finn bare-handed, clicking as fast as you can: about one swing in 0.7 s, each swing plays through, no restarts.",
+         "an empty slot, click fast")
+    s.w.console(f"/rebirth revive {cam.name}")
+    cam.until(form=None, mode="Survival", alive=True, timeout=20)
+    time.sleep(1.5)
+    s.verify("the stones left with the drifter", s.w.trt(f"stones {cam.name}")["held"] == 0, s.w.trt(f"stones {cam.name}"))
+    s.do("Back to life: eyes at a player's height again, no stones in the inventory.")
+
+
+@scene("F3", "the barrier: bolts stay on the wall, no jumps or black smears, standing on its bottom, a zone's corner")
+def f3(s):
+    cam = s.camera
+    level(s, 12)
+    s.weather("clearsky")
+    become(s, "Player", "Exile", **{"Place.At": "Body", "Place.Radius": 8, "Return.DieAtEnd": "false"})
+    s.do("A leash of 8 blocks. Walk into the wall, then along it: each bolt strikes in one place of the wall and stays there "
+         "while you move; nothing slides along with you.", "W, then A or D")
+    s.do("Stand at the wall for half a minute: it changes smoothly, no sudden jumps; no big black smears, no dotted haze.", "look at the wall")
+    s.back(cam)
+    level(s, 12)
+    become(s, "Player", "Exile", **{"Place.At": "Body", "Place.Radius": 6, "Return.DieAtEnd": "false"})
+    floor = cam.state()["y"]
+    s.cue("the ground under you goes: you fall onto the bottom of the barrier")
+    s.box(cam, AIR, -9, -12, -9, 9, -1, 9)
+    time.sleep(3)
+    st = cam.state()
+    s.verify("held up by the barrier", st["alive"] and floor - st["y"] < 8, f"{floor - st['y']:.1f} blocks down")
+    s.do("You stand on the barrier with nothing under you. Walk around on it, jump, walk up its curve to the edge.", "W A S D, Space")
+    s.back(cam)
+    level(s, 12)
+    finn = s.bot("Finn")
+    s.put(finn, 0, 0)
+    use(s.w, "Exile", **{"Place.At": "Zone", "Time.Duration": "24h", "Return.DieAtEnd": "false"})
+    for dx, dz in ((0, 0), (16, 0), (-16, 16)):
+        if (dx, dz) != (0, 0):
+            s.put(finn, dx, dz, of=finn)
+        s.w.trt("claim Finn afterlife 8 false")
+    s.put(finn, 0, -16, of=finn)
+    point(s, finn, "start")
+    become(s, "Player", "Exile", **{"Place.At": "Zone", "Return.DieAtEnd": "false"})
+    s.do("An L-shaped zone (east and south of you). Walk into the inner corner, south-east of the middle, and look at both "
+         "walls: bolts stay on their own wall; none run long and level across the other.", "W, D")
+    s.w.console(f"/rebirth revive {cam.name}")
+    cam.until(form=None, mode="Survival", alive=True, timeout=20)
+    s.w.trt("unclaim")
+
+
+@scene("F4", "Downed: a downed drifter lies and crawls like a drifter", mods=("downed",))
+def f4(s):
+    cam = s.camera
+    level(s)
+    use(s.w, "Drifter", **{"Time.Duration": "24h"})
+    s.lose(cam, "Survival")
+    use(s.w, "Ghost", **{"Lives.Count": "Downs"})
+    time.sleep(3)
+    s.cue("a drifter gets downed")
+    s.w.trt(f"hurt {cam.name} 500")
+    s.do("Downed as a drifter: lying low, and crawling when you move, as the drifter crawls. Look in third person too.", "W, F5")
+    s.w.console(f"/downed revive {cam.name}")
+    s.back(cam)
+    use(s.w, "Ghost", **{"Lives.Count": "Deaths"})
+
+
+@scene("F5", "Time.Offline off: the wait counts only the time in the game")
+def f5(s):
+    cam = s.camera
+    level(s)
+    become(s, "Ghost", **{"Time.Duration": "0.1h", "Time.Offline": "false"})
+    s.do("A ghost for 6 minutes of time in the game. Note the timer, leave to the main menu, wait a minute, join the same "
+         "server again (Multiplayer).", "Esc, Leave; Multiplayer, join")
+    if not s.check:
+        cam.until(alive=True, timeout=600)
+    s.do("The timer shows about what it did when you left: the minute away did not count.")
+    s.verify("still a ghost", cam.state()["mode"] == "Spectator", cam.state()["mode"])
+    use(s.w, "Ghost", **{"Time.Offline": "true"})
+    s.back(cam)
 
 
 # ---------- the mod page ----------

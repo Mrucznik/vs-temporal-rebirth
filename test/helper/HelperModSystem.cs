@@ -104,6 +104,7 @@ public sealed class HelperModSystem : ModSystem
         Add("front", a => Front(Player(a), Find((string)a[1]), (int)a[2]), parsers.Word("player"), parsers.Word("other"), parsers.Int("distance"));
         Add("turn", a => Turn(Player(a), (int)a[1]), parsers.Word("player"), parsers.Int("degrees"));
         Add("facerift", a => FaceRift(Player(a)), parsers.Word("player"));
+        Add("face", a => Face(Player(a), Find((string)a[1])), parsers.Word("player"), parsers.Word("towards player"));
         Add("meadow", a => Meadow(Player(a)), parsers.Word("player"));
         Add("glide", a => Glide(Player(a), (int)a[1], (int)a[2], (int)a[3], (int)a[4]), parsers.Word("player"), parsers.Int("dx"), parsers.Int("dy"), parsers.Int("dz"), parsers.Int("milliseconds"));
         Add("dress", a => Dress(Player(a), (int)a[1]), parsers.Word("player"), parsers.Int("look"));
@@ -434,6 +435,16 @@ public sealed class HelperModSystem : ModSystem
     }
 
     /// <summary>Scenes: turns a bot's body and head; how a client draws a yaw is found by looking.</summary>
+    /// <summary>Turns a player towards another, level, as someone looking at them would stand.</summary>
+    private object Face(IServerPlayer p, IServerPlayer other)
+    {
+        EntityPlayer e = p.Entity;
+        float yaw = (float)Math.Atan2(-(other.Entity.Pos.X - e.Pos.X), -(other.Entity.Pos.Z - e.Pos.Z));
+        e.ServerPos.Yaw = e.Pos.Yaw = e.BodyYaw = yaw;
+        e.ServerPos.Pitch = e.Pos.Pitch = 0;
+        return new { yaw };
+    }
+
     /// <summary>Turns a player to the nearest rift, level, as a person offering a gear to it would look.</summary>
     private object FaceRift(IServerPlayer p)
     {

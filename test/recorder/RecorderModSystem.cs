@@ -18,6 +18,7 @@ public sealed class RecorderModSystem : ModSystem
     private Harmony? harmony;
     private static ICoreClientAPI? capi;
     private static bool holding;
+    private static bool holdingLeft;
     private static bool chatShown;
 
     public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Client;
@@ -61,6 +62,19 @@ public sealed class RecorderModSystem : ModSystem
         {
             game.InWorldMouseState.Right = false;
             holding = false;
+        }
+
+        // Pause stands in for the left button the same way (a held attack).
+        bool left = capi.Input.KeyboardKeyStateRaw[(int)GlKeys.Pause];
+        if (left)
+        {
+            game.InWorldMouseState.Left = true;
+            holdingLeft = true;
+        }
+        else if (holdingLeft)
+        {
+            game.InWorldMouseState.Left = false;
+            holdingLeft = false;
         }
     }
 

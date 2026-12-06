@@ -1043,6 +1043,40 @@ def y1(c):
     d.shot("Y1-camera-revived")
 
 
+@scene("Y2", "probe")
+def y2(c):
+    """A drifter holds the left button on Finn for 10 s: when his health drops (polled every 50 ms) and a recording of
+    the swings in third person, to compare the blows with the animation."""
+    s, d = c.s, c.d
+    finn = c.base("Drifter", people=("Finn",), dist=2, clock="12:00", **{"Time.Duration": "24h"})
+    s.lose(c.cam, "Survival")
+    s.age_revive()
+    d.key("Escape")
+    time.sleep(1)
+    s.arrive(finn, f"front Finn {c.cam.name} 1")
+    aim(s, d, LEVEL)
+    d.key("2")
+    third_person(d)
+    hits, last = [], finn.state()["health"]
+    with c.recording("Y2", "probe", (0, 0)):
+        start = time.monotonic()
+        d.x("keydown", "Pause")
+        try:
+            while time.monotonic() - start < 10:
+                h = finn.state()["health"]
+                if h < last:
+                    hits.append(round(time.monotonic() - start, 2))
+                last = h
+                time.sleep(0.05)
+        finally:
+            d.x("keyup", "Pause")
+    first_person(d)
+    gaps = [round(b - a, 2) for a, b in zip(hits, hits[1:])]
+    log(f"Y2: hits at {hits}")
+    log(f"Y2: gaps {gaps}")
+    s.back(c.cam)
+
+
 # ---------- the run ----------
 
 def uninstall_recorder():

@@ -40,6 +40,11 @@ internal class BoundHands(ICoreClientAPI api)
             if (action == EnumEntityAction.InWorldLeftMouseDown)
             {
                 lastSwingMs = at;
+                if (swinger.WatchedAttributes.GetString(ClientState.Form) == "Drifter")
+                {
+                    DrifterSwing.Play(swinger);
+                }
+
                 return;
             }
         }

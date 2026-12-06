@@ -48,7 +48,9 @@ internal static class DrifterShape
         ("swim", "standwalk"), ("swim-fp", "standwalk"), ("swimidle", "standidle"),
         ("hurt", "standhurt"),
         ("die", "standdie"),
-        ("hit", "standattack"), ("breakhand", "standattack"), ("breakhand-fp", "standattack"),
+        // Not the player's "hit": it runs on its own while the button is held, out of time with the blows. The mod plays
+        // the drifter's attack itself, once per blow (DrifterSwing).
+        (DrifterSwing.Code, "standattack"), ("breakhand", "standattack"), ("breakhand-fp", "standattack"),
         ("cry", "standcry"), ("cry-fp", "standcry"),
         ("throw", "standthrowright"),
         // The Downed mod's prone poses: a downed drifter crawls as it does when sneaking.

@@ -48,6 +48,10 @@ internal class FormLimits(ICoreServerAPI api, Afterlife afterlife)
             if (!forbidden)
             {
                 lastBlow[player.PlayerUID] = now;
+                if (player.Entity.WatchedAttributes.GetString(ClientState.Form) == "Drifter")
+                {
+                    DrifterSwing.Play(player.Entity);
+                }
             }
         }
 

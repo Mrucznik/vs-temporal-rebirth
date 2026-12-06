@@ -39,6 +39,7 @@ public sealed class TemporalRebirthModSystem : ModSystem
         TryPatch(api, typeof(LeashStepPatch));
         new ZombieLook(api).Start();
         new BoundHands(api).Start();
+        DrifterSwing.RegisterClient(api);
         // Without it a zombie's screen shows its real temporal stability.
         TryPatchOnce(api, typeof(InstabilityPatch));
         // Without it a drifter sees from a player's height.
@@ -114,6 +115,7 @@ public sealed class TemporalRebirthModSystem : ModSystem
             .RegisterMessageType<HandHoldPacket>());
         bargain.Start();
         throws.Register();
+        DrifterSwing.RegisterServer(api);
 
         harmony = new Harmony(HarmonyId + ".server");
         // Without the respawn patch, extra lives would be shown but vanilla would still refuse the respawn.

@@ -1,0 +1,300 @@
+7.12.2026 00:33:03 [Server Notification] Ok, time set to 1. May, Year 0, 12:00
+7.12.2026 00:33:03 [Server Notification] Handling Console Command /trt put Mrucznik Mrucznik 0 0 0
+7.12.2026 00:33:03 [Server Notification] ARRIVED Mrucznik
+7.12.2026 00:33:03 [Server Notification] TRT {"x":511969,"y":125,"z":512016}
+7.12.2026 00:33:03 [Server Notification] 
+7.12.2026 00:33:04 [Server Notification] Handling Console Command /trt meadow Mrucznik
+7.12.2026 00:33:04 [Server Notification] ARRIVED Mrucznik
+7.12.2026 00:33:04 [Server Notification] TRT {"found":true,"range":0,"x":-28,"z":-76}
+7.12.2026 00:33:04 [Server Notification] 
+7.12.2026 00:33:04 [Server Notification] Handling Console Command /trt box Mrucznik game:soil-medium-normal -10 -3 -10 10 -1 10
+7.12.2026 00:33:04 [Server Notification] TRT {"ok":true}
+7.12.2026 00:33:04 [Server Notification] 
+7.12.2026 00:33:04 [Server Notification] Handling Console Command /trt box Mrucznik game:air -10 0 -10 10 6 10
+7.12.2026 00:33:04 [Server Notification] TRT {"ok":true}
+7.12.2026 00:33:04 [Server Notification] 
+7.12.2026 00:33:04 [Server Notification] A Client attempts connecting via TCP on 127.0.0.1:51032, assigning client id 2
+7.12.2026 00:33:04 [Server Notification] Client 2 uid bot-Funia attempting identification. Name: Funia
+7.12.2026 00:33:04 [Server Notification] Delayed join, attempt random spawn position.
+7.12.2026 00:33:04 [Server Notification] Sending server identification. Server control privilege is False
+7.12.2026 00:33:04 [Server Notification] Placing Funia at 512041,5 127 512020,5
+7.12.2026 00:33:05 [Server Event] Funia 127.0.0.1:51032 joins.
+7.12.2026 00:33:06 [Server Notification] Handling Console Command /trt dress Funia 1
+7.12.2026 00:33:06 [Server Notification] TRT {"characterClass":"commoner"}
+7.12.2026 00:33:06 [Server Notification] 
+7.12.2026 00:33:07 [Server Notification] Handling Console Command /op Funia
+7.12.2026 00:33:07 [Server Notification] Ok, role Admin assigned to Funia
+7.12.2026 00:33:07 [Server Notification] A Client attempts connecting via TCP on 127.0.0.1:51034, assigning client id 3
+7.12.2026 00:33:07 [Server Notification] Client 3 uid bot-Finn attempting identification. Name: Finn
+7.12.2026 00:33:07 [Server Notification] Delayed join, attempt random spawn position.
+7.12.2026 00:33:07 [Server Notification] Sending server identification. Server control privilege is False
+7.12.2026 00:33:07 [Server Notification] Placing Finn at 512007,5 124 512048,5
+7.12.2026 00:33:07 [Server Event] Finn 127.0.0.1:51034 joins.
+7.12.2026 00:33:08 [Server Notification] Handling Console Command /trt dress Finn 2
+7.12.2026 00:33:08 [Server Notification] TRT {"characterClass":"commoner"}
+7.12.2026 00:33:08 [Server Notification] 
+7.12.2026 00:33:08 [Server Notification] Handling Console Command /op Finn
+7.12.2026 00:33:08 [Server Notification] Ok, role Admin assigned to Finn
+7.12.2026 00:33:09 [Server Notification] Reloaded 19 weather patterns, 5 wind patterns and 5 weather events
+7.12.2026 00:33:09 [Server Notification] Handling Console Command /time set 12:00
+7.12.2026 00:33:09 [Server Notification] Ok, time set to 2. May, Year 0, 12:00
+7.12.2026 00:33:09 [Server Notification] Handling Console Command /rebirth preset DontStarve
+7.12.2026 00:33:09 [Server Notification] Using preset DontStarve. It applies to deaths from now on.
+7.12.2026 00:33:09 [Server Notification] Handling Console Command /rebirth config Lives.Max -1
+7.12.2026 00:33:09 [Server Notification] Lives.Max is now -1.
+7.12.2026 00:33:09 [Server Notification] Handling Console Command /rebirth config Lives.PerGear 1
+7.12.2026 00:33:09 [Server Notification] Lives.PerGear is now 1.
+7.12.2026 00:33:09 [Server Notification] Handling Console Command /trt clearrifts
+7.12.2026 00:33:09 [Server Notification] TRT {"ok":true}
+7.12.2026 00:33:09 [Server Notification] 
+7.12.2026 00:33:09 [Server Notification] Handling Console Command /rebirth setlives Mrucznik 1
+7.12.2026 00:33:09 [Server Notification] Mrucznik now has 1 lives left.
+7.12.2026 00:33:09 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:09 [Server Notification] TRT {"alive":true,"mode":"Survival","noclip":false,"deaths":0,"lives":1,"downed":false,"x":511941.5,"y":114.0,"z":511940.5,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":1500.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:09 [Server Notification] 
+7.12.2026 00:33:09 [Server Notification] Handling Console Command /entity cmd Mrucznik kill
+7.12.2026 00:33:09 [Server Notification] Ok, entity killed
+7.12.2026 00:33:09 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:09 [Server Notification] TRT {"alive":false,"mode":"Survival","noclip":false,"deaths":0,"lives":1,"downed":false,"x":511941.5,"y":114.0,"z":511940.5,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":0.0,"maxHealth":15.0,"satiety":1500.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:09 [Server Notification] 
+7.12.2026 00:33:09 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:09 [Server Notification] TRT {"alive":false,"mode":"Survival","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511941.5,"y":114.0,"z":511940.5,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":0.0,"maxHealth":15.0,"satiety":1500.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:09 [Server Notification] 
+7.12.2026 00:33:10 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:10 [Server Notification] TRT {"alive":false,"mode":"Survival","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511941.5,"y":114.0,"z":511940.5,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":0.0,"maxHealth":15.0,"satiety":1500.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:10 [Server Notification] 
+7.12.2026 00:33:10 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:10 [Server Notification] TRT {"alive":false,"mode":"Survival","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511941.5,"y":114.0,"z":511940.5,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":0.0,"maxHealth":15.0,"satiety":1500.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:10 [Server Notification] 
+7.12.2026 00:33:11 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:11 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511941.5,"y":114.0,"z":511940.5,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:11 [Server Notification] 
+7.12.2026 00:33:13 [Server Notification] Handling Console Command /trt riftnear Mrucznik 4 1 0 3
+7.12.2026 00:33:13 [Server Notification] TRT {"RiftId":0}
+7.12.2026 00:33:13 [Server Notification] 
+7.12.2026 00:33:13 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:13 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511941.5,"y":114.0,"z":511940.5,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:13 [Server Notification] 
+7.12.2026 00:33:13 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:13 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511941.5,"y":114.0,"z":511940.5,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:13 [Server Notification] 
+7.12.2026 00:33:13 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:13 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511941.5,"y":114.0,"z":511940.5,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:13 [Server Notification] 
+7.12.2026 00:33:14 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:14 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511940.9019165039,"y":115.060302734375,"z":511942.1477050781,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:14 [Server Notification] 
+7.12.2026 00:33:14 [Server Debug] UDP: Server did not receive any UDP packets from Client 2, telling the client to send positions over TCP.
+7.12.2026 00:33:14 [Server Warning] QueueTask: UDPServerDidReceiveUdp_2 threw an exception!
+7.12.2026 00:33:14 [Server Warning] Exception: Value cannot be null. (Parameter 'key')
+   at System.Collections.Generic.Dictionary`2.Remove(TKey key)
+   at Vintagestory.Server.ServerMain.<>c__DisplayClass335_0.<<FinalizePlayerIdentification>b__0>d.MoveNext() in VintagestoryLib\Server\ServerMainNetworking.cs:line 463
+--- End of stack trace from previous location ---
+   at Vintagestory.API.Common.TyronThreadPool.<>c__DisplayClass12_0.<<QueueTask>b__0>d.MoveNext() in VintagestoryApi\Common\TyronThreadPool.cs:line 136
+7.12.2026 00:33:14 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:14 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511939.90032958984,"y":116.836181640625,"z":511944.9072265625,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:14 [Server Notification] 
+7.12.2026 00:33:15 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:15 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511939.3564453125,"y":117.800537109375,"z":511946.4057006836,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:15 [Server Notification] 
+7.12.2026 00:33:15 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:15 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511939.3311767578,"y":117.8453369140625,"z":511946.4752807617,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:15 [Server Notification] 
+7.12.2026 00:33:16 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:16 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511939.33056640625,"y":117.84637451171875,"z":511946.4769897461,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:16 [Server Notification] 
+7.12.2026 00:33:16 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:16 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511941.0100708008,"y":116.45025634765625,"z":511944.14392089844,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:16 [Server Notification] 
+7.12.2026 00:33:16 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:16 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511942.02337646484,"y":115.54058837890625,"z":511942.50677490234,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:16 [Server Notification] 
+7.12.2026 00:33:17 [Server Debug] UDP: Server did not receive any UDP packets from Client 3, telling the client to send positions over TCP.
+7.12.2026 00:33:17 [Server Warning] QueueTask: UDPServerDidReceiveUdp_3 threw an exception!
+7.12.2026 00:33:17 [Server Warning] Exception: Value cannot be null. (Parameter 'key')
+   at System.Collections.Generic.Dictionary`2.Remove(TKey key)
+   at Vintagestory.Server.ServerMain.<>c__DisplayClass335_0.<<FinalizePlayerIdentification>b__0>d.MoveNext() in VintagestoryLib\Server\ServerMainNetworking.cs:line 463
+--- End of stack trace from previous location ---
+   at Vintagestory.API.Common.TyronThreadPool.<>c__DisplayClass12_0.<<QueueTask>b__0>d.MoveNext() in VintagestoryApi\Common\TyronThreadPool.cs:line 136
+7.12.2026 00:33:17 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:17 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511943.8305053711,"y":114.63092041015625,"z":511942.0183105469,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:17 [Server Notification] 
+7.12.2026 00:33:17 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:17 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511945.27111816406,"y":114.0,"z":511941.32598876953,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:17 [Server Notification] 
+7.12.2026 00:33:18 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:18 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511943.88873291016,"y":114.51312255859375,"z":511941.0690307617,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:18 [Server Notification] 
+7.12.2026 00:33:18 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:18 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511943.7799682617,"y":114.56524658203125,"z":511941.08935546875,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:18 [Server Notification] 
+7.12.2026 00:33:18 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:18 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511944.7116699219,"y":114.0,"z":511940.44329833984,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:18 [Server Notification] 
+7.12.2026 00:33:19 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:19 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511944.59216308594,"y":114.08868408203125,"z":511940.55938720703,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:19 [Server Notification] 
+7.12.2026 00:33:19 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:19 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511943.05859375,"y":115.1922607421875,"z":511942.05859375,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:19 [Server Notification] 
+7.12.2026 00:33:20 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:20 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511942.35260009766,"y":115.70068359375,"z":511942.7506713867,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:20 [Server Notification] 
+7.12.2026 00:33:20 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:20 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511942.11138916016,"y":115.8743896484375,"z":511942.9873046875,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:20 [Server Notification] 
+7.12.2026 00:33:21 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:21 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511942.10552978516,"y":115.87860107421875,"z":511942.9930419922,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:21 [Server Notification] 
+7.12.2026 00:33:21 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:21 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511942.10528564453,"y":115.8787841796875,"z":511942.9932861328,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:21 [Server Notification] 
+7.12.2026 00:33:21 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:21 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511942.1052246094,"y":115.8787841796875,"z":511942.9932861328,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:21 [Server Notification] 
+7.12.2026 00:33:22 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:22 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511942.65216064453,"y":115.58819580078125,"z":511942.62341308594,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:22 [Server Notification] 
+7.12.2026 00:33:22 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:22 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511944.5021972656,"y":114.25482177734375,"z":511939.95111083984,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:22 [Server Notification] 
+7.12.2026 00:33:23 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:23 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511943.91400146484,"y":114.54986572265625,"z":511940.27795410156,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:23 [Server Notification] 
+7.12.2026 00:33:23 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:23 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511944.29400634766,"y":114.59381103515625,"z":511941.0183105469,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:23 [Server Notification] 
+7.12.2026 00:33:23 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:23 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511944.9631958008,"y":114.2545166015625,"z":511940.63165283203,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:23 [Server Notification] 
+7.12.2026 00:33:24 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:24 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511944.99041748047,"y":114.24041748046875,"z":511940.6148071289,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:24 [Server Notification] 
+7.12.2026 00:33:24 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:24 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511944.99237060547,"y":114.2393798828125,"z":511940.6135864258,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:24 [Server Notification] 
+7.12.2026 00:33:25 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:25 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511944.9924926758,"y":114.2393798828125,"z":511940.6135253906,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:25 [Server Notification] 
+7.12.2026 00:33:25 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:25 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511944.9924926758,"y":114.2393798828125,"z":511940.6135253906,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:25 [Server Notification] 
+7.12.2026 00:33:25 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:25 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511944.9924926758,"y":114.2393798828125,"z":511940.6135253906,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:25 [Server Notification] 
+7.12.2026 00:33:26 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:26 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511944.9924926758,"y":114.2393798828125,"z":511940.6135253906,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:26 [Server Notification] 
+7.12.2026 00:33:26 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:26 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511944.9924926758,"y":114.2393798828125,"z":511940.6135253906,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:26 [Server Notification] 
+7.12.2026 00:33:27 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:27 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511944.9924926758,"y":114.2393798828125,"z":511940.6135253906,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:27 [Server Notification] 
+7.12.2026 00:33:27 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:27 [Server Notification] TRT {"alive":true,"mode":"Survival","noclip":false,"deaths":1,"lives":1,"downed":false,"x":511944.9924926758,"y":114.0,"z":511940.6135253906,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":13.0,"maxHealth":13.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:27 [Server Notification] 
+7.12.2026 00:33:27 [Server Notification] Handling Console Command /trt clearrifts
+7.12.2026 00:33:27 [Server Notification] TRT {"ok":true}
+7.12.2026 00:33:27 [Server Notification] 
+7.12.2026 00:33:27 [Server Notification] Handling Console Command /rebirth preset Ghost
+7.12.2026 00:33:27 [Server Notification] Using preset Ghost. It applies to deaths from now on.
+7.12.2026 00:33:27 [Server Notification] Handling Console Command /rebirth config Lives.Max -1
+7.12.2026 00:33:27 [Server Notification] Lives.Max is now -1.
+7.12.2026 00:33:27 [Server Notification] Handling Console Command /rebirth config Lives.PerGear 1
+7.12.2026 00:33:27 [Server Notification] Lives.PerGear is now 1.
+7.12.2026 00:33:27 [Server Notification] Handling Console Command /rebirth config Ritual.Where NearPlayer
+7.12.2026 00:33:27 [Server Notification] Ritual.Where is now "NearPlayer".
+7.12.2026 00:33:27 [Server Notification] Handling Console Command /rebirth config Ritual.ReviveAt InPlace
+7.12.2026 00:33:27 [Server Notification] Ritual.ReviveAt is now "InPlace".
+7.12.2026 00:33:27 [Server Notification] Handling Console Command /rebirth config Time.Duration 24h
+7.12.2026 00:33:27 [Server Notification] Time.Duration is now "24h".
+7.12.2026 00:33:27 [Server Notification] Handling Console Command /trt put Funia Mrucznik 3 0 0
+7.12.2026 00:33:27 [Server Notification] ARRIVED Funia
+7.12.2026 00:33:27 [Server Notification] TRT {"x":511947,"y":114,"z":511940}
+7.12.2026 00:33:27 [Server Notification] 
+7.12.2026 00:33:28 [Server Notification] Handling Console Command /rebirth setlives Mrucznik 1
+7.12.2026 00:33:28 [Server Notification] Mrucznik now has 1 lives left.
+7.12.2026 00:33:28 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:28 [Server Notification] TRT {"alive":true,"mode":"Survival","noclip":false,"deaths":1,"lives":1,"downed":false,"x":511944.9924926758,"y":114.0,"z":511940.6135253906,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":13.0,"maxHealth":13.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:28 [Server Notification] 
+7.12.2026 00:33:28 [Server Notification] Handling Console Command /entity cmd Mrucznik kill
+7.12.2026 00:33:28 [Server Notification] Ok, entity killed
+7.12.2026 00:33:28 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:28 [Server Notification] TRT {"alive":false,"mode":"Survival","noclip":false,"deaths":1,"lives":1,"downed":false,"x":511944.9924926758,"y":114.0,"z":511940.6135253906,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":0.0,"maxHealth":13.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:28 [Server Notification] 
+7.12.2026 00:33:28 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:28 [Server Notification] TRT {"alive":false,"mode":"Survival","noclip":false,"deaths":2,"lives":0,"downed":false,"x":511944.9924926758,"y":114.0,"z":511940.6135253906,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":0.0,"maxHealth":13.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:28 [Server Notification] 
+7.12.2026 00:33:29 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:29 [Server Notification] TRT {"alive":false,"mode":"Survival","noclip":false,"deaths":2,"lives":0,"downed":false,"x":511944.9924926758,"y":114.0,"z":511940.6135253906,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":0.0,"maxHealth":13.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:29 [Server Notification] 
+7.12.2026 00:33:29 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:29 [Server Notification] TRT {"alive":false,"mode":"Survival","noclip":false,"deaths":2,"lives":0,"downed":false,"x":511944.9924926758,"y":114.0,"z":511940.6135253906,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":0.0,"maxHealth":13.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:29 [Server Notification] 
+7.12.2026 00:33:30 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:30 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":2,"lives":0,"downed":false,"x":511944.9924926758,"y":114.0,"z":511940.6135253906,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":13.0,"maxHealth":13.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":86398,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:30 [Server Notification] 
+7.12.2026 00:33:35 [Server Notification] Handling Console Command /trt face Funia Mrucznik
+7.12.2026 00:33:35 [Server Notification] TRT {"yaw":1.7528263}
+7.12.2026 00:33:35 [Server Notification] 
+7.12.2026 00:33:35 [Server Notification] Handling Console Command /trt gear Funia
+7.12.2026 00:33:35 [Server Notification] TRT {"consumed":true,"offered":[]}
+7.12.2026 00:33:35 [Server Notification] 
+7.12.2026 00:33:35 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:35 [Server Notification] TRT {"alive":true,"mode":"Survival","noclip":false,"deaths":2,"lives":1,"downed":false,"x":511942.23333740234,"y":114.0,"z":511941.4694213867,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":13.0,"maxHealth":13.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:35 [Server Notification] 
+7.12.2026 00:33:35 [Server Notification] Handling Console Command /rebirth revive Funia
+7.12.2026 00:33:35 [Server Notification] Funia still has lives left.
+7.12.2026 00:33:35 [Server Notification] Handling Console Command /trt state Funia
+7.12.2026 00:33:35 [Server Notification] TRT {"alive":true,"mode":"Survival","noclip":false,"deaths":0,"lives":3,"downed":false,"x":511947.5,"y":114.0,"z":511940.5,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":1495.197,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:35 [Server Notification] 
+7.12.2026 00:33:36 [Server Notification] Handling Console Command /trt put Finn Mrucznik 3 0 0
+7.12.2026 00:33:36 [Server Notification] ARRIVED Finn
+7.12.2026 00:33:36 [Server Notification] TRT {"x":511945,"y":114,"z":511941}
+7.12.2026 00:33:36 [Server Notification] 
+7.12.2026 00:33:36 [Server Notification] Handling Console Command /rebirth preset Drifter
+7.12.2026 00:33:36 [Server Notification] Using preset Drifter. It applies to deaths from now on.
+7.12.2026 00:33:36 [Server Notification] Handling Console Command /rebirth config Lives.Max -1
+7.12.2026 00:33:36 [Server Notification] Lives.Max is now -1.
+7.12.2026 00:33:36 [Server Notification] Handling Console Command /rebirth config Lives.PerGear 1
+7.12.2026 00:33:36 [Server Notification] Lives.PerGear is now 1.
+7.12.2026 00:33:36 [Server Notification] Handling Console Command /rebirth config Time.Duration 24h
+7.12.2026 00:33:36 [Server Notification] Time.Duration is now "24h".
+7.12.2026 00:33:36 [Server Notification] Handling Console Command /rebirth setlives Mrucznik 1
+7.12.2026 00:33:36 [Server Notification] Mrucznik now has 1 lives left.
+7.12.2026 00:33:36 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:36 [Server Notification] TRT {"alive":true,"mode":"Survival","noclip":false,"deaths":2,"lives":1,"downed":false,"x":511942.23333740234,"y":114.0,"z":511941.4694213867,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":13.0,"maxHealth":13.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:36 [Server Notification] 
+7.12.2026 00:33:36 [Server Notification] Handling Console Command /entity cmd Mrucznik kill
+7.12.2026 00:33:36 [Server Notification] Ok, entity killed
+7.12.2026 00:33:36 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:36 [Server Notification] TRT {"alive":false,"mode":"Survival","noclip":false,"deaths":2,"lives":1,"downed":false,"x":511942.23333740234,"y":114.0,"z":511941.4694213867,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":0.0,"maxHealth":13.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:36 [Server Notification] 
+7.12.2026 00:33:37 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:37 [Server Notification] TRT {"alive":false,"mode":"Survival","noclip":false,"deaths":3,"lives":0,"downed":false,"x":511942.23333740234,"y":114.0,"z":511941.4694213867,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":0.0,"maxHealth":13.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:37 [Server Notification] 
+7.12.2026 00:33:37 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:37 [Server Notification] TRT {"alive":false,"mode":"Survival","noclip":false,"deaths":3,"lives":0,"downed":false,"x":511942.23333740234,"y":114.0,"z":511941.4694213867,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":0.0,"maxHealth":13.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:37 [Server Notification] 
+7.12.2026 00:33:38 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:38 [Server Notification] TRT {"alive":false,"mode":"Survival","noclip":false,"deaths":3,"lives":0,"downed":false,"x":511942.23333740234,"y":114.0,"z":511941.4694213867,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":0.0,"maxHealth":13.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:38 [Server Notification] 
+7.12.2026 00:33:38 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:33:38 [Server Notification] TRT {"alive":true,"mode":"Survival","noclip":false,"deaths":3,"lives":0,"downed":false,"x":511942.23333740234,"y":114.0,"z":511941.4694213867,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":13.0,"maxHealth":13.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Drifter","look":null,"seconds":86398,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:33:38 [Server Notification] 
+7.12.2026 00:33:40 [Server Notification] Handling Console Command /time add 3 hours
+7.12.2026 00:33:40 [Server Notification] Added 3 hours, date now at: 2. May, Year 0, 15:15
+7.12.2026 00:33:47 [Server Debug] player attempted to play an animation code which its shape does not have: "temporalrebirth-swing"
+7.12.2026 00:34:37 [Server Notification] Handling Console Command /trt state Mrucznik
+7.12.2026 00:34:37 [Server Notification] TRT {"alive":true,"mode":"Survival","noclip":false,"deaths":3,"lives":0,"downed":false,"x":511946.1420288086,"y":114.0,"z":511939.2841796875,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":13.0,"maxHealth":13.0,"satiety":702.56226,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Drifter","look":null,"seconds":86342,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:34:37 [Server Notification] 
+7.12.2026 00:34:37 [Server Notification] Handling Console Command /trt state Funia
+7.12.2026 00:34:37 [Server Notification] TRT {"alive":true,"mode":"Survival","noclip":false,"deaths":0,"lives":3,"downed":false,"x":511947.5,"y":114.0,"z":511940.5,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":3.5052407,"maxHealth":15.0,"satiety":1440.4896,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:34:37 [Server Notification] 
+7.12.2026 00:34:37 [Server Notification] Handling Console Command /trt state Finn
+7.12.2026 00:34:37 [Server Notification] TRT {"alive":true,"mode":"Survival","noclip":false,"deaths":0,"lives":3,"downed":false,"x":511945.5,"y":114.0,"z":511941.5,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":1478.3622,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+7.12.2026 00:34:37 [Server Notification] 
+7.12.2026 00:34:38 [Server Notification] Handling Console Command /trt registry
+7.12.2026 00:34:38 [Server Notification] TRT {"ikRZua2yu77A4M4Nsaz60SvH":{"name":"Mrucznik","phase":"Serving"}}
+7.12.2026 00:34:38 [Server Notification] 

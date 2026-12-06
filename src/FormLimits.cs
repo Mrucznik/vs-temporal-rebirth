@@ -48,9 +48,9 @@ internal class FormLimits(ICoreServerAPI api, Afterlife afterlife)
             if (!forbidden)
             {
                 lastBlow[player.PlayerUID] = now;
-                if (player.Entity.WatchedAttributes.GetString(ClientState.Form) == "Drifter")
+                if (player.Entity.WatchedAttributes.GetString(ClientState.Form) == "Drifter" && player is IServerPlayer swinger)
                 {
-                    DrifterSwing.Play(player.Entity);
+                    DrifterSwing.Tell(api, swinger);
                 }
             }
         }

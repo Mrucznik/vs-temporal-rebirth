@@ -45,6 +45,22 @@
     if (video.dataset.visible && !reduced.matches) video.play().catch(() => {});
   }
 
+  /** Short lines over a video at the moments they belong to (media/captions.js, made with the recordings), in the page's
+   *  language. The longer text stays under the video. */
+  function subtitles(video, line) {
+    const show = () => {
+      const list = window.TR_CAPTIONS?.[video.dataset.clip] || [];
+      const t = video.currentTime;
+      const now = list.find((c) => t >= c.at && t < c.at + c.for);
+      const text = now ? (now[lang] || now.en) : "";
+      if (line.textContent !== text) line.textContent = text;
+      line.hidden = !text;
+    };
+    video.addEventListener("timeupdate", show);
+    video.addEventListener("seeked", show);
+    video.addEventListener("emptied", show);
+  }
+
   /** A looping, muted clip that opens larger on click. caption may hold HTML. */
   function clip(name, caption, cls = "") {
     const video = el("video", { muted: true, loop: true, playsInline: true, preload: "none", disablePictureInPicture: true });
@@ -53,7 +69,9 @@
     setClip(video, name);
     seen.observe(video);
     const cap = el("figcaption", { html: caption || "" });
-    const btn = el("button", { type: "button", class: "clip-btn", "aria-label": L.video.enlarge }, video,
+    const line = el("span", { class: "clip-line", hidden: true });
+    subtitles(video, line);
+    const btn = el("button", { type: "button", class: "clip-btn", "aria-label": L.video.enlarge }, video, line,
       el("span", { class: "clip-zoom", "aria-hidden": "true" }, "⤢"));
     btn.addEventListener("click", () => openLightbox(video.dataset.clip, cap.innerHTML));
     const fig = el("figure", { class: "clip " + cls }, btn, cap);
@@ -63,12 +81,14 @@
 
   function openLightbox(name, caption) {
     const d = $("lightbox"), v = $("lightboxVideo");
+    v.dataset.clip = name;
     v.poster = "media/" + name + ".jpg";
     v.src = "media/" + name + ".mp4";
     $("lightboxCaption").innerHTML = caption;
     d.showModal();
     v.play().catch(() => {});
   }
+  subtitles($("lightboxVideo"), $("lightboxLine"));
   $("lightboxClose").addEventListener("click", () => $("lightbox").close());
   $("lightbox").addEventListener("close", () => { $("lightboxVideo").pause(); $("lightboxVideo").removeAttribute("src"); $("lightboxVideo").load(); });
   $("lightbox").addEventListener("click", (e) => { if (e.target === $("lightbox")) $("lightbox").close(); });

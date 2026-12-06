@@ -110,7 +110,7 @@
 </footer>
 
 <dialog id="lightbox" aria-label="">
-  <video id="lightboxVideo" controls muted loop playsinline></video>
+  <div class="lb-video"><video id="lightboxVideo" controls muted loop playsinline></video><span class="clip-line" id="lightboxLine" hidden></span></div>
   <div class="lb-bar"><p id="lightboxCaption"></p><button class="btn small" id="lightboxClose" type="button" data-t="video.close"></button></div>
 </dialog>
 
@@ -121,6 +121,7 @@
 <script src="configurator/i18n/en.js"></script>
 <script src="site/i18n/pl.js"></script>
 <script src="site/i18n/en.js"></script>
+<script src="media/captions.js"></script>
 <script src="site/site.js"></script>
 </body>
 </html>

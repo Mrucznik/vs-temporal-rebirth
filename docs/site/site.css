@@ -85,6 +85,10 @@ main { position: relative; overflow-x: clip; }
 .clip-btn video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .clip-zoom { position: absolute; right: 8px; bottom: 8px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 4px; background: rgba(15, 13, 11, .75); color: var(--text); font-size: 18px; opacity: .75; transition: opacity .2s; }
 .clip-btn:hover .clip-zoom, .clip-btn:focus-visible .clip-zoom { opacity: 1; }
+.clip-line { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); max-width: 86%; padding: 3px 10px; border-radius: 3px; background: rgba(10, 8, 7, .72); color: #f3ead9; font: 600 clamp(12px, 2.1vw, 17px)/1.3 var(--body, inherit); text-align: center; pointer-events: none; }
+.clip-line[hidden] { display: none; }
+.lb-video { position: relative; }
+.lb-video .clip-line { bottom: 14%; font-size: clamp(14px, 2vw, 24px); }
 .clip figcaption { color: var(--muted); font-size: 15px; margin-top: 8px; line-height: 1.4; }
 .clip figcaption:empty { display: none; }
 
@@ -118,10 +122,12 @@ main { position: relative; overflow-x: clip; }
 .stage-text .row { margin-top: 6px; }
 
 /* ---------- presets ---------- */
-.presets { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
+/* Seven in a row; on narrower screens rows of four or two, the last row centred. */
+.presets { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 22px; }
+.presets > .preset { flex: 1 1 0; min-width: 0; }
 .preset { display: grid; justify-items: center; gap: 4px; padding: 16px 8px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; text-align: center; }
 .preset svg { width: 56px; height: 56px; margin-bottom: 4px; }
-.preset b { font: 700 19px var(--display); }
+.preset b { font: 700 18px var(--display); overflow-wrap: anywhere; }
 .preset .tag { color: var(--muted); font-size: 14.5px; line-height: 1.25; }
 .preset:hover { border-color: var(--muted); }
 .preset[aria-selected="true"] { border-color: var(--teal); background: #17221f; box-shadow: inset 0 0 0 1px var(--teal), 0 10px 30px rgba(0, 0, 0, .3); }
@@ -181,7 +187,7 @@ main { position: relative; overflow-x: clip; }
 @media (max-width: 1000px) {
   .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .form, .form:nth-child(n+4) { grid-column: auto; }
-  .presets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .presets > .preset { flex: 0 1 calc(25% - 7.5px); }
   .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
@@ -195,7 +201,7 @@ main { position: relative; overflow-x: clip; }
 }
 @media (max-width: 520px) {
   body { font-size: 17px; }
-  .presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .presets > .preset { flex: 0 1 calc(50% - 5px); }
   .forms { grid-template-columns: minmax(0, 1fr); }
   .places { grid-template-columns: minmax(0, 1fr); }
   .stage, .preset-view, .config-block, .form { padding: 14px; }

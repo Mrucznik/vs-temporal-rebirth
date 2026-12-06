@@ -62,6 +62,7 @@ class Ctx:
     def __init__(self, s, d):
         self.s, self.d, self.cam = s, d, s.camera
         self.cleaned, self.relaunch = {}, False
+        self.started, self.captions = time.monotonic(), []
 
     # ---------- staging ----------
 
@@ -167,7 +168,7 @@ class Ctx:
         file = RAW / f"{name}-{time.strftime('%H%M%S')}.mkv"
         # The intro dialog can pop up after a death or a respawn; never film it.
         dismiss_intro(self.d, 1)
-        recorder = film(self.d, file)
+        recorder = self.film(file)
         time.sleep(0.8)
         try:
             yield
@@ -175,14 +176,33 @@ class Ctx:
             recorder.communicate(b"q", timeout=30)
             self.finish(name, folder, file, trim)
 
+    def film(self, file):
+        recorder = film(self.d, file)
+        self.started, self.captions = time.monotonic(), []
+        return recorder
+
+    def caption(self, en, pl, seconds=2.5):
+        """A short line put on the video from now on, instead of the chat (hidden while recording): a few words that
+        say what the picture cannot. Longer text belongs under the video."""
+        self.captions.append({"at": round(time.monotonic() - self.started, 2), "for": seconds, "en": en, "pl": pl})
+
+    def chat(self, shown):
+        """The chat is drawn only in clips about commands."""
+        self.type(".recchat " + ("show" if shown else "hide"), 0.5)
+
     def finish(self, name, folder, file, trim):
         out = VIDEOS / folder
         out.mkdir(parents=True, exist_ok=True)
         clip.OUT = out
         before = set(out.iterdir())
-        ok = clip.report(file, name, trim=trim)
+        ok = clip.report(file, name, trim=trim, captions=self.captions)
         for f in [f for f in out.iterdir() if f not in before and f.name.startswith(name + "-")]:
             f.replace(out / (name + f.suffix))
+        captions = out / f"{name}.captions.json"
+        if self.captions:
+            captions.write_text(json.dumps(self.captions, ensure_ascii=False, indent=1), encoding="utf8")
+        else:
+            captions.unlink(missing_ok=True)
         gif = out / f"{name}.gif"
         info = clip.measure(gif) if gif.exists() else None
         RESULTS.append((name, str(gif), round(gif.stat().st_size / 1e6, 1) if gif.exists() else 0, round(info["seconds"], 1) if info else 0, ok))
@@ -191,7 +211,8 @@ class Ctx:
 
 # ---------- shared flows ----------
 
-def revive_by_gear(c, name, folder, *, people=("Funia",), config=None, clock=DUSK, dist=6, before=None, after=2.5, trim=(0.8, 1.0), hold=8, fly=True, look=None):
+def revive_by_gear(c, name, folder, *, people=("Funia",), config=None, clock=DUSK, dist=6, before=None, after=2.5, trim=(0.8, 1.0), hold=8, fly=True, look=None,
+                   ritual=("Ritual: hold the gear", "Rytuał: przytrzymaj zębatkę")):
     """The pilot: the last death, a ghost, the gear, the ritual, the way back. Used by M1, W15, W16."""
     s, d = c.s, c.d
     funia = c.base(people=people, dist=dist, clock=clock, **(config or {}))
@@ -207,10 +228,12 @@ def revive_by_gear(c, name, folder, *, people=("Funia",), config=None, clock=DUS
     with c.recording(name, folder, trim):
         time.sleep(0.6)
         c.make_ghost(funia)
+        c.caption("Last life lost: a ghost", "Ostatnie życie: duch")
         time.sleep(0.8)
         if fly:
             glide(s, funia, sx * 2.5, 2.5, sz * 2.5, 1.8)
         d.key("1")
+        c.caption("A gear in hand shows the echo", "Z zębatką w ręce widać echo")
         time.sleep(0.8)
         if fly:
             glide(s, funia, -sx * 2.5, -2.5, -sz * 2.5, 1.6)
@@ -218,6 +241,7 @@ def revive_by_gear(c, name, folder, *, people=("Funia",), config=None, clock=DUS
         done = lambda: funia.state()["mode"] == "Survival" and funia.state()["alive"]
         # hold=0: no mouse at all. On the GPU display a held right button frees the pointer instead of using the gear
         # (Xwayland), which leaves seconds of a cursor and an open chat in the picture; the helper does the ritual.
+        c.caption(*ritual, seconds=3)
         if hold <= 0:
             aim(s, d, look if look is not None else LEVEL, 0.04)
             time.sleep(1.2)
@@ -226,6 +250,7 @@ def revive_by_gear(c, name, folder, *, people=("Funia",), config=None, clock=DUS
             log(f"{name}: the held gear did nothing; the helper does the ritual")
             s.w.trt("gear " + c.cam.name)
         funia.until(mode="Survival", alive=True, timeout=30)
+        c.caption("Back to life", "Z powrotem wśród żywych")
         aim(s, d, LEVEL, 0.04)
         time.sleep(after)
     d.key("2")
@@ -273,6 +298,7 @@ def m2(c):
     s.arrive(funia, f"front Funia {c.cam.name} 3")
     aim(s, d, LEVEL)
     with c.recording("M2-drifter", "modpage", (0, 0)):
+        c.caption("A drifter after the last life", "Dryfter po ostatnim życiu", 2.2)
         time.sleep(2.2)
     s.back(funia)
     # Exile: the camera at the edge of its place.
@@ -285,6 +311,7 @@ def m2(c):
     try:
         time.sleep(3.2)
         with c.recording("M2-exile", "modpage", (0, 0)):
+            c.caption("Exile: the barrier holds you in", "Wygnanie: bariera nie wypuszcza", 2.2)
             time.sleep(2.2)
     finally:
         d.x("keyup", "ctrl")
@@ -301,7 +328,7 @@ def m2_ban(c):
     c.cam.until(lives=1)
     RAW.mkdir(parents=True, exist_ok=True)
     file = RAW / f"M2-ban-{time.strftime('%H%M%S')}.mkv"
-    recorder = film(d, file)
+    recorder = c.film(file)
     try:
         time.sleep(1)
         c.cam.kill()
@@ -326,9 +353,11 @@ def m3(c):
     with c.recording("M3", "modpage"):
         time.sleep(1)
         c.hold_gear(lambda: c.cam.state()["lives"] == 3, 8)
+        c.caption("The gear is used up: +1 life", "Zębatka zużyta: +1 życie")
         time.sleep(2)
         c.cam.kill()
         c.cam.until(alive=False, lives=2)
+        c.caption("The death screen shows lives left", "Ekran śmierci pokazuje życia", 4)
         time.sleep(4.5)
         d.shot("death-screen")
     c.respawn()
@@ -343,9 +372,12 @@ def m4(c):
     time.sleep(2)
     with c.recording("M4", "modpage"):
         time.sleep(1)
+        c.caption("Exile: play far from your base", "Wygnanie: grasz daleko od bazy", 3)
         d.x("keydown", "w")
         try:
-            time.sleep(6)
+            time.sleep(3)
+            c.caption("The barrier: no way out until the time is up", "Bariera: nie wyjdziesz przed czasem", 4)
+            time.sleep(3)
         finally:
             d.x("keyup", "w")
         time.sleep(3)
@@ -365,11 +397,14 @@ def m6(c):
     with c.recording("M6", "modpage"):
         time.sleep(0.6)
         c.make_ghost(funia)
+        c.caption("Last life lost: a ghost", "Ostatnie życie: duch", 1.8)
         time.sleep(0.6)
         s.w.trt(f"riftnear {c.cam.name} {round(sx * 3 + fx * 6)} 1 {round(sz * 3 + fz * 6)} 3")
         time.sleep(1.2)
+        c.caption("The ghost goes into a rift", "Duch wchodzi w wyrwę")
         glide(s, funia, sx * 3, 1, sz * 3, 1.8)
         funia.until(mode="Survival", alive=True, timeout=20)
+        c.caption("Back alone, with less health", "Wraca sam, z mniejszym zdrowiem")
         time.sleep(2.5)
     s.w.trt("clearrifts")
 
@@ -385,16 +420,20 @@ def w1(c):
     c.gears(1)
     d.key("1")
     time.sleep(1)
+    c.chat(True)
     with c.recording("W1", "wiki"):
         time.sleep(1)
         c.hold_gear(lambda: c.cam.state()["lives"] == 3, 8)
+        c.caption("+1 life", "+1 życie")
         time.sleep(1.5)
         c.gears(1)
         d.key("1")
         time.sleep(0.5)
         c.hold_gear(lambda: False, 4.5)
+        c.caption("At the cap the gear gives nothing", "Przy limicie zębatka nic nie daje")
         time.sleep(1.5)
         c.type("/rebirth lives", 2.5)
+    c.chat(False)
     log(f"W1: lives {c.cam.state()['lives']} gears {c.cam.state()['gears']}")
     d.key("2")
 
@@ -408,6 +447,7 @@ def w2(c):
         time.sleep(1)
         s.w.trt(f"hurt {c.cam.name} 500")
         c.cam.until(downed=True, lives=2, timeout=10)
+        c.caption("Downed: one life less", "Powalenie: jedno życie mniej", 3.5)
         time.sleep(4)
         s.w.console(f"/downed revive {c.cam.name}")
         c.cam.until(downed=False, timeout=10)
@@ -423,7 +463,9 @@ def bleed(c, name, mode, ghost):
         time.sleep(1)
         s.w.trt(f"hurt {c.cam.name} 500")
         c.cam.until(downed=True, timeout=10)
+        c.caption("Downed", "Powalony", 2)
         c.cam.until(alive=False, timeout=40) if not ghost else c.cam.until(mode="Spectator", alive=True, lives=0, timeout=40)
+        c.caption(*(("Bled out: a ghost", "Wykrwawienie: duch") if ghost else ("Bled out", "Wykrwawienie")), 3.5)
         time.sleep(4.5)
         d.shot(name + "-end")
     log(f"{name}: lives {c.cam.state()['lives']}")
@@ -453,6 +495,7 @@ def w4(c):
     with c.recording("W4", "wiki"):
         time.sleep(1.2)
         c.make_ghost(funia)
+        c.caption("Others see a wisp", "Inni widzą ognik", 4)
         time.sleep(1.5)
         glide(s, funia, sx * 3, 1.5, sz * 3, 2.5)
         glide(s, funia, -sx * 6, 0.5, -sz * 6, 3.5)
@@ -469,8 +512,10 @@ def w5(c):
     d.key("2")
     aim(s, d, LEVEL)
     with c.recording("W5", "wiki"):
+        c.caption("Empty hand: a wisp", "Pusta ręka: ognik", 2)
         time.sleep(2)
         d.key("1")
+        c.caption("A gear in hand: the echo", "Zębatka w ręce: echo", 3)
         time.sleep(3)
         d.key("2")
         time.sleep(2)
@@ -479,7 +524,7 @@ def w5(c):
     d.key("2")
 
 
-def ghost_view(c, name, form, radius, keys, seconds, rise=0.0):
+def ghost_view(c, name, form, radius, keys, seconds, rise=0.0, caption=None):
     s, d = c.s, c.d
     # Open ground well past the edge, so no hill stands between the camera and the barrier.
     c.base(clock=DUSK, dist=6, mow=radius + 20, **{"OutOfLives": form, "Place.At": "Body", "Place.Radius": radius})
@@ -497,6 +542,8 @@ def ghost_view(c, name, form, radius, keys, seconds, rise=0.0):
     aim(s, d, LEVEL)
     with c.recording(name, "wiki"):
         time.sleep(1)
+        if caption:
+            c.caption(*caption, seconds=4)
         if rise:
             # Up first, over the wall, then straight on: square to the barrier, not into its curved top.
             d.x("keydown", "space")
@@ -515,12 +562,12 @@ def ghost_view(c, name, form, radius, keys, seconds, rise=0.0):
 
 @scene("W6", "wiki")
 def w6(c):
-    ghost_view(c, "W6", "Ghost", 14, ["w"], 7.5, rise=1.5)
+    ghost_view(c, "W6", "Ghost", 14, ["w"], 7.5, rise=1.5, caption=("A ghost: no walls, no way past the barrier", "Duch: ani przez ściany, ani za barierę"))
 
 
 @scene("W7", "wiki")
 def w7(c):
-    ghost_view(c, "W7", "Spectator", 0, ["w"], 6)
+    ghost_view(c, "W7", "Spectator", 0, ["w"], 6, caption=("A spectator flies through walls", "Obserwator przelatuje przez ściany"))
 
 
 @scene("W8", "wiki")
@@ -541,6 +588,7 @@ def w8(c):
     with c.recording("W8", "wiki"):
         time.sleep(2.5)
         d.x("click", "3")
+        c.caption("A drifter cannot open chests", "Dryfter nie otworzy skrzyni", 4)
         time.sleep(2.5)
         d.x("click", "3")
         time.sleep(2.5)
@@ -560,9 +608,11 @@ def w9(c):
         time.sleep(1.5)
         s.w.trt(f"hurt {c.cam.name} 500")
         c.cam.until(alive=False, timeout=10)
+        c.caption("A death in exile costs no life", "Śmierć na wygnaniu nie zabiera życia", 3.5)
         time.sleep(4)
         d.shot("exile-dead")
         c.respawn()
+        c.caption("Back on the spot, the time runs on", "Wstajesz na miejscu, czas biegnie dalej", 3.5)
         time.sleep(4)
     log(f"W9: {c.cam.state()['form']} {c.cam.state()['seconds']}")
     s.back(c.cam)
@@ -579,6 +629,7 @@ def timer_scene(c, name, config, wait_until):
         end = time.monotonic() + 45
         while time.monotonic() < end and c.cam.state()["form"] is not None:
             time.sleep(0.5)
+        c.caption("The time is up", "Czas minął", 3)
         time.sleep(1)
         if not c.cam.state()["alive"]:
             time.sleep(3)
@@ -610,14 +661,17 @@ def w11(c):
     time.sleep(4)
     d.key("1")
     time.sleep(0.5)
+    c.chat(True)
     with c.recording("W11", "wiki"):
         time.sleep(1)
         c.type("/rebirth ghosts", 2)
         c.type("/rebirth target Funia", 2)
+        c.caption("A ritual lifts the ban", "Rytuał zdejmuje bana", 4)
         c.hold_gear(lambda: "Funia" not in s.w.trt("players") and False, 5)
         time.sleep(0.5)
         funia.join()
         time.sleep(4)
+    c.chat(False)
     d.key("2")
 
 
@@ -626,10 +680,12 @@ def w12(c):
     s, d = c.s, c.d
     c.base("Exile", people=(), clock="12:00", **{"Place.Radius": 24})
     time.sleep(1)
+    c.chat(True)
     with c.recording("W12", "wiki"):
         time.sleep(1)
         c.type("/rebirth point set start", 2.5)
         c.type("/rebirth point show", 3)
+    c.chat(False)
 
 
 @scene("W13", "wiki")
@@ -647,6 +703,7 @@ def w13(c):
     aim(s, d, LEVEL)
     with c.recording("W13", "wiki"):
         time.sleep(1)
+        c.caption("A zone made of land claims", "Strefa z działek", 3)
         d.x("keydown", "w")
         try:
             time.sleep(5)
@@ -661,7 +718,8 @@ def w15(c):
     def rift(c, funia):
         (fx, fz), (sx, sz) = c.vectors()
         c.s.w.trt(f"riftnear {c.cam.name} {round(sx * 4 + fx * 2)} 1 {round(sz * 4 + fz * 2)} 3")
-    revive_by_gear(c, "W15", "wiki", config={"Ritual.Where": "Rift", "Ritual.ReviveAt": "Caster"}, before=rift, fly=False)
+    revive_by_gear(c, "W15", "wiki", config={"Ritual.Where": "Rift", "Ritual.ReviveAt": "Caster"}, before=rift, fly=False,
+                   ritual=("A ritual at a rift", "Rytuał przy wyrwie"))
     c.s.w.trt("clearrifts")
 
 
@@ -676,7 +734,8 @@ def w16(c):
         mira.until(mode="Spectator", alive=True, timeout=20)
         c.place(mira, 14, -6)
     # Two ghosts: the ritual returns the one looked at (Funia, in front), where she is.
-    revive_by_gear(c, "W16", "wiki", config=GHOST_RITUALS, before=second, fly=False, look=LEVEL)
+    revive_by_gear(c, "W16", "wiki", config=GHOST_RITUALS, before=second, fly=False, look=LEVEL,
+                   ritual=("The ghost you look at comes back", "Wraca duch, na którego patrzysz"))
     c.s.back(c.s.bots["Mira"])
 
 
@@ -691,13 +750,16 @@ def w17(c):
     d.key("1")
     time.sleep(1)
     aim(s, d, LEVEL)
+    c.chat(True)
     with c.recording("W17", "wiki"):
         time.sleep(1.5)
         c.type("/rebirth target Funia", 2.5)
         c.hold_gear(lambda: funia.state()["mode"] == "Survival" and funia.state()["alive"], 8)
         funia.until(mode="Survival", alive=True, timeout=30)
+        c.caption("Funia is back, next to you", "Funia wraca obok ciebie", 3)
         aim(s, d, LEVEL, 0.04)
         time.sleep(3)
+    c.chat(False)
     d.key("2")
 
 
@@ -811,10 +873,12 @@ def d1(c):
     third_person(d)
     try:
         with c.recording("D1", "modpage", (0, 0)):
+            c.caption("After the last life: a drifter", "Po ostatnim życiu: dryfter", 3.5)
             time.sleep(1.5)
             d.x("keydown", "w")
             time.sleep(2.5)
             d.x("keydown", "shift")
+            c.caption("Sneaking: it crawls", "Skradanie: czołga się", 3)
             time.sleep(3)
             d.x("keyup", "w")
             time.sleep(1.5)
@@ -839,6 +903,7 @@ def d2(c):
     try:
         with c.recording("D2", "modpage", (0, 0)):
             time.sleep(0.8)
+            c.caption("Empty hand, right button: a stone", "Pusta ręka, prawy przycisk: kamień", 3.5)
             d.x("keydown", "Scroll_Lock")
             time.sleep(1.2)
             d.x("keyup", "Scroll_Lock")
@@ -864,6 +929,7 @@ def d3(c):
     time.sleep(3)
     aim(s, d, LEVEL)
     with c.recording("D3", "modpage"):
+        c.caption("Drifters take you for one of their own", "Dryftery biorą cię za swojego", 4)
         time.sleep(1.5)
         d.x("keydown", "w")
         try:
@@ -892,12 +958,14 @@ def d4(c):
     try:
         with c.recording("D4", "modpage"):
             time.sleep(1)
+            c.caption("Into a rift", "Do wyrwy", 2)
             d.x("keydown", "w")
             try:
                 time.sleep(1.6)
             finally:
                 d.x("keyup", "w")
             c.cam.until(form=None, mode="Survival", alive=True, timeout=20)
+            c.caption("Back in your own body", "Z powrotem we własnym ciele", 2.5)
             time.sleep(2.5)
     finally:
         first_person(d)
@@ -910,10 +978,12 @@ def w18(c):
     c.base("Ghost", people=(), clock="12:00")
     time.sleep(1)
     code = import_code("Drifter", **{"Time.Duration": "12h", "Lives.Max": 5})
+    c.chat(True)
     with c.recording("W18", "wiki"):
         time.sleep(1)
         c.type("/rebirth import " + code, 5)
         time.sleep(3)
+    c.chat(False)
     s.w.console("/rebirth preset Ghost")
 
 

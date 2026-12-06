@@ -74,10 +74,31 @@ VARIANTS = ((15, 256, "", 4), (15, 128, "hqdn3d=4:3:8:8,", 4), (15, 96, "hqdn3d=
             (15, 64, "hqdn3d=6:4:10:10,", 5), (12, 64, "hqdn3d=6:4:10:10,", 5), (10, 64, "hqdn3d=6:4:10:10,", 5))
 
 
-def gif(source, target, start=0.0, seconds=None, stretch=1.0, fps=15, colors=256, denoise="", dither=4):
-    """Cuts (in seconds of the video) and converts; stretch > 1 makes it slower."""
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+
+def burn(captions, start, stretch, lang="en"):
+    """drawtext filters for the captions of a clip (seconds of the recording), after it is cut at `start`."""
+    if not captions:
+        return ""
+    folder = Path(os.environ.get("TMPDIR", "/tmp")) / "trt-captions"
+    folder.mkdir(exist_ok=True)
+    parts = []
+    for i, c in enumerate(captions):
+        a, b = (c["at"] - start) * stretch, (c["at"] + c["for"] - start) * stretch
+        if b <= 0:
+            continue
+        text = folder / f"{os.getpid()}-{i}.txt"
+        text.write_text(c[lang], encoding="utf8")
+        parts.append(f"drawtext=fontfile={FONT}:textfile={text}:fontsize=26:fontcolor=white:box=1:boxcolor=black@0.55:"
+                     f"boxborderw=10:x=(w-text_w)/2:y=h-text_h-36:enable='between(t,{max(a, 0):.2f},{b:.2f})',")
+    return "".join(parts)
+
+
+def gif(source, target, start=0.0, seconds=None, stretch=1.0, fps=15, colors=256, denoise="", dither=4, captions=()):
+    """Cuts (in seconds of the video) and converts; stretch > 1 makes it slower. Captions are burnt in, in English."""
     cut = ["-ss", f"{start:.2f}"] + (["-t", f"{seconds:.2f}"] if seconds else [])
-    chain = (f"setpts=PTS*{stretch:.4f},fps={fps},scale=800:-2:flags=lanczos,{denoise}split[a][b];[a]palettegen=max_colors={colors}:stats_mode=diff[p];"
+    chain = (f"setpts=PTS*{stretch:.4f},fps={fps},scale=800:-2:flags=lanczos,{burn(captions, start, stretch)}{denoise}split[a][b];[a]palettegen=max_colors={colors}:stats_mode=diff[p];"
              f"[b][p]paletteuse=dither=bayer:bayer_scale={dither}:diff_mode=rectangle")
     done = run("ffmpeg", "-y", "-v", "error", *cut, "-i", source, "-filter_complex", chain, target)
     return done.returncode == 0 and target.exists() and target.stat().st_size > 0
@@ -95,7 +116,7 @@ def measure_seconds(file):
         return None
 
 
-def report(file, name, action=None, retimed=False, trim=(0.0, 0.0)):
+def report(file, name, action=None, retimed=False, trim=(0.0, 0.0), captions=()):
     """Copies, measures and converts a recording. action = (begin, end) as clock times of the part to keep. True if it passes."""
     OUT.mkdir(parents=True, exist_ok=True)
     began, ended = born(file), file.stat().st_mtime
@@ -137,7 +158,7 @@ def report(file, name, action=None, retimed=False, trim=(0.0, 0.0)):
         print(f"  Obcinam {trim[0]:.1f} s z początku i {trim[1]:.1f} s z końca")
     target = copy.with_suffix(".gif")
     for fps, colors, denoise, dither in VARIANTS:
-        if not gif(copy, target, start, seconds, stretch, fps, colors, denoise, dither):
+        if not gif(copy, target, start, seconds, stretch, fps, colors, denoise, dither, captions):
             print("  Nie udało się zrobić GIF-a.")
             return False
         if target.stat().st_size / 1e6 <= LIMIT_MB:

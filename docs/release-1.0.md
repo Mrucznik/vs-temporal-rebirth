@@ -11,7 +11,7 @@ back at the spawn point the next day at 06:00, rituals at rifts next to the cast
 ## What is new since 0.6.1
 
 **What a player becomes after the last life** (`OutOfLives`)
-- Ghost (the default), spectator, drifter or zombie, an exile who keeps playing, or a ban for a time.
+- Ghost (the default), drifter (a plain zombie look also exists), an exile who keeps playing, spectator, or a ban for a time.
 - The drifter wears the game's drifter body, crawls when sneaking, throws stones (hold the right button with an empty
   hand), sees temporal stability at zero without harm, and drifters leave it alone. Zombie and exile limits (items,
   building, blocks, creatures, picking up, hitting) can each be switched.

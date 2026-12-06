@@ -217,7 +217,6 @@ internal class Rebirth(ICoreServerAPI api, RebirthConfig config, Afterlife after
         ClientState.Set(player.Entity, ClientState.Kind, rules.Form.ToString());
         ClientState.Set(player.Entity, ClientState.NoItems, rules.Limits.Items ? "1" : null);
         ClientState.Set(player.Entity, ClientState.NoHit, rules.Limits.Hit ? "1" : null);
-        ClientState.Set(player.Entity, ClientState.Throw, zombie && rules.ZombieCanThrow ? "1" : null);
         ClientState.Set(player.Entity, ClientState.Unstable, zombie && rules.ZombieUnstable ? "1" : null);
         ClientState.Set(player.Entity, ClientState.Kin, zombie && rules.DriftersIgnore ? "1" : null);
         ClientState.Set(player.Entity, ClientState.GhostLook, rules.Form == Form.Ghost && rules.GhostVisible != GhostVisible.Nobody ? rules.GhostVisible.ToString() : null);

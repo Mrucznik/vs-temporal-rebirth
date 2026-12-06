@@ -106,7 +106,7 @@
         "Zombie.CanTouchCreatures": { label: "Can handle animals", help: "Mounting, feeding, milking and other right clicks on a creature." },
         "Zombie.CanPickUp": { label: "Can pick up items from the ground" },
         "Zombie.CanHit": { label: "Can hit", help: "People and creatures. Whoever cannot use items hits bare-handed." },
-        "Zombie.CanThrow": { label: "Can throw stones", help: "Holding the right button with an empty hand throws a stone like a drifter: 1 damage, once every 3 seconds. The stone does not stay on the ground." },
+        "Zombie.CanThrow": { label: "Can throw stones", help: "Gets stones of the rock where it died, one every 3 seconds, up to 5 at once, and throws them as any player does. Thrown ones do not stay on the ground; they are gone after the return." },
         "Zombie.Unstable": { label: "Temporal stability at zero", help: "Sees the world as at the lowest stability, but loses no health to it and does not draw drifters." },
         "Zombie.DriftersIgnore": { label: "Drifters do not attack it", help: "Hostile drifters treat it as one of their own. Other creatures attack as usual." },
         "Exile.CanUseItems": { label: "Can use items", help: "Weapons, tools, food, throwing, the gear. Without this it uses nothing in hand. Dropping an item is always allowed." },

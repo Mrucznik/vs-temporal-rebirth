@@ -1,0 +1,86 @@
+{
+  "reply": {
+    "Id": 1796591529,
+    "Kind": "bug",
+    "Text": "nie bily mnie jak go zaatakowalem to oddal, dziala ok",
+    "Shot": "/home/mrucznik/.var/app/at.vintagestory.VintageStory/trt-client/guide/shots/224101-192.png",
+    "Time": "22:41:14",
+    "where": "T16.7",
+    "step": {
+      "id": 1796591529,
+      "notes": [],
+      "keys": "walk east, left mouse",
+      "text": "Night, three drifters 6-10 blocks east. They neither attack, throw nor flee. Walk among them. Then hit one: does it fight back (that is allowed)?",
+      "sceneIndex": 6,
+      "sceneCount": 7,
+      "total": 9,
+      "scene": "T16",
+      "about": "the drifter: look, crawl, thrown stones, zero stability on screen, real drifters at night, back to the seraph",
+      "number": 7,
+      "kind": "do"
+    }
+  },
+  "time": "22:41:14",
+  "people": {
+    "Mrucznik": {
+      "alive": false,
+      "mode": "Survival",
+      "noclip": false,
+      "deaths": 2,
+      "lives": 0,
+      "downed": false,
+      "x": 511989.7631225586,
+      "y": 124.0,
+      "z": 512028.26373291016,
+      "spawnX": 512000.5,
+      "spawnY": 123.0,
+      "spawnZ": 512000.5,
+      "health": 0.0,
+      "maxHealth": 15.0,
+      "satiety": 523.4395,
+      "maxSatiety": 1500.0,
+      "gears": 0,
+      "liquid": false,
+      "mayRespawn": false,
+      "form": "Drifter",
+      "look": null,
+      "seconds": 86083,
+      "timerText": null,
+      "leash": null,
+      "zoneAccess": null
+    },
+    "Finn": {
+      "alive": false,
+      "mode": "Survival",
+      "noclip": false,
+      "deaths": 1,
+      "lives": 2,
+      "downed": false,
+      "x": 511991.5,
+      "y": 124.0,
+      "z": 512022.5,
+      "spawnX": 512000.5,
+      "spawnY": 123.0,
+      "spawnZ": 512000.5,
+      "health": 0.0,
+      "maxHealth": 15.0,
+      "satiety": 1222.3079,
+      "maxSatiety": 1500.0,
+      "gears": 0,
+      "liquid": false,
+      "mayRespawn": false,
+      "form": null,
+      "look": null,
+      "seconds": -1,
+      "timerText": null,
+      "leash": null,
+      "zoneAccess": null
+    }
+  },
+  "registry": {
+    "ikRZua2yu77A4M4Nsaz60SvH": {
+      "name": "Mrucznik",
+      "phase": "Serving"
+    }
+  }
+}

@@ -73,7 +73,7 @@ window.TR_SCHEMA = {
       "help": "Ludzi i stworzenia. Kto nie może używać przedmiotów, bije gołą ręką." },
     { "key": "Zombie.CanThrow", "wiki": "Settings-Guide#zombie", "section": "form", "type": "bool", "default": true, "when": { "OutOfLives": ["Zombie"] },
       "label": "Może rzucać kamieniem",
-      "help": "Przytrzymanie prawego przycisku z pustą ręką rzuca kamieniem jak dryfter: 1 punkt obrażeń, raz na 3 sekundy. Kamień nie zostaje na ziemi." },
+      "help": "Dostaje kamienie ze skały z miejsca śmierci, jeden co 3 sekundy, do 5 naraz, i rzuca nimi jak każdy gracz. Rzucone nie zostają na ziemi, a po powrocie znikają." },
     { "key": "Zombie.Unstable", "wiki": "Settings-Guide#zombie", "section": "form", "type": "bool", "default": true, "when": { "OutOfLives": ["Zombie"] },
       "label": "Stabilność temporalna na zerze",
       "help": "Widzi świat jak przy najniższej stabilności, ale nie traci przez nią zdrowia i nie ściąga na siebie dryfterów." },

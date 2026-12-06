@@ -34,7 +34,8 @@ internal class FormLimits(ICoreServerAPI api, Afterlife afterlife)
     private void OnInteractEntity(Entity entity, IPlayer player, ItemSlot? slot, Vec3d hit, int mode, ref EnumHandling handling)
     {
         Limits limits = Of(player.PlayerUID);
-        bool holds = slot?.Empty == false;
+        // The zombie's own stones count as an empty hand (DrifterStones).
+        bool holds = slot?.Empty == false && !DrifterStones.IsOurs(slot.Itemstack);
         bool forbidden = (mode == (int)EnumInteractMode.Attack ? limits.Hit : limits.Creatures) || (holds && limits.Items);
         if (forbidden)
         {
@@ -47,7 +48,8 @@ internal class FormLimits(ICoreServerAPI api, Afterlife afterlife)
         Limits limits = Of(player.PlayerUID);
         bool heldItem = interaction is EnumHandInteractNw.StartHeldItemUse or EnumHandInteractNw.StepHeldItemUse
             or EnumHandInteractNw.StopHeldItemUse or EnumHandInteractNw.CancelHeldItemUse;
-        if (heldItem ? limits.Items : limits.Blocks)
+        bool stones = DrifterStones.IsOurs(player.InventoryManager.ActiveHotbarSlot?.Itemstack);
+        if (heldItem ? limits.Items && !stones : limits.Blocks)
         {
             handling = EnumHandling.PreventSubsequent;
         }

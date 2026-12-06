@@ -39,7 +39,6 @@ public sealed class TemporalRebirthModSystem : ModSystem
         TryPatch(api, typeof(LeashStepPatch));
         new ZombieLook(api).Start();
         new BoundHands(api).Start();
-        new StoneThrowClient(api).Start();
         // Without it a zombie's screen shows its real temporal stability.
         TryPatchOnce(api, typeof(InstabilityPatch));
         var ghosts = new Ghosts(api);
@@ -84,7 +83,7 @@ public sealed class TemporalRebirthModSystem : ModSystem
         var bargain = new RiftBargain(api, config, afterlife, returns, messages);
         var rituals = new Rituals(api, config, afterlife, returns, messages, bargain);
         var limits = new FormLimits(api, afterlife);
-        var throws = new StoneThrow(api);
+        var throws = new DrifterStones(api, afterlife);
         Server = new ServerParts(config, afterlife, rebirth, bans, rituals, messages, limits, throws);
 
         api.Event.SaveGameLoaded += afterlife.Load;
@@ -221,4 +220,4 @@ public sealed class TemporalRebirthModSystem : ModSystem
 }
 
 /// <summary>The parts of the server side that Harmony patches need.</summary>
-internal sealed record ServerParts(RebirthConfig Config, Afterlife Afterlife, Rebirth Rebirth, Bans Bans, Rituals Rituals, Messages Messages, FormLimits Limits, StoneThrow Throws);
+internal sealed record ServerParts(RebirthConfig Config, Afterlife Afterlife, Rebirth Rebirth, Bans Bans, Rituals Rituals, Messages Messages, FormLimits Limits, DrifterStones Throws);

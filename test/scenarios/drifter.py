@@ -25,37 +25,35 @@ def drifter_looks_as_chosen(w):
 def drifter_throws_stones_that_do_not_stay(w):
     ala, ola = w.join("Dts", "DtsB")
     drifter(w, ala)
-    before = w.trt("stones Dts")["total"]
-    w.trt("throw Dts 0")
-    time.sleep(0.8)
-    got = w.trt("throw Dts 2")
-    check(got["total"] == before + 1 and got["collectible"] == 0, f"one stone, not to be picked up: {got}")
-    # Again at once: too early.
-    w.trt("throw Dts 0")
-    time.sleep(0.8)
-    check(w.trt("throw Dts 2")["total"] == before + 1, "one stone in 3 seconds")
-    # Let go too early: nothing.
-    time.sleep(2.5)
-    w.trt("throw Dts 0")
-    check(w.trt("throw Dts 2")["total"] == before + 1, "a hold must be long enough")
-    w.trt("throw Dts 0")
-    time.sleep(0.8)
-    check(w.trt("throw Dts 2")["total"] == before + 2, "after the pause it throws again")
-    # A living player cannot.
-    w.trt("throw DtsB 0")
-    time.sleep(0.8)
-    check(w.trt("throw DtsB 2")["total"] == before + 2, "the living do not throw stones")
+    # Stones of the rock where it died, in a free hotbar slot, topped up to 5 one every 3 s.
+    end = time.monotonic() + 8
+    while w.trt("stones Dts")["held"] < 2:
+        check(time.monotonic() < end, f"no stones given: {w.trt('stones Dts')}")
+        time.sleep(0.5)
+    before = w.trt("stones Dts")
+    got = w.trt("throw Dts")
+    check(got["total"] == before["total"] + 1 and got["held"] == before["held"] - 1, f"one stone thrown: {before} -> {got}")
+    check(got["collectible"] == 0, f"not to be picked up: {got}")
     end = time.monotonic() + 15
     while (left := w.trt("stones Dts"))["thrown"] or left["items"]:
         check(time.monotonic() < end, f"stones left behind: {left}")
         time.sleep(0.5)
-    # Switched off.
+    end = time.monotonic() + 20
+    while w.trt("stones Dts")["held"] < 5:
+        check(time.monotonic() < end, f"not topped up: {w.trt('stones Dts')}")
+        time.sleep(0.5)
+    time.sleep(3.5)
+    check(w.trt("stones Dts")["held"] == 5, "never more than 5")
+    # A living player gets none and throws none.
+    check(w.trt("throw DtsB")["held"] == 0, "the living have no drifter stones")
+    # Gone once it is back; none when switched off.
     w.console("/rebirth revive Dts")
     consistent(w, ala)
+    time.sleep(1.5)
+    check(w.trt("stones Dts")["held"] == 0, "the stones leave with the drifter")
     drifter(w, ala, **{"Zombie.CanThrow": "false"})
-    w.trt("throw Dts 0")
-    time.sleep(0.8)
-    check(w.trt("throw Dts 2")["total"] == before + 2, "Zombie.CanThrow false")
+    time.sleep(4)
+    check(w.trt("stones Dts")["held"] == 0, "Zombie.CanThrow false: no stones")
     ala.quit(), ola.quit()
 
 

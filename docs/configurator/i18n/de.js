@@ -106,7 +106,7 @@
         "Zombie.CanTouchCreatures": { label: "Kann mit Tieren umgehen", help: "Reiten, Füttern, Melken und andere Rechtsklicks auf ein Lebewesen." },
         "Zombie.CanPickUp": { label: "Kann Gegenstände vom Boden aufheben" },
         "Zombie.CanHit": { label: "Kann schlagen", help: "Menschen und Lebewesen. Wer keine Gegenstände benutzen darf, schlägt mit bloßer Hand." },
-        "Zombie.CanThrow": { label: "Kann Steine werfen", help: "Rechte Taste mit leerer Hand halten wirft einen Stein wie ein Drifter: 1 Schaden, einmal alle 3 Sekunden. Der Stein bleibt nicht liegen." },
+        "Zombie.CanThrow": { label: "Kann Steine werfen", help: "Bekommt Steine aus dem Gestein am Ort des Todes, einen alle 3 Sekunden, bis zu 5, und wirft sie wie jeder Spieler. Geworfene bleiben nicht liegen; nach der Rückkehr sind sie weg." },
         "Zombie.Unstable": { label: "Temporale Stabilität auf null", help: "Sieht die Welt wie bei niedrigster Stabilität, verliert dadurch aber keine Gesundheit und zieht keine Drifter an." },
         "Zombie.DriftersIgnore": { label: "Drifter greifen ihn nicht an", help: "Feindliche Drifter behandeln ihn wie einen der ihren. Andere Lebewesen greifen wie gewohnt an." },
         "Exile.CanUseItems": { label: "Kann Gegenstände benutzen", help: "Waffen, Werkzeuge, Essen, Werfen, das Zahnrad. Sonst benutzt er nichts aus der Hand. Wegwerfen geht immer." },

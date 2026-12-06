@@ -1,6 +1,7 @@
 using System.Reflection;
 using Newtonsoft.Json;
 using Vintagestory.API.Common;
+using Vintagestory.API.Config;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
@@ -72,7 +73,7 @@ public sealed class HelperModSystem : ModSystem
         Add("hint", a => Hint(Player(a)), parsers.Word("player"));
         Add("choose", a => Choose(Player(a), (string)a[1]), parsers.Word("player"), parsers.Word("target, bind or cancel"));
         Add("handhold", a => HandHold(Player(a), (int)a[1]), parsers.Word("player"), parsers.Int("step: 0 begin, 1 let go, 2 done"));
-        Add("throw", a => Throw(Player(a), (int)a[1]), parsers.Word("player"), parsers.Int("step: 0 begin, 1 let go, 2 done"));
+        Add("throw", a => Throw(Player(a)), parsers.Word("player"));
         Add("stones", a => Stones(Player(a)), parsers.Word("player"));
         Add("stability", a => Stability(Player(a), (int)a[1]), parsers.Word("player"), parsers.Int("percent to set, -1 only reads"));
         Add("spawn", a => Spawn(Player(a), (string)a[1], (int)a[2], (int)a[3]), parsers.Word("player"), parsers.Word("entity code"), parsers.Int("dx"), parsers.Int("dz"));
@@ -207,26 +208,36 @@ public sealed class HelperModSystem : ModSystem
         return new { offered = Offered(p) };
     }
 
-    /// <summary>What a zombie's client sends for a hold of the right button with an empty hand.</summary>
-    private object Throw(IServerPlayer p, int step)
+    /// <summary>A zombie's own stones taken in hand and thrown, as a held right button does it. Bots have no mouse.</summary>
+    private object Throw(IServerPlayer p)
     {
-        object throws = Part("Throws");
-        Type packetType = throws.GetType().Assembly.GetType("TemporalRebirth.ThrowPacket")!;
-        object packet = Activator.CreateInstance(packetType)!;
-        packetType.GetProperty("Step")!.SetValue(packet, step);
-        throws.GetType().GetMethod("OnPacket", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(throws, [p, packet]);
+        IInventory hotbar = p.InventoryManager.GetHotbarInventory();
+        int index = Enumerable.Range(0, 10).FirstOrDefault(i => hotbar[i].Itemstack?.Attributes?.GetBool(DrifterStone) == true, -1);
+        if (index >= 0)
+        {
+            p.InventoryManager.ActiveHotbarSlotNumber = index;
+            ItemSlot slot = hotbar[index];
+            p.Entity.Attributes.SetInt("aimingCancel", 0);
+            // Only the zombie's own stones, which its form always lets it throw (FormLimits).
+            slot.Itemstack.Collectible.OnHeldInteractStop(1f, slot, p.Entity, null, null);
+        }
+
         return Stones(p);
     }
+
+    private const string DrifterStone = "temporalrebirth-drifterstone";
 
     /// <summary>Thrown stones in flight or lying near a player, and stones on the ground as items.</summary>
     private object Stones(IServerPlayer p)
     {
-        Entity[] near = api.World.GetEntitiesAround(p.Entity.Pos.XYZ, 40, 40, e => e is EntityThrownStone || (e is EntityItem item && item.Itemstack?.Collectible.Code.Path.StartsWith("stone-") == true));
+        Entity[] near = api.World.GetEntitiesAround(p.Entity.Pos.XYZ, 40, 40, e => e is EntityProjectileBase || (e is EntityItem item && item.Itemstack?.Collectible.Code.Path.StartsWith("stone-") == true));
         return new
         {
-            thrown = near.Count(e => e is EntityThrownStone && e.Alive),
+            thrown = near.Count(e => e is EntityProjectileBase && e.Alive),
             items = near.Count(e => e is EntityItem),
-            collectible = near.OfType<EntityThrownStone>().Count(s => !s.NonCollectible),
+            collectible = near.OfType<EntityProjectileBase>().Count(s => s.Collectible),
+            held = new[] { GlobalConstants.hotBarInvClassName, GlobalConstants.backpackInvClassName, GlobalConstants.mousecursorInvClassName, GlobalConstants.craftingInvClassName }
+                .Select(p.InventoryManager.GetOwnInventory).Where(i => i != null).SelectMany(i => i).Where(s => s.Itemstack?.Attributes?.GetBool(DrifterStone) == true).Sum(s => s.StackSize),
             total = (int)Part("Throws").GetType().GetProperty("Thrown", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(Part("Throws"))!,
         };
     }

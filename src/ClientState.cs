@@ -41,7 +41,7 @@ internal static class ClientState
     /// <summary>Set ("1") for a player out of lives who may not hit: their own client keeps them from swinging at creatures.</summary>
     internal const string NoHit = "temporalrebirthNoHit";
 
-    /// <summary>Set ("1") for a zombie who may throw stones with an empty hand; its own client watches the right button.</summary>
+    /// <summary>Set by builds before 1.0 for the empty-hand throw; no longer set, only cleared (see <see cref="DrifterStones"/>).</summary>
     internal const string Throw = "temporalrebirthThrow";
 
     /// <summary>Set ("1") for a zombie whose temporal stability is shown at zero and does nothing (see <see cref="Instability"/>).</summary>

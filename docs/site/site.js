@@ -144,13 +144,15 @@
     const head = el("div", { class: "pv-head" }), dl = el("dl", { class: "facts-table" });
     const link = el("a", { class: "btn", textContent: P.configure });
     $("presetView").replaceChildren(el("div", { class: "pv-text" }, head, dl, link), fig);
+    // Polish is the schema itself; other languages take the configurator's translation of the tag and the text.
+    const said = (p) => window.TR_I18N?.[lang]?.schema?.presets?.[p.id] || [p.tag, p.text];
     const buttons = list.map((p) => el("button", { type: "button", id: "preset-" + p.id, class: "preset", "aria-controls": "presetView" },
-      el("svg", { "aria-hidden": "true" }), el("b", { textContent: p.id }), el("span", { class: "tag", textContent: p.tag })));
+      el("svg", { "aria-hidden": "true" }), el("b", { textContent: p.id }), el("span", { class: "tag", textContent: said(p)[0] })));
     buttons.forEach((b, i) => { b.querySelector("svg").outerHTML = `<svg aria-hidden="true" viewBox="0 0 130 130"><use href="#i-${list[i].icon}" width="130" height="130"/></svg>`; });
     const pick = (i) => {
       const p = list[i], s = window.TR.applyPreset(p.id), d = window.TR.parseDuration(s["Time.Duration"]);
       select(buttons, i);
-      head.replaceChildren(el("h3", { textContent: p.id }), el("p", { class: "sub", textContent: p.text }));
+      head.replaceChildren(el("h3", { textContent: p.id }), el("p", { class: "sub", textContent: said(p)[1] }));
       const rows = [["form", P.form(s)], ["where", P.where(s)], ["time", P.time(d, s)], ["back", P.back(s, d.kind === "forever")], ["ritual", P.ritual(s)]];
       dl.replaceChildren(...rows.flatMap(([k, v]) => [el("dt", { textContent: P.rows[k] }), el("dd", { html: v })]));
       link.href = "configurator/index.html#c=" + window.TR.encode(p.id, s);

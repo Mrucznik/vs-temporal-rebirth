@@ -5,10 +5,10 @@
 Hardcore lives you can earn, and a way back when they run out. A Vintage Story mod for servers and single-player worlds.
 
 **Download:** [Vintage Story Mod DB](https://mods.vintagestory.at/show/mod/73648) · [GitHub releases](https://github.com/Mrucznik/vs-temporal-rebirth/releases)
-· **[Web configurator](https://mrucznik.github.io/vs-temporal-rebirth/configurator/)** · **[Wiki](https://github.com/Mrucznik/vs-temporal-rebirth/wiki)**
+· **[Mod page with videos](https://mrucznik.github.io/vs-temporal-rebirth/)** · **[Web configurator](https://mrucznik.github.io/vs-temporal-rebirth/configurator/)** · **[Wiki](https://github.com/Mrucznik/vs-temporal-rebirth/wiki)**
 
-In the base game, limited lives (`playerlives`) end a character for good. This mod lets players earn more lives
-and turns the loss of the last one into a penalty with an end, not a dead end. Version 0.10.
+In the base game, limited lives (`playerlives`) end a character for good. With this mod, temporal gears give more
+lives, and a player who loses the last one comes back after a while or when a friend performs a ritual. Version 1.0.
 
 ## How it works
 
@@ -24,7 +24,7 @@ and turns the loss of the last one into a penalty with an end, not a dead end. V
    - **time:** real time, such as 24 hours or until 06:00 the next day, or until someone brings them back
      ([Time and Return](https://github.com/Mrucznik/vs-temporal-rebirth/wiki/Settings-Guide#time-and-return)).
 4. **Come back.** When the time is up, or sooner when a living player holds a temporal gear for 3.5 s in the right
-   place (next to the player by default, or by a rift, in a marked place or anywhere). The gear's hint says whether a
+   place (next to the ghost by default, or by a rift, in a marked place or anywhere). The gear's hint says whether a
    ritual works where you stand; with several players waiting a list asks whom to bring back. The gear is used up
    ([Rituals](https://github.com/Mrucznik/vs-temporal-rebirth/wiki/Rituals)).
 

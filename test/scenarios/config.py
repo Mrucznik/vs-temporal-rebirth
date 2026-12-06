@@ -145,6 +145,27 @@ def old_config_is_migrated(w):
     check(json.loads((w.config_path.parent / (w.config_path.name + ".bak")).read_text(encoding="utf8")) == {"LivesPerGear": 4, "ReturnMode": "NextDay"}, "the old file is kept as .bak")
 
 
+# What 0.6.1 wrote on its first start, every key at its default: the file mruserv has run with since 2026-10.
+OLD_061 = {"LivesPerGear": 1, "ReturnMode": "NextDay", "ReturnAfterHours": 24.0, "NextDayResetHour": 6, "GhostNoClip": False,
+           "GhostTetherRadius": 24.0, "RitualRiftRange": 8.0, "RitualReviveAt": "Caster", "RitualCooldownHours": 0.0,
+           "ReturnHealthPercent": 100.0, "ReturnSatietyPercent": 100.0}
+
+
+def whole_061_file_behaves_as_before(w):
+    saved = read_config(w)
+    check(saved["OutOfLives"] == "Ghost" and saved["Ghost"]["Visible"] == "Nobody", f"an invisible ghost: {saved['OutOfLives']}, {saved['Ghost']}")
+    check(saved["Lives"]["PerGear"] == 1 and saved["Place"]["Radius"] == 24, f"lives and tether kept: {saved['Lives']}, {saved['Place']}")
+    check(saved["Time"]["Duration"] == "next day 06:00", f"back the next day at 06:00: {saved['Time']}")
+    check(saved["Ritual"]["Where"] == "Rift" and saved["Ritual"]["ReviveAt"] == "Caster" and saved["Ritual"]["Range"] == 8,
+          f"rituals at rifts, next to the caster: {saved['Ritual']}")
+    check(json.loads((w.config_path.parent / (w.config_path.name + ".bak")).read_text(encoding="utf8")) == OLD_061, "the old file is kept as .bak")
+    check(not w.log_has(r"temporalrebirth.*(invalid|unknown|ignored)", timeout=0.1), "nothing in the old file was refused")
+    ala, = w.join("Old")
+    ala.kill()
+    ala.until(mode="Spectator", alive=True, timeout=15)
+    ala.quit()
+
+
 def other_mods_on_the_same_methods_are_named(w):
     check(w.log_has(r"ShouldReceiveDamage is also changed by: trt\.helper\.neighbour", timeout=30), "the log names the other mod")
     check(not w.log_has(r"is also changed by: .*temporalrebirth", timeout=0.1), "the mod does not name itself")
@@ -181,5 +202,8 @@ GROUPS = [
     ]},
     {"name": "oldconfig", "world": {'config': {'LivesPerGear': 4, 'ReturnMode': 'NextDay'}}, "tests": [
         old_config_is_migrated,
+    ]},
+    {"name": "old061", "world": {'config': OLD_061, 'lives': 1}, "tests": [
+        whole_061_file_behaves_as_before,
     ]},
 ]

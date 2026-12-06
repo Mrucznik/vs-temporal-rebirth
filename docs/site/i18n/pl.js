@@ -1,5 +1,5 @@
 // Polish texts of the mod's page. Another language is another file like this one, loaded by index.html
-// (see docs/site/i18n.js). Strings may hold simple HTML (<code>, <b>, <a>); functions build sentences from settings.
+// (see docs/site/site.js). Strings may hold simple HTML (<code>, <b>, <a>); functions build sentences from settings.
 (function () {
   const W = "https://github.com/Mrucznik/vs-temporal-rebirth/wiki/";
   const wiki = (page, label) => `<a href="${W}${page}" target="_blank" rel="noopener">${label}</a>`;
@@ -32,10 +32,10 @@
     hero: {
       kicker: "Mod do Vintage Story 1.22.7",
       pitch: "Zębatka temporalna to dodatkowe życie.<br>Po ostatniej śmierci możesz <em>wrócić</em>.",
-      lead: "W Vintage Story można ustawić limit żyć. Kto straci ostatnie życie, zwykle nie gra już w tym świecie. Z tym modem zębatki temporalne dają dodatkowe życia. Po ostatniej śmierci przez jakiś czas jesteś duchem, zombie albo wygnańcem, zależnie od serwera. Wracasz, gdy minie czas albo gdy przyjaciel odprawi rytuał.",
+      lead: "W Vintage Story można ustawić limit żyć. Kto straci ostatnie życie, zwykle nie gra już w tym świecie. Z tym modem zębatki temporalne dają dodatkowe życia. Po ostatniej śmierci przez jakiś czas jesteś duchem, dryfterem albo wygnańcem, zależnie od serwera. Wracasz, gdy minie czas albo gdy przyjaciel odprawi rytuał.",
       download: "Pobierz z Mod DB", github: "Wydania na GitHubie", config: "Konfigurator", how: "Jak to działa",
       video: "Przyjaciel widzi ognik, bierze zębatkę do ręki i widzi echo. Odprawia rytuał, a gracz wraca do gry.",
-      facts: ["6 gotowych presetów", "Obsługuje mod Downed"],
+      facts: ["7 gotowych presetów", "Obsługuje mod Downed"],
     },
     video: { enlarge: "Powiększ film", close: "Zamknij", play: "Odtwórz", unsupported: "Twoja przeglądarka nie odtworzy tego filmu." },
 
@@ -52,17 +52,17 @@
           caption: "Ognik ducha oczami innego gracza.",
           text: "Dopóki masz życia, odradzasz się jak zwykle. Po stracie ostatniego już się nie odradzasz, tylko domyślnie zostajesz <b>duchem</b>. Inni widzą w miejscu twojej śmierci unoszący się ognik.",
           more: "Wszyscy na serwerze dostają wiadomość, że straciłeś ostatnie życie. Co się dzieje z ekwipunkiem, zależy od zwykłych zasad świata." },
-        { short: "Duch, zombie…", title: "Zostajesz duchem", video: "W6",
+        { short: "Duch, dryfter…", title: "Zostajesz duchem", video: "W6",
           caption: "Duch lata, nie przejdzie przez ścianę i zatrzymuje się na barierze.",
           text: "Jako duch latasz i patrzysz, ale niczego nie dotkniesz i nie przejdziesz przez ścianę. Domyślnie możesz odejść najwyżej 24 bloki od miejsca śmierci. Dalej nie puści cię <b>bariera</b>. Z daleka prawie jej nie widać, a z bliska wygląda jak rdzawa ściana z obracającymi się zębatkami.",
-          more: "Serwer może zamiast ducha ustawić obserwatora, zombie, wygnanie albo bana na jakiś czas. Opis wszystkich form jest niżej, w części <a href=\"#formy\">Formy</a>." },
+          more: "Serwer może zamiast ducha ustawić obserwatora, dryftera, wygnanie albo bana na jakiś czas. Opis wszystkich form jest niżej, w części <a href=\"#formy\">Formy</a>." },
         { short: "Czekasz", title: "Czekasz, aż minie czas", video: "W14",
           caption: "Ostatnie sekundy licznika.",
           text: "Licznik u góry ekranu pokazuje, ile zostało. Domyślnie wracasz następnego dnia o 06:00 czasu serwera. Liczy się czas rzeczywisty, więc płynie też wtedy, gdy nie grasz.",
           more: "Jeśli w tym czasie znowu zginiesz, nic się nie zmienia. Nie tracisz życia, a czekanie nie skraca się ani nie wydłuża." },
         { short: "Rytuał", title: "Przyjaciel odprawia rytuał", video: "W16", alt: true,
-          caption: "Rytuał obok ducha. Wraca ten, który jest najbliżej.",
-          text: "Żywy przyjaciel może sprowadzić cię wcześniej. Staje obok twojego ducha, bierze zębatkę temporalną do ręki i przytrzymuje prawy przycisk myszy na bloku przez 3,5 sekundy. Zębatka znika, a ty wstajesz tam, gdzie jest twój duch.",
+          caption: "Rytuał obok ducha. Wraca ten, na którego patrzy przyjaciel.",
+          text: "Żywy przyjaciel może sprowadzić cię wcześniej. Staje obok twojego ducha, bierze zębatkę temporalną do ręki, patrzy na ciebie i przytrzymuje prawy przycisk myszy przez 3,5 sekundy. Zębatka znika, a ty wstajesz tam, gdzie jest twój duch.",
           more: "Gdy przyjaciel trzyma zębatkę, zamiast ognika widzi twoje <b>echo</b>, czyli falującą sylwetkę z twoim nickiem. Dzięki temu wie, kogo wskrzesza. Więcej w części <a href=\"#rytualy\">Rytuały</a>." },
         { short: "Powrót", title: "Wracasz do gry", video: "W10",
           caption: "Licznik dochodzi do zera i gracz wraca.",
@@ -152,10 +152,10 @@
           text: ["Jak duch, tylko przelatujesz przez ściany. Niczego nie dotkniesz i nie odejdziesz za daleko.",
             "Nikt cię nie widzi. Listę graczy, którzy czekają na powrót, pokazuje komenda <code>/rebirth ghosts</code>."],
           media: [{ v: "W7", caption: "Obserwator przelatuje przez ściany." }] },
-        { id: "Zombie", name: "Zombie", wiki: "Zombie",
+        { id: "Zombie", name: "Dryfter albo zombie", wiki: "Zombie",
           text: ["Chodzisz po świecie i możesz walczyć, ale domyślnie tylko gołymi rękami. Nie użyjesz przedmiotów, niczego nie zbudujesz, nic nie podniesiesz z ziemi i nie otworzysz skrzyni ani drzwi. Admin może każdą z tych blokad zdjąć.",
             "Domyślnie wyglądasz jak dryfter, a skradając się, czołgasz się jak on. Przytrzymując prawy przycisk z pustą ręką, rzucasz kamieniem. Dryftery biorą cię za swojego, a świat widzisz jak przy zerowej stabilności temporalnej, ale nic ci ona nie robi. Admin może zamiast dryftera ustawić zabarwione ciało z poświatą.",
-            "Gdy zginiesz, znowu wstajesz jako zombie i przez 5 sekund nic cię nie zrani."],
+            "Gdy zginiesz, znowu wstajesz w tej samej postaci i przez 5 sekund nic cię nie zrani."],
           media: [{ v: "W8", caption: "Zombie próbuje otworzyć skrzynię i nie może." }] },
         { id: "Exile", name: "Wygnaniec", wiki: "Exile",
           text: ["Grasz normalnie, ale w miejscu wyznaczonym przez admina, zwykle daleko od bazy. Bariera nie wypuści cię stamtąd, dopóki nie minie czas. Admin może ci dołożyć blokady zombie, np. zakaz budowania albo używania przedmiotów.",
@@ -172,24 +172,24 @@
 
     rituals: {
       title: "Jak sprowadzić przyjaciela",
-      lead: "Rytuałem możesz wskrzesić gracza, któremu skończyły się życia, zanim minie jego czas. Potrzebujesz jednej zębatki temporalnej i musisz żyć. Duch, zombie ani wygnaniec rytuału nie odprawi.",
+      lead: "Rytuałem możesz wskrzesić gracza, któremu skończyły się życia, zanim minie jego czas. Potrzebujesz jednej zębatki temporalnej i musisz żyć. Duch, dryfter ani wygnaniec rytuału nie odprawi.",
       steps: [
-        "Sprawdź, kto czeka na powrót: <code>/rebirth ghosts</code>. Jeśli czeka kilka osób, wybierz jedną komendą <code>/rebirth target &lt;gracz&gt;</code>.",
-        "Idź tam, gdzie na twoim serwerze działa rytuał. Domyślnie stajesz najwyżej 8 bloków od ducha przyjaciela.",
-        "Weź zębatkę temporalną do ręki. Zamiast ognika zobaczysz echo z nickiem przyjaciela.",
-        "Przytrzymaj prawy przycisk myszy na bloku przez 3,5 sekundy. Zębatka znika, przyjaciel wraca do gry, a wszyscy dostają wiadomość.",
+        "Weź zębatkę temporalną do ręki. Zamiast ognika zobaczysz echo z nickiem przyjaciela. Podpowiedź przy zębatce mówi, czy rytuał się uda i ile osób czeka.",
+        "Idź tam, gdzie na twoim serwerze działa rytuał. Domyślnie stajesz najwyżej 8 bloków od ducha przyjaciela i patrzysz na niego.",
+        "Przytrzymaj prawy przycisk myszy przez 3,5 sekundy. Słychać narastający dźwięk, a pod celownikiem wypełnia się pasek. Jeśli czeka kilka osób, a nie patrzysz na żadną z nich, wybierasz jedną z listy.",
+        "Zębatka znika, przyjaciel wraca do gry, a wszyscy dostają wiadomość.",
       ],
-      fail: "Jeśli zębatka została w ręce, to nikt nie czeka na powrót, trzeba najpierw wybrać gracza albo nie minęła jeszcze przerwa przed kolejnym rytuałem. Jeśli zębatka ustawiła ci punkt odrodzenia, stoisz za daleko od miejsca rytuału.",
+      fail: "Jeśli nic się nie dzieje, podpowiedź przy zębatce mówi dlaczego: jesteś za daleko, za wcześnie na kolejny rytuał albo nikt nie czeka. Gdy nikt nie czeka, zębatka działa jak zwykle i ustawia punkt odrodzenia.",
       whereTitle: "Gdzie działa rytuał",
       whereLead: "To ustawia serwer. Domyślnie trzeba stać najwyżej 8 bloków od wyrwy, gracza albo wyznaczonego miejsca.",
       places: [
         { id: "Rift", name: "Przy wyrwie", text: "Stań przy aktywnej wyrwie temporalnej.", video: "W15" },
         { id: "NearPlayer", name: "Przy graczu", text: "Stań obok przyjaciela, który czeka na powrót. Musi być online. Tak jest domyślnie. Bana tak nie zdejmiesz.", video: "W16" },
         { id: "FixedPlace", name: "W wyznaczonym miejscu", text: "Stań przy miejscu, które zaznaczył admin, na przykład przy ołtarzu w osadzie." },
-        { id: "Anywhere", name: "Wszędzie", text: "Wybierz gracza komendą <code>/rebirth target &lt;gracz&gt;</code>. Potem użyj zębatki, gdziekolwiek jesteś.", video: "W17" },
+        { id: "Anywhere", name: "Wszędzie", text: "Wybierz gracza komendą <code>/rebirth target &lt;gracz&gt;</code> albo z listy, którą otwiera zębatka. Potem użyj zębatki, gdziekolwiek jesteś.", video: "W17" },
       ],
       appearTitle: "Gdzie pojawia się wskrzeszony gracz",
-      appear: "Domyślnie przyjaciel wstaje tam, gdzie jest jego duch. Serwer może to zmienić. Wtedy przyjaciel pojawia się dwa bloki od ciebie, w miejscu śmierci albo w punkcie odrodzenia. Serwer może też ustawić przerwę, zanim tę samą osobę da się znowu wskrzesić.",
+      appear: "Domyślnie przyjaciel wstaje tam, gdzie jest jego duch, zwrócony w twoją stronę. Serwer może to zmienić. Wtedy przyjaciel pojawia się dwa bloki od ciebie, w miejscu śmierci albo w punkcie odrodzenia. Serwer może też ustawić przerwę, zanim tę samą osobę da się znowu wskrzesić.",
     },
 
     faq: {
@@ -201,7 +201,7 @@
         { who: "players", q: "Co się dzieje z ekwipunkiem po ostatniej śmierci?",
           a: "Mod go nie rusza. Obowiązują zwykłe zasady świata. Tak samo jest przy śmierci na koniec wygnania." },
         { who: "players", q: "Rytuał nie zadziałał.",
-          a: "Sprawdź, czy:<br>– żyjesz, nie jesteś powalony i masz życia,<br>– trzymasz zębatkę temporalną pełne 3,5 sekundy,<br>– stoisz tam, gdzie na serwerze działa rytuał,<br>– ktoś czeka na powrót (<code>/rebirth ghosts</code>),<br>– wybrałeś gracza komendą <code>/rebirth target &lt;gracz&gt;</code>, jeśli czeka kilka osób albo rytuał działa wszędzie,<br>– minęła przerwa przed kolejnym rytuałem dla tej osoby." },
+          a: "Weź zębatkę do ręki i przeczytaj podpowiedź: mówi, czego brakuje. Sprawdź też, czy:<br>– żyjesz, nie jesteś powalony i masz życia,<br>– trzymasz przycisk pełne 3,5 sekundy,<br>– stoisz tam, gdzie na serwerze działa rytuał,<br>– ktoś czeka na powrót (<code>/rebirth ghosts</code>),<br>– minęła przerwa przed kolejnym rytuałem dla tej osoby." },
         { who: "players", q: "Nie widzę ducha przyjaciela.",
           a: "Domyślnie duch wygląda jak ognik. Echo z nickiem widzi tylko gracz z zębatką temporalną w ręce. Serwer może też ukryć duchy, a obserwatora nie widzi nikt." },
         { who: "players", q: "Nie widzę licznika.",
@@ -213,7 +213,7 @@
         { who: "owners", q: "Zmieniłem preset, a gracz dalej jest duchem.",
           a: "Forma, miejsce, czas i powrót zapisują się w chwili śmierci. Nowe ustawienia dotyczą dopiero kolejnych śmierci. Żeby skończyć czyjąś karę, użyj <code>/rebirth revive &lt;gracz&gt;</code>." },
         { who: "owners", q: "Czy rytuału da się użyć jako teleportu do znajomego?",
-          a: "Tak. Domyślnie wskrzeszony pojawia się obok gracza, który odprawił rytuał. Jeśli tego nie chcesz, zmień w konfiguratorze miejsce, w którym się pojawia, albo ustaw przerwę między rytuałami." },
+          a: "Tylko wtedy, gdy wskrzeszony pojawia się obok gracza, który odprawił rytuał, jak w presecie Rift. Jeśli tego nie chcesz, zmień w konfiguratorze miejsce, w którym się pojawia, albo ustaw przerwę między rytuałami." },
         { who: "owners", q: "Gracze wylogowują się i tak przeczekują karę.",
           a: "Czas płynie offline w każdej formie. Jeśli kara ma coś kosztować, wybierz wygnanie albo bana. Na wygnaniu gracz gra dalej, ale daleko od bazy. Z banem nie gra w ogóle." },
         { who: "owners", q: "Czy gracze muszą coś instalować?",
@@ -224,7 +224,7 @@
     footer: {
       tagline: "Temporal Rebirth to mod Mrucznika do Vintage Story. Nie jest powiązany z Anego Studios.",
       links: { moddb: "Mod DB", github: "GitHub", issues: "Zgłoś błąd", wiki: "Wiki", config: "Konfigurator" },
-      version: "Strona opisuje wersję 0.9 dla Vintage Story 1.22.7.",
+      version: "Strona opisuje wersję 1.0 dla Vintage Story 1.22.7.",
     },
     noscript: "Ta strona wymaga JavaScriptu. Te same informacje znajdziesz w wiki moda.",
     wikiLink: (page, label) => wiki(page, label),

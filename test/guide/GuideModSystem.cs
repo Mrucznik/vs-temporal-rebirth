@@ -7,8 +7,8 @@ namespace TemporalRebirth.Guide;
 
 /// <summary>
 /// For manual test sessions: test/scenes/play.py writes the step the tester is on into <c>guide/step.json</c> in this
-/// client's data folder; this shows it in the top left corner. End (or F9, or .d) says the step is done, Home reports a
-/// problem with a screenshot and a short text, F10 hides the box; .ok, .bug, .idea and .n send notes, .skip leaves the
+/// client's data folder; this shows it in the top left corner. End (or .d) says the step is done, Home reports a
+/// problem with a screenshot and a short text, Page Down hides the box; .ok, .bug, .idea and .n send notes, .skip leaves the
 /// scene, .redo starts it again. Everything the tester sends is appended to <c>guide/replies.jsonl</c>, which play.py
 /// reads. Files, not packets: the server and its bots never know about it.
 /// </summary>
@@ -30,10 +30,9 @@ public sealed class GuideModSystem : ModSystem
         Directory.CreateDirectory(Path.Combine(dir, "shots"));
 
         Key("next", "step done", GlKeys.End, Next);
-        // F9 sent by xdotool never reached the game; kept for real keyboards.
-        Key("next2", "step done (second key)", GlKeys.F9, Next);
         Key("report", "report a problem (screenshot + text)", GlKeys.Home, Report);
-        Key("toggle", "show or hide", GlKeys.F10, Toggle);
+        // Not F9 or F10: with Alt (the game sees Alt held on some displays) they recompose dialogs and draw their outlines.
+        Key("toggle", "show or hide", GlKeys.PageDown, Toggle);
 
         api.ChatCommands.Create("d").WithDescription("Test guide: step done (same as End)")
             .HandleWith(_ => Next() ? TextCommandResult.Success("Step done.") : TextCommandResult.Error("No step is waiting."));
@@ -243,7 +242,7 @@ public sealed class GuideModSystem : ModSystem
             lines.Add($"<font color=\"{color}\">{E(note)}</font>");
         }
 
-        lines.Add("<font color=\"#888888\">End: done · Home: report a problem · F10: hide<br>.ok · .idea text · .n text · .skip · .redo</font>");
+        lines.Add("<font color=\"#888888\">End: done · Home: report a problem · PgDn: hide<br>.ok · .idea text · .n text · .skip · .redo</font>");
         return string.Join("<br>", lines);
     }
 

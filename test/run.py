@@ -20,7 +20,7 @@ def say(text):
 
 def parts(module_name, group, wanted):
     """Splits a group into pieces that can run on servers of their own. Ordered groups stay whole."""
-    tests = [t for t in group["tests"] if wanted in f"{module_name} {group['name']} {t.__name__}"]
+    tests = [t for t in group["tests"] if any(w in f"{module_name} {group['name']} {t.__name__}" for w in wanted)]
     if group.get("ordered"):
         return [tests] if tests else []
     pieces, piece, seconds = [], [], 0
@@ -67,7 +67,7 @@ def run(name, test, world):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("-k", default="", help="only scenarios whose file, group or name contains this")
+    parser.add_argument("-k", action="append", help="only scenarios whose file, group or name contains this; may be given again")
     parser.add_argument("-j", type=int, default=4, help="servers at once")
     parser.add_argument("--no-build", action="store_true")
     args = parser.parse_args()
@@ -82,7 +82,7 @@ def main():
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         for group in module.GROUPS:
-            pieces = parts(path.stem, group, args.k)
+            pieces = parts(path.stem, group, args.k or [""])
             for i, tests in enumerate(pieces):
                 work.append((group["name"] + (f"-{i + 1}" if len(pieces) > 1 else ""), group, tests))
     for lives, flat in {(world.get("lives", 2), world.get("flat", True)) for world in (group.get("world", {}) for _, group, _ in work)}:

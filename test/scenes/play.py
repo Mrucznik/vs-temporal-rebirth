@@ -498,7 +498,8 @@ def t14(s):
     s.do("Look at the screen while downed: Downed's texts, the timer, anything overlapping?")
     s.w.console(f"/downed revive {cam.name}")
     s.back(cam)
-    use(s.w, "Ghost")
+    # Presets keep the lives section: with Downs left on, a death without a down would still give a respawn.
+    use(s.w, "Ghost", **{"Lives.Count": "Deaths"})
     s.w.console(f"/rebirth setlives {cam.name} 1")
     cam.until(lives=1)
     s.cue("the last death after a Downed revive: no death screen, a ghost after 1.5 s")
@@ -703,7 +704,7 @@ REPO = Path(__file__).resolve().parent.parent.parent
 
 
 def install_guide():
-    """Builds test/guide and puts it into the test client's Mods: the step in the corner of the game, F9, chat notes."""
+    """Builds test/guide and puts it into the test client's Mods: the step in the corner of the game, End, chat notes."""
     guide = REPO / "test/guide"
     game = os.environ.get("VINTAGE_STORY")
     dotnet = shutil.which("dotnet") or str(Path.home() / ".dotnet/dotnet")
@@ -850,7 +851,7 @@ def main():
             except SceneControl as e:
                 print(f"=== {name}: {e.kind} asked by the tester ===", flush=True)
                 if e.kind == "redo":
-                    stage.resume_at = 0
+                    start_step = ""  # a redo plays the whole scene, also the steps --from passed over
                     continue
             except Failed as e:
                 failed.append(name)

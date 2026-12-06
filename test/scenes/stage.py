@@ -84,8 +84,8 @@ class Guide:
     def wait(self, step_id, prompt):
         """Until End in the game for this step, or Enter in the terminal when it is one. Reports are handled meanwhile."""
         tty = sys.stdin.isatty()
-        if tty:
-            print(prompt, end="", flush=True)
+        # Without a terminal (run by Claude in the background) the prompt is still a line in the log, to be waited for.
+        print(prompt, end="" if tty else "\n", flush=True)
         while step_id not in self.done:
             self.handle_reports()
             if self.control:
@@ -114,13 +114,14 @@ class Guide:
         self._append(f"- {time.strftime('%H:%M:%S')} **{where}** {self.LABELS['auto']}: {text}", "auto", where, text)
 
     def summary(self):
-        if not self.notes.exists():
-            return
+        """Written even after a session without a single note, so its end is on record."""
+        self._header()
         counts = ", ".join(f"{self.LABELS[k]}: {n}" for k, n in self.counts.items())
         lines = ["", f"## Podsumowanie ({time.strftime('%H:%M')})", "", counts or "Bez uwag.", ""]
         lines += [f"- {line}" for line in self.bad]
         with open(self.notes, "a", encoding="utf8") as f:
             f.write("\n".join(lines) + "\n")
+        print("\n".join(lines), flush=True)
 
     def close(self):
         (self.dir / "step.json").unlink(missing_ok=True)
@@ -167,10 +168,13 @@ class Guide:
             line += f"\n  _krok: {step['text'][:110]}{'…' if len(step['text']) > 110 else ''}_"
         self._append(line, reply["Kind"], where, text)
 
-    def _append(self, line, kind, where, text):
+    def _header(self):
         if not self.notes.exists():
             self.notes.parent.mkdir(parents=True, exist_ok=True)
             self.notes.write_text(f"# Sesja testowa {time.strftime('%Y-%m-%d')} — uwagi\n\n", encoding="utf8")
+
+    def _append(self, line, kind, where, text):
+        self._header()
         with open(self.notes, "a", encoding="utf8") as f:
             f.write(line + "\n")
         self.counts[kind] = self.counts.get(kind, 0) + 1
@@ -311,7 +315,7 @@ class Stage:
             self.guide.add_note(text)
 
     def _step(self, kind, text, keys, prompt, label):
-        """One step for the human: printed, shown in the game, and waited for (F9 in the game or Enter here)."""
+        """One step for the human: printed, shown in the game, and waited for (End in the game or Enter here)."""
         self.number += 1
         self.counts[self.scene] = self.number
         print(f"  {self.number:2}.  {label}: {text}" + (f"\n       keys: {keys}" if keys else ""), flush=True)
@@ -342,8 +346,8 @@ class Stage:
             self.w.console(command)
 
     def do(self, text, keys=""):
-        """What the human or an input script does now. Waits for Enter (or F9 in the game), so the server never runs ahead."""
-        self._step("do", text, keys, "       [Enter or F9 when done] ", "YOU")
+        """What the human or an input script does now. Waits for Enter (or End in the game), so the server never runs ahead."""
+        self._step("do", text, keys, "       [Enter or End when done] ", "YOU")
 
     def expect(self, who, dx, dz, dy=None):
         """Someone is where the scene needs them, also after the mod has had time to pull them back."""
@@ -356,11 +360,11 @@ class Stage:
 
     def shot(self, text):
         """Everything stands ready: record, or look, for as long as it takes."""
-        self._step("shot", text, "", "       [Enter or F9 when recorded] ", "SHOT")
+        self._step("shot", text, "", "       [Enter or End when recorded] ", "SHOT")
 
     def cue(self, text, seconds=3):
         """A shot in which the server does something: start recording, then Enter, then it happens."""
-        self._step("cue", text, "", "       [Enter or F9 starts the countdown] ", f"SHOT (it happens {seconds} s after Enter)")
+        self._step("cue", text, "", "       [Enter or End starts the countdown] ", f"SHOT (it happens {seconds} s after Enter)")
         if not self.check:
             time.sleep(seconds)
 

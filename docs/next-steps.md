@@ -1,6 +1,6 @@
 # State and next steps
 
-As of 2026-12-06, `main` has 0.10.0-dev.1 and branch `drifter` has 1.0.0-dev.1. Released: 0.6.1. The next release is 1.0.
+As of 2026-12-06, `main` has 1.0.0-dev.1. Released: 0.6.1. The next release is 1.0.
 
 ## Done
 
@@ -139,8 +139,12 @@ ModDB gallery cuts under 2 MB (M1, M2-ghost, M2-exile, M2-ban, M3, M4, M5) are i
    the tinted zombie; M6 (DontStarve: a ghost back alone at a rift) needs an open spot; re-record what changed (barrier,
    rituals); then new ModDB gallery cuts. ModDB takes a YouTube trailer and YouTube embeds in the description; gallery
    images at most 2 MB each (12).
-4. The mod's page in English (`docs/site/i18n/en.js`; now Polish only), before 1.0: ModDB readers mostly read English.
-5. New ModDB text (`docs/moddb-description.html` is from 0.6.1) and README read through for 1.0.
+4. Done 2026-12-06: the mod's page in English (`docs/site/i18n/en.js`, the default for browsers not in Polish; preset tags
+   and texts come from the configurator's translations), the Polish page brought up to 1.0 (aiming, chooser, the gear's
+   hint, 7 presets, the drifter), new ModDB text (`docs/moddb-description.html`), GitHub release notes
+   (`docs/release-1.0.md`), README for 1.0. A scenario starts a server with the whole file 0.6.1 wrote (`old061`).
+   Recording scenes D1–D4 written in `shoot.py`, M2's drifter clip is now `M2-drifter`; not recorded yet.
+5. After the recordings: the page's videos (Drifter → D4, form Zombie → D1, DontStarve → M6; M2-zombie and W8 go).
 6. Release 1.0 in place of 0.6.1 (GitHub, ModDB, mruserv). mruserv runs 0.6.1 with an old config: watch the migration
    once on the real world.
 

@@ -1,49 +1,60 @@
-<p><strong>Death should matter. It shouldn't be the end.</strong></p>
-<p>Temporal Rebirth turns Vintage Story's hardcore lives into a cycle: earn lives with temporal gears, haunt the place where you fell when you run out, and come back the next day &mdash; or sooner, if a friend performs a ritual at a rift.</p>
+<p><strong>Temporal gears give extra lives. After your last death you can come back.</strong></p>
+<p>Vintage Story lets a world limit lives (<code>playerlives</code>). Whoever loses the last one usually stops playing in that world. With this mod, temporal gears give extra lives. After the last death you spend some time as a ghost, a drifter or an exile, depending on the server. You come back when the time is up or when a friend performs a ritual.</p>
+<p><a href="https://mrucznik.github.io/vs-temporal-rebirth/">Mod page with videos</a> &middot; <a href="https://mrucznik.github.io/vs-temporal-rebirth/configurator/">Web configurator</a> &middot; <a href="https://github.com/Mrucznik/vs-temporal-rebirth/wiki">Wiki</a></p>
 
 <h2>How it works</h2>
 <ul>
-<li><strong>Earn lives.</strong> Use a temporal gear the usual way (hold right click on the ground, as when setting your spawn point) and gain an extra life.</li>
-<li><strong>Last life.</strong> Each death costs a life. When you have none left, you don't respawn.</li>
-<li><strong>Become a ghost.</strong> You stay in the world as a spectator, bound to the place where you died. Wander too far and you are pulled back.</li>
-<li><strong>Return.</strong> The next morning you wake up at your spawn point. Or a living friend can bring you back sooner: they hold a temporal gear beside an active rift, the gear shatters, and you return at their side.</li>
+<li><strong>Lives from gears.</strong> Use a temporal gear the usual way (hold the right button on a block, as when setting your spawn point) and you get an extra life.</li>
+<li><strong>The last death.</strong> While you have lives, you respawn as usual. After the last one you take the form the server chose, for a set time and in a set place.</li>
+<li><strong>Coming back.</strong> When the time is up you are back with one life. A living friend can bring you back sooner: they take a temporal gear in hand, look at your ghost and hold the right button for 3.5 seconds. The gear is used up.</li>
 </ul>
-<p>If several ghosts are waiting, the friend chooses whom to bring back with <code>/rebirth target &lt;name&gt;</code>. Only ghosts who are online can be revived.</p>
 
-<h2>Compatibility</h2>
+<h2>Forms</h2>
 <ul>
-<li><strong>Install on both client and server.</strong></li>
-<li><strong><a href="https://mods.vintagestory.at/downed">Downed</a></strong>: works together. Being downed is not death; only bleeding out, giving up or being executed costs a life.</li>
-<li><strong>Temporal Lives</strong>: do not use both. They change the same game code; Temporal Rebirth already includes earning lives from gears.</li>
+<li><strong>Ghost</strong> (the default). You fly but cannot touch anything or pass through walls. A barrier keeps you near where you died. Others see a wisp; a player holding a gear sees your echo, a silhouette with your name.</li>
+<li><strong>Drifter.</strong> You walk the world in a drifter's body and crawl when sneaking. No items, no building, no chests. You fight bare-handed and throw stones by holding the right button with an empty hand. Drifters take you for one of their own, and temporal stability shows at zero without hurting you. A tinted zombie look is also available.</li>
+<li><strong>Spectator.</strong> Like a ghost, but you fly through walls and nobody sees you.</li>
+<li><strong>Exile.</strong> You play as usual, but in a place the admin marked, usually far from your base, until the time is up.</li>
+<li><strong>Ban.</strong> The server disconnects you and tells you when you can come back. A ritual can lift the ban.</li>
 </ul>
+
+<h2>Presets</h2>
+<ul>
+<li><strong>Ghost</strong> (default): a ghost where you died until 06:00 the next day. A ritual next to it brings you back on the spot.</li>
+<li><strong>Rift</strong>: a ghost with no time limit. A friend brings you back with a ritual at a temporal rift.</li>
+<li><strong>Drifter</strong>: half an hour as a drifter. A ritual next to it brings you back; standing in a rift brings you back alone for 2 bars of health.</li>
+<li><strong>Exile</strong>: 24 hours far away. You die at the end and come back with all starting lives.</li>
+<li><strong>Timeout</strong>: a 24-hour ban. A ritual at a rift lifts it.</li>
+<li><strong>DontStarve</strong>: a ghost until you get back. At a rift you come back alone or with a living player's help, losing health for good each time. A gear offered to the rift gives it back.</li>
+<li><strong>Hardcore</strong>: a 7-day ban, no ritual.</li>
+</ul>
+<p>Everything else can be set separately: form, place (where you died, the spawn point, a marked place or a zone of land claims), time, where and how rituals work, what a life costs with the Downed mod, and every message. The <a href="https://mrucznik.github.io/vs-temporal-rebirth/configurator/">configurator</a> writes the config file or a single <code>/rebirth import</code> command.</p>
 
 <h2>Server setup</h2>
-<p>The mod only does something on worlds with limited lives. Pick the number of lives when creating the world, or on an existing world run:</p>
-<p><code>/worldconfig playerlives 3</code></p>
-<p>then restart the server. Rifts must be enabled for the ritual (they are by default).</p>
-
-<h2>Config</h2>
-<p>File: <code>ModConfig/temporalrebirth.json</code> on the server.</p>
-<ul>
-<li><code>LivesPerGear</code> (default <code>1</code>) &mdash; lives gained per temporal gear. <code>-1</code> uses the world's <code>temporalGearRespawnUses</code>.</li>
-<li><code>ReturnMode</code> (default <code>NextDay</code>) &mdash; <code>NextDay</code>, <code>Hours</code> or <code>Disabled</code> (ritual only).</li>
-<li><code>NextDayResetHour</code> (default <code>6</code>) &mdash; hour of the server's local time when ghosts from the previous day return.</li>
-<li><code>ReturnAfterHours</code> (default <code>24</code>) &mdash; waiting time when <code>ReturnMode</code> is <code>Hours</code>.</li>
-<li><code>GhostNoClip</code> (default <code>false</code>) &mdash; <code>false</code>: ghosts fly but cannot pass through blocks; <code>true</code>: they pass through walls like a vanilla spectator.</li>
-<li><code>GhostTetherRadius</code> (default <code>24</code>) &mdash; how far a ghost may drift from where it died, in blocks. <code>0</code> = no limit.</li>
-<li><code>RitualRiftRange</code> (default <code>8</code>) &mdash; how close to a rift the friend must stand, in blocks.</li>
-<li><code>RitualReviveAt</code> (default <code>Caster</code>) &mdash; where the ritual brings the ghost back: <code>Caster</code> (next to the friend; can be used to travel), <code>DeathSpot</code> or <code>Spawn</code>.</li>
-<li><code>RitualCooldownHours</code> (default <code>0</code>) &mdash; hours before the same player can be revived by a ritual again. <code>0</code> = no limit.</li>
-<li><code>ReturnHealthPercent</code>, <code>ReturnSatietyPercent</code> (default <code>100</code>) &mdash; cap health and satiety after coming back, in percent. <code>100</code> keeps vanilla respawn values (full health, half satiety).</li>
-</ul>
+<ol>
+<li>Put the mod on the server. Players get it from Mod DB when they join.</li>
+<li>Turn on limited lives: <code>/worldconfig playerlives 3</code>, then restart. Without a limit the mod does nothing.</li>
+<li>Pick a preset: <code>/rebirth preset Drifter</code>, or paste a command from the configurator. Check with <code>/rebirth config show</code>.</li>
+</ol>
+<p>A config from 0.6.x is converted on the first start and behaves as before.</p>
 
 <h2>Commands</h2>
 <ul>
-<li><code>/rebirth lives</code> &mdash; how many lives you have left</li>
-<li><code>/rebirth ghosts</code> &mdash; who is waiting and when they come back</li>
-<li><code>/rebirth target &lt;ghost&gt;</code> &mdash; choose whom your next ritual brings back</li>
-<li><code>/rebirth revive &lt;player&gt;</code> &mdash; admin: bring a ghost back where they stand</li>
+<li><code>/rebirth lives</code>: your lives left</li>
+<li><code>/rebirth ghosts</code>: who is waiting and when they come back</li>
+<li><code>/rebirth target &lt;player&gt;</code>: whom your next ritual brings back</li>
+<li><code>/rebirth revive &lt;player&gt;</code>, <code>/rebirth setlives &lt;player&gt; &lt;n&gt;</code>: for admins</li>
+<li><code>/rebirth preset</code>, <code>/rebirth config</code>, <code>/rebirth import</code>, <code>/rebirth point</code>: settings</li>
 </ul>
+<p>Each admin action has its own privilege. See <a href="https://github.com/Mrucznik/vs-temporal-rebirth/wiki/Commands-and-Permissions">Commands and Permissions</a>.</p>
 
-<h2>Status</h2>
-<p>Early version. Please report bugs and ideas on <a href="https://github.com/Mrucznik/vs-temporal-rebirth/issues">GitHub</a>. Source code is MIT licensed.</p>
+<h2>Compatibility</h2>
+<ul>
+<li>Vintage Story <strong>1.22.7</strong>, on the server and on every client.</li>
+<li><strong><a href="https://mods.vintagestory.at/downed">Downed</a></strong>: works together. By default only death costs a life; the server can make being downed cost one too.</li>
+<li><strong>Temporal Lives</strong>: do not install both. They change the same game code, and this mod already gives lives from gears.</li>
+</ul>
+<p>Texts in English, Polish, German and Russian.</p>
+
+<h2>Feedback</h2>
+<p>Report bugs and ideas on <a href="https://github.com/Mrucznik/vs-temporal-rebirth/issues">GitHub</a>. Source code is MIT licensed.</p>

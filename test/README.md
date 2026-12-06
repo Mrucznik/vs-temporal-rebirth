@@ -13,7 +13,7 @@
 |---|---|
 | `bots/` | players without graphics: join, chat, respawn, leave |
 | `helper/` | server mod for tests only: reads state, uses gears, adds rifts, deals damage, moves clocks |
-| `guide/` | client mod for manual sessions (`scenes/play.py` installs it): the current step, progress and the server's own checks (✓/✗) in the top left corner of the game. End (or `.d`) = done, Home = report a problem (screenshot + a few words), F10 hides it; `.ok`, `.bug`, `.idea <text>`, `.n <text>`, `.skip` (next scene), `.redo` (scene again). Talks to play.py through files in the client's `guide/` folder, so the server never knows. F9 sent by xdotool does not reach the game |
+| `guide/` | client mod for manual sessions (`scenes/play.py` installs it): the current step, progress and the server's own checks (✓/✗) in the top left corner of the game. End (or `.d`) = done, Home = report a problem (screenshot + a few words), Page Down hides it; `.ok`, `.bug`, `.idea <text>`, `.n <text>`, `.skip` (next scene), `.redo` (scene again). Talks to play.py through files in the client's `guide/` folder, so the server never knows. Not F9 or F10: the game took them for its Alt+F9 and Alt+F10 dev keys |
 | `harness.py` | starts servers and bots, waits for what should happen |
 | `steps.py` | steps the scenarios share: waiting for a phase, setting up a ghost or a zone, changing settings |
 | `scenarios/<mechanic>.py` | one file per mechanic: `lives`, `forms`, `places`, `returns`, `rituals`, `bans`, `config`, `downed` |

@@ -4,6 +4,7 @@
     test/scenes/gpu-display.sh start 7
     TRT_GPU=1 test/scenes/shoot.py M1 W5 W6 --display 7            (scenes that need no extra mod)
     TRT_GPU=1 test/scenes/shoot.py W2 W3A --display 7 --downed     (server and client with the Downed mod)
+    TRT_GPU=1 test/scenes/shoot.py D3 --display 7                  (temporal stability and hostile creatures on)
 
 Each scene stages itself from data (a preset, options, who stands where) and a few steps, records with x11grab and
 leaves NAME.gif, NAME.mkv and NAME.png (contact sheet) in the folder of its group. Never touches another display.
@@ -271,7 +272,7 @@ def m2(c):
     s.time(DUSK)
     s.arrive(funia, f"front Funia {c.cam.name} 3")
     aim(s, d, LEVEL)
-    with c.recording("M2-zombie", "modpage", (0, 0)):
+    with c.recording("M2-drifter", "modpage", (0, 0)):
         time.sleep(2.2)
     s.back(funia)
     # Exile: the camera at the edge of its place.
@@ -784,6 +785,125 @@ def z2(c):
     s.back(c.cam)
 
 
+# ---------- D: the drifter for 1.0 (recording plan of 2026-12-06) ----------
+
+def third_person(d):
+    d.key("F5")
+    time.sleep(1.5)
+
+
+def first_person(d):
+    d.key("F5")
+    time.sleep(1)
+    d.key("F5")
+    time.sleep(1)
+
+
+@scene("D1", "modpage", trim=(0.0, 0.0))
+def d1(c):
+    """The drifter close up, in third person from behind: standing, walking, then crawling while sneaking."""
+    s, d = c.s, c.d
+    c.base("Drifter", clock="17:30", people=(), mow=16)
+    s.lose(c.cam, "Survival")
+    s.age_revive()
+    s.time("17:30")
+    aim(s, d, LEVEL)
+    third_person(d)
+    try:
+        with c.recording("D1", "modpage", (0, 0)):
+            time.sleep(1.5)
+            d.x("keydown", "w")
+            time.sleep(2.5)
+            d.x("keydown", "shift")
+            time.sleep(3)
+            d.x("keyup", "w")
+            time.sleep(1.5)
+            d.x("keyup", "shift")
+            time.sleep(1)
+    finally:
+        d.x("keyup", "w")
+        d.x("keyup", "shift")
+        first_person(d)
+    s.back(c.cam)
+
+
+@scene("D2", "modpage", trim=(0.0, 0.0))
+def d2(c):
+    """The drifter throws a stone at a living player: the arm, the hit, the stone gone a moment after it lands."""
+    s, d = c.s, c.d
+    c.base("Drifter", clock="17:30", dist=7)
+    s.lose(c.cam, "Survival")
+    s.age_revive()
+    aim(s, d, LEVEL)
+    third_person(d)
+    try:
+        with c.recording("D2", "modpage", (0, 0)):
+            time.sleep(0.8)
+            d.x("keydown", "Scroll_Lock")
+            time.sleep(1.2)
+            d.x("keyup", "Scroll_Lock")
+            time.sleep(3.5)
+    finally:
+        first_person(d)
+    s.back(c.cam)
+
+
+@scene("D3", "modpage", mods=("unstable",))
+def d3(c):
+    """Night among real drifters, which leave the camera alone; the screen as at zero temporal stability. First person, so
+    the rust of the screen is seen; the world has temporal stability and hostile creatures."""
+    s, d = c.s, c.d
+    c.base("Drifter", clock="12:00", people=(), mow=20)
+    s.lose(c.cam, "Survival")
+    s.age_revive()
+    s.time("22:30")
+    (fx, fz), (sx, sz) = c.vectors()
+    away(c, "Finn")
+    for ahead, side in ((7, -2), (9, 2), (12, 0)):
+        s.w.trt(f"spawn {c.cam.name} drifter-normal {round(fx * ahead + sx * side)} {round(fz * ahead + sz * side)}")
+    time.sleep(3)
+    aim(s, d, LEVEL)
+    with c.recording("D3", "modpage"):
+        time.sleep(1.5)
+        d.x("keydown", "w")
+        try:
+            time.sleep(5)
+        finally:
+            d.x("keyup", "w")
+        time.sleep(3)
+    s.time("12:00")
+    s.back(c.cam)
+
+
+@scene("D4", "modpage")
+def d4(c):
+    """The drifter walks into a rift, the bar fills, and it comes back in its own body (third person)."""
+    s, d = c.s, c.d
+    c.base("Drifter", clock="17:30", people=(), mow=16)
+    s.w.trt("clearrifts")
+    s.lose(c.cam, "Survival")
+    s.age_revive()
+    (fx, fz), _ = c.vectors()
+    away(c, "Finn")
+    s.w.trt(f"riftnear {c.cam.name} {round(fx * 4)} 1 {round(fz * 4)} 3")
+    time.sleep(2)
+    aim(s, d, LEVEL)
+    third_person(d)
+    try:
+        with c.recording("D4", "modpage"):
+            time.sleep(1)
+            d.x("keydown", "w")
+            try:
+                time.sleep(1.6)
+            finally:
+                d.x("keyup", "w")
+            c.cam.until(form=None, mode="Survival", alive=True, timeout=20)
+            time.sleep(2.5)
+    finally:
+        first_person(d)
+        s.w.trt("clearrifts")
+
+
 @scene("W18", "wiki")
 def w18(c):
     s, d = c.s, c.d
@@ -849,15 +969,20 @@ def main():
     options.add_argument("--downed", action="store_true")
     args = options.parse_args()
     if not args.names:
-        print(" ".join(f"{n}{'*' if m else ''}" for n, (_, _, m, _) in SCENES.items()))
+        print(" ".join(f"{n}{'*' if 'downed' in m else '+' if m else ''}" for n, (_, _, m, _) in SCENES.items()))
+        print("* needs --downed; + has a world of its own (run it alone)")
         return 0
     names = [n.upper() for n in args.names]
     install_mod()
     unknown = [n for n in names if n not in SCENES]
     if unknown:
         sys.exit("no such scene: " + ", ".join(unknown))
-    mods = ("downed",) if args.downed else ()
-    if any(bool(SCENES[n][2]) != args.downed for n in names):
+    # One server for the run, so all scenes need the same world: Downed (W2, W3*), temporal stability on (D3), or neither.
+    worlds = {SCENES[n][2] for n in names}
+    if len(worlds) > 1:
+        sys.exit("these scenes need different worlds, run them apart: " + ", ".join(f"{n} {SCENES[n][2] or '()'}" for n in names))
+    mods = worlds.pop()
+    if args.downed != ("downed" in mods):
         sys.exit("scenes marked * need --downed, the others must not have it")
     if auto.others_running():
         sys.exit("another test server or test/run.py is running")

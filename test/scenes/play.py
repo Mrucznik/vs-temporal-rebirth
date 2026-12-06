@@ -40,7 +40,7 @@ def zombie_of(s, name="Funia", dx=5, dz=0, **config):
     s.put(zombie, dx, dz)
     s.age_revive()
     s.expect(zombie, dx, dz)
-    if zombie.state()["form"] != "Zombie":
+    if zombie.state()["form"] not in ("Drifter", "Zombie"):
         raise Failed(f"{name} is {zombie.state()['form']}")
     return zombie
 

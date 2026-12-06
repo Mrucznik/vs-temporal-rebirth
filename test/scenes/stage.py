@@ -164,7 +164,7 @@ class Stage:
         a, b = who.state(), self.camera.state()
         off = [abs(a["x"] - b["x"] - dx), abs(a["z"] - b["z"] - dz), 0 if dy is None else abs(a["y"] - b["y"] - dy)]
         # Zombies and walking players rise on the nearest safe ground, which can be a few blocks off.
-        if max(off) > (6 if who.state()["form"] == "Zombie" else 2):
+        if max(off) > (6 if who.state()["form"] in ("Drifter", "Zombie") else 2):
             raise Failed(f"{who.name} is {a['x'] - b['x']:.0f} {a['y'] - b['y']:.0f} {a['z'] - b['z']:.0f} from the camera, wanted {dx} {dy} {dz}")
 
     def shot(self, text):

@@ -70,6 +70,13 @@ def meadow(s):
     return found
 
 
+def level(s, r=10):
+    """A flat, empty square of grass around the camera, so bots put beside it stand level with it, not in a hollow."""
+    meadow(s)
+    s.box(s.camera, GRASS, -r, -3, -r, r, -1, r)
+    s.box(s.camera, AIR, -r, 0, -r, r, 6, r)
+
+
 def pilot_people(s):
     """Settings, weather and Funia, before the camera player looks around."""
     s.bot("Funia")
@@ -414,6 +421,7 @@ def t11(s):
 @scene("T12", "0.10 rituals on a client: hint, hold (sound, motes, bar, end sound), aiming at a ghost, chooser, cooldown, rift")
 def t12(s):
     cam = s.camera
+    level(s)
     gear = "game:gear-temporal"
     # The test harness pins rituals at rifts for the Ghost preset; the preset itself has them next to the ghost.
     here = {"Time.Duration": "24h", "Ritual.Where": "NearPlayer", "Ritual.ReviveAt": "InPlace"}
@@ -470,6 +478,7 @@ def t12(s):
 @scene("T13", "a zombie with real input: weapons, tools, food, blocks, creatures")
 def t13(s):
     cam = s.camera
+    level(s)
     finn = s.bot("Finn")
     s.put(finn, 4, 0)
     use(s.w, "Drifter", **{"Time.Duration": "24h"})
@@ -489,6 +498,7 @@ def t13(s):
 @scene("T14", "Downed: a zombie downed (timer and Downed texts), then the last death after a Downed revive", mods=("downed",))
 def t14(s):
     cam = s.camera
+    level(s)
     use(s.w, "Drifter", **{"Time.Duration": "24h"})
     s.lose(cam, "Survival")
     use(s.w, "Ghost", **{"Lives.Count": "Downs"})
@@ -514,6 +524,7 @@ def t14(s):
 @scene("T15", "Don't Starve: back alone at a rift, revival without a gear for health, a gear offered to the rift")
 def t15(s):
     cam = s.camera
+    level(s)
     funia = s.bot("Funia")
     s.weather("clearsky")
     use(s.w, "DontStarve")
@@ -788,6 +799,7 @@ def main():
     options.add_argument("--no-build", action="store_true")
     options.add_argument("--session", action="store_true",
                          help="a manual session: check the scenes first, then start the client here and keep it connected")
+    options.add_argument("--no-check", action="store_true", help="a session without the check by bots first (a restart mid-session)")
     options.add_argument("--from", dest="start", default="", help="resume at a scene or a step: T16 or T16.3")
     args = options.parse_args()
     if args.list or not args.names:
@@ -805,7 +817,7 @@ def main():
         sys.exit("a test server or test/run.py is already running; not starting another one")
     if not args.no_build:
         harness.build()
-    if args.session and not args.check:
+    if args.session and not args.check and not args.no_check:
         print("Checking the scenes without a client first…", flush=True)
         checked = subprocess.run([sys.executable, __file__, "--check", "--no-build", *names])
         if checked.returncode:

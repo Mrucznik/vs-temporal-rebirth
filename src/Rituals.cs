@@ -218,9 +218,15 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
     {
         holds.Remove(caster.PlayerUID);
         RitualState state = Hint(caster).State;
-        if (state == RitualState.Offer && blockSel != null)
+        // A gear is offered looking at the rift itself, in the air or with a block behind it.
+        if (state == RitualState.Offer)
         {
-            holds[caster.PlayerUID] = (blockSel.Position.ToVec3d().Add(blockSel.HitPosition), 0, false);
+            if (RitualAim.AimedRift(caster.Entity, config.RitualRange) is not { } rift)
+            {
+                return false;
+            }
+
+            holds[caster.PlayerUID] = (rift, 0, blockSel == null);
             return true;
         }
 
@@ -283,7 +289,12 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
         pending.Remove(caster.PlayerUID);
         if (Hint(caster).State == RitualState.Offer)
         {
-            bargain.Offer(caster, slot);
+            // Only to the rift looked at (the client starts no hold otherwise; this keeps the server to it too).
+            if (RitualAim.AimedRift(caster.Entity, config.RitualRange) != null)
+            {
+                bargain.Offer(caster, slot);
+            }
+
             return;
         }
 
@@ -679,7 +690,10 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
         }
 
         Vec3d eyes = RitualAim.Eyes(caster);
-        revived.Entity.Pos.Yaw = RitualAim.YawTowards(revived.Entity.Pos.XYZ, eyes);
+        // The body too, and what is sent to others: without it they see the revived standing as before until it moves.
+        EntityPlayer body = revived.Entity;
+        body.ServerPos.Yaw = body.Pos.Yaw = body.BodyYaw = RitualAim.YawTowards(body.Pos.XYZ, eyes);
+        body.ServerPos.HeadYaw = body.Pos.HeadYaw = 0;
         channel.SendPacket(new FacePacket { X = eyes.X, Y = eyes.Y, Z = eyes.Z }, revived);
     }
 

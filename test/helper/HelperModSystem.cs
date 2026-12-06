@@ -102,6 +102,7 @@ public sealed class HelperModSystem : ModSystem
         Add("view", a => View(Player(a)), parsers.Word("player"));
         Add("front", a => Front(Player(a), Find((string)a[1]), (int)a[2]), parsers.Word("player"), parsers.Word("other"), parsers.Int("distance"));
         Add("turn", a => Turn(Player(a), (int)a[1]), parsers.Word("player"), parsers.Int("degrees"));
+        Add("facerift", a => FaceRift(Player(a)), parsers.Word("player"));
         Add("meadow", a => Meadow(Player(a)), parsers.Word("player"));
         Add("glide", a => Glide(Player(a), (int)a[1], (int)a[2], (int)a[3], (int)a[4]), parsers.Word("player"), parsers.Int("dx"), parsers.Int("dy"), parsers.Int("dz"), parsers.Int("milliseconds"));
         Add("dress", a => Dress(Player(a), (int)a[1]), parsers.Word("player"), parsers.Int("look"));
@@ -330,13 +331,31 @@ public sealed class HelperModSystem : ModSystem
         };
         rifts.riftsById[rift.RiftId] = rift;
         rifts.BroadCastRifts();
+        // The game closes the rifts over a player's cap within minutes (oldest end first, so ours only when the cap is
+        // low, as after /rift test spawn); scene rifts stay until clearrifts.
+        ours.Add(rift.RiftId);
+        keepRifts ??= api.Event.RegisterGameTickListener(_ =>
+        {
+            double later = api.World.Calendar.TotalHours + 1000;
+            foreach (int id in ours)
+            {
+                if (rifts.riftsById.TryGetValue(id, out Rift? kept))
+                {
+                    kept.DieAtTotalHours = later;
+                }
+            }
+        }, 1000);
         return new { rift.RiftId };
     }
+
+    private readonly HashSet<int> ours = new();
+    private long? keepRifts;
 
     private object ClearRifts()
     {
         var rifts = api.ModLoader.GetModSystem<ModSystemRifts>();
         rifts.riftsById.Clear();
+        ours.Clear();
         rifts.BroadCastRifts();
         return new { ok = true };
     }
@@ -404,6 +423,23 @@ public sealed class HelperModSystem : ModSystem
     }
 
     /// <summary>Scenes: turns a bot's body and head; how a client draws a yaw is found by looking.</summary>
+    /// <summary>Turns a player to the nearest rift, level, as a person offering a gear to it would look.</summary>
+    private object FaceRift(IServerPlayer p)
+    {
+        var rifts = api.ModLoader.GetModSystem<ModSystemRifts>();
+        EntityPlayer e = p.Entity;
+        Rift? rift = rifts.riftsById.Values.OrderBy(r => r.Position.SquareDistanceTo(e.Pos.XYZ)).FirstOrDefault();
+        if (rift == null)
+        {
+            return new { ok = false };
+        }
+
+        float yaw = (float)Math.Atan2(-(rift.Position.X - e.Pos.X), -(rift.Position.Z - e.Pos.Z));
+        e.ServerPos.Yaw = e.Pos.Yaw = e.BodyYaw = yaw;
+        e.ServerPos.Pitch = e.Pos.Pitch = 0;
+        return new { ok = true, yaw };
+    }
+
     private object Turn(IServerPlayer p, int degrees)
     {
         // A bot sends no positions, so the yaw is set where the server sends it from.

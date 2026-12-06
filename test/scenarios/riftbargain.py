@@ -1,4 +1,5 @@
 """What rifts take and give back: revivals for health, a gear offered to a rift, a ghost coming back alone (Don't Starve)."""
+import math
 import time
 from harness import check
 from steps import consistent, ghost, leave, settings, slow
@@ -35,9 +36,17 @@ def a_gear_offered_to_a_rift_gives_health_back(w):
     ala.until(mode="Survival", alive=True, timeout=20)
     consistent(w, ala)
     check(max_health(ala) == FULL - 2, f"lost 2 first: {max_health(ala)}")
+    # A rift a few blocks ahead, at eye level: the gear goes only to the rift looked at.
+    w.trt("clearrifts")
+    w.trt("riftnear Ogb 3 1 0 3")
     hint = w.trt("hint Ogb")
     check(hint["state"] == "Offer" and hint["health"] == 2, f"the gear offers itself to the rift: {hint}")
-    check(ala.gear(), "the gear is taken")
+    yaw = w.trt("facerift Ogb")["yaw"]
+    w.trt(f"turn Ogb {round(math.degrees(yaw)) + 180}")
+    check(not ala.gear(), "looking away from the rift, the gear stays")
+    check(max_health(ala) == FULL - 2, f"nothing given back: {max_health(ala)}")
+    w.trt("facerift Ogb")
+    check(ala.gear(), "looking at the rift, the gear is taken")
     check(max_health(ala) == FULL, f"health back: {max_health(ala)}")
     check(w.trt("hint Ogb")["state"] != "Offer", "nothing more to buy back")
     w.trt("clearrifts")

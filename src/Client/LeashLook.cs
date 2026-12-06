@@ -59,7 +59,7 @@ internal class LeashLook : IRenderer
 
         Vec3d origin = player.CameraPos;
         Vec3d middle = origin.AddCopy(0, player.LocalEyePos.Y * 0.6, 0);
-        (Vec3d edge, Vec3d normal) = shape.NearestEdge(middle);
+        (Vec3d edge, _) = shape.NearestEdge(middle);
         double wallDist = edge.DistanceTo(middle);
         if (wallDist > VisibleAt)
         {
@@ -97,8 +97,6 @@ internal class LeashLook : IRenderer
         }
 
         p.Uniform("player", Relative(middle, origin));
-        p.Uniform("wallPoint", Relative(edge, origin));
-        p.Uniform("wallNormal", (float)normal.X, (float)normal.Y, (float)normal.Z);
         p.Uniform("wallDist", (float)wallDist);
         for (int i = 0; i < hits.Length; i++)
         {

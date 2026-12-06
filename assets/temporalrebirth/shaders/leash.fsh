@@ -19,8 +19,6 @@ uniform vec4 boxMin[8];
 uniform vec4 boxMax[8];
 uniform vec3 anchor;     // boxes: a fixed point of the world, seen from the camera, so the pattern stays on the walls
 uniform vec3 player;     // seen from the camera
-uniform vec3 wallPoint;  // the point of the wall nearest to the player, seen from the camera
-uniform vec3 wallNormal; // there, pointing out
 uniform float wallDist;  // how far the player is from it
 uniform vec4 hit0;       // seen from the camera; w = seconds ago, negative = none
 uniform vec4 hit1;
@@ -176,8 +174,8 @@ void main() {
 	float near = 1.0 - smoothstep(1.5, 9.0 + 8.0 * approach, away);
 	float far = 1.0 - smoothstep(40.0, 80.0, t);
 
-	float leap = step(0.93, fract(sin(floor(time * 2.0) * 12.9898) * 43758.5453)) * 0.8;
-	float clock = time + leap;
+	// Everything moves smoothly: no jumps in time.
+	float clock = time;
 	// Time moves the noise through space, slowly and not along any wall, so the pattern changes rather than slides.
 	vec3 drift = vec3(0.031, 0.017, -0.023);
 	float closeness = 1.0 - smoothstep(0.4, 1.3, wall); // practically only within a block of the wall
@@ -237,6 +235,8 @@ void main() {
 	float major = smoothstep(width * 1.5, 0.0, min(fract(level / 5.0), 1.0 - fract(level / 5.0)) * 5.0);
 	float gearLine = gearOn * show;
 	float lines_ = (iso * 0.55 + major * 0.45) * (0.15 * appear * far + show);
+	// Seen at a grazing angle the lines crowd into a dotted haze (moire): fade them where a pixel spans several lines.
+	lines_ *= 1.0 - smoothstep(0.25, 0.6, fwidth(level));
 	// The rings that crowd round each gear are dimmer, so the gears stay the thing to see.
 	lines_ *= 1.0 - 0.45 * smoothstep(0.18, 0.0, gearField);
 
@@ -265,7 +265,8 @@ void main() {
 	float rim = smoothstep(-0.25, 0.0, smokeLevel) * (1.0 - fill);
 	// Dark strands reaching out from the smoke, like the hairs around a rift.
 	float hairNoise = valuenoise(vec3(dot(qs, e * across.x + u * across.y) * 2.5, dot(qs, e * along.x + u * along.y) * 0.25, clock * 0.2));
-	float hair = smoothstep(0.045, 0.0, abs(hairNoise - 0.5)) * rim * 1.3;
+	// Thin and faint: thick near-black strands read as black smears. Faded where the noise is stretched (grazing angles).
+	float hair = smoothstep(0.02, 0.0, abs(hairNoise - 0.5)) * rim * 0.6 * (1.0 - smoothstep(0.015, 0.06, fwidth(hairNoise)));
 	// The world behind bends and rusts near the smoke (the rift's sepia, darkened).
 	vec2 bend = warp * 0.05 * (rim + fill) + vec2(valuenoise(q * 3.0 + drift * clock * 32.0) - 0.5) * 0.01 * rim;
 	vec3 seen;
@@ -285,44 +286,50 @@ void main() {
 	core = mix(core, vec3(0.45, 0.10, 0.03) * (0.6 + 0.8 * churn), push * 0.7);
 	vec3 rgb = mix(seen, rust, rim * 0.8);
 	rgb = mix(rgb, core, fill * 0.5);
-	rgb = mix(rgb, vec3(0.03, 0.01, 0.01), hair);
+	rgb = mix(rgb, vec3(0.14, 0.04, 0.025), hair);
 	// From about 4 blocks the barrier grows less see-through where the ghost is: a dark rift veil over the world close to
 	// it, with the lines, gears and bolts still drawn on top. Farther along the wall it stays clear.
 	float solid = (1.0 - smoothstep(0.5, 4.0, wall)) * appear * (1.0 - smoothstep(3.0, 9.0, away));
 	rgb = mix(rgb, vec3(0.085, 0.022, 0.016), solid * 0.65);
 
-	// Bolts: in random places and directions over the wall near the ghost, more of them the closer it is. Each is a
-	// jagged path between two random points that tapers towards its end, with a soft glow and a fainter twin a little
-	// apart, which gives it some depth. They are drawn on the plane of the wall where the ghost is nearest to it.
-	vec3 e0, u0;
-	tangents(wallNormal, e0, u0);
-	vec2 lp = vec2(dot(p - wallPoint, e0), dot(p - wallPoint, u0));
+	// Bolts: each on a fixed cell of the wall (5 blocks; the wall's own grid g, so they stay where they struck while the
+	// player moves and never stretch over a wall at another angle), seen only near the ghost and more often the closer it
+	// is. Each is a jagged path between two random points that tapers towards its end, with a soft glow and a fainter twin.
+	const float CELL = 5.0;
+	vec2 lp = g;
+	vec2 cell = floor(lp / CELL);
 	float bolt = 0.0, boltGlow = 0.0;
-	int count = min(8, int(1.0 + 7.0 * approach * approach + 4.0 * pushNow));
-	for (int k = 0; k < 8; k++) {
-		if (k >= count) break;
-		float rate = 0.9 + 0.31 * float(k);
-		float slot = floor(clock * rate + float(k) * 0.37);
-		float life = fract(clock * rate + float(k) * 0.37);
-		if (hash(vec2(slot, float(k) + 3.0)) < 0.5 - 0.3 * approach) continue;
-		vec2 a = (vec2(hash(vec2(slot, float(k) + 9.0)), hash(vec2(slot, float(k) + 4.0))) - 0.5) * vec2(16.0, 9.0);
-		float ang = hash(vec2(slot, float(k) + 7.0)) * 6.2831;
-		vec2 bEnd = a + vec2(cos(ang), sin(ang)) * (2.0 + 4.0 * hash(vec2(slot, float(k) + 2.0)));
+	float chance = 0.2 + 0.5 * approach * approach + 0.3 * pushNow;
+	for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+		vec2 c = cell + vec2(i, j);
+		float rate = 0.6 + 0.5 * hash(c + 1.7);
+		float phase = hash(c + 8.3);
+		float slot = floor(clock * rate + phase);
+		float life = fract(clock * rate + phase);
+		vec2 key = c * 1.31 + slot * 0.173;
+		if (hash(key + 3.0) > chance) continue;
+		vec2 a = (c + vec2(hash(key + 9.0), hash(key + 4.0))) * CELL;
+		float ang = hash(key + 7.0) * 6.2831;
+		vec2 bEnd = a + vec2(cos(ang), sin(ang)) * (2.0 + 3.0 * hash(key + 2.0));
 		vec2 ab = bEnd - a; float len = length(ab); vec2 bdir = ab / len, nrm = vec2(-bdir.y, bdir.x);
 		float s = dot(lp - a, bdir) / len;
 		if (s <= -0.02 || s >= 1.0) continue;
 		float off = dot(lp - a, nrm);
 		// The path strays 0.6 at most; past 1.5 its glow is under 0.002.
 		if (abs(off) > 1.5) continue;
+		float seed = hash(key + 5.0) * 50.0;
 		float span = smoothstep(-0.02, 0.06, s) * (1.0 - smoothstep(0.8, 1.0, s));
-		float jag = ((valuenoise(vec3(s * len * 2.2, slot, float(k))) - 0.5) * 0.9 + (valuenoise(vec3(s * len * 8.0, slot, float(k) + 2.0)) - 0.5) * 0.25) * sin(s * 3.14159);
+		float jag = ((valuenoise(vec3(s * len * 2.2, slot, seed)) - 0.5) * 0.9 + (valuenoise(vec3(s * len * 8.0, slot, seed + 2.0)) - 0.5) * 0.25) * sin(s * 3.14159);
 		float dx = abs(off - jag);
 		float twin = abs(off - jag * 0.8 - 0.18);
 		float taper = mix(0.06, 0.004, s);
-		float fade = (1.0 - smoothstep(0.3, 1.0, life)) * (0.7 + 0.3 * sin(life * 60.0 + float(k)));
+		float fade = (1.0 - smoothstep(0.3, 1.0, life)) * (0.7 + 0.3 * sin(life * 60.0 + seed));
 		bolt = max(bolt, (smoothstep(taper, 0.0, dx) + smoothstep(taper * 0.6, 0.0, twin) * 0.35) * span * fade);
 		boltGlow = max(boltGlow, exp(-dx * 4.0) * span * fade * 0.6);
 	}
+	// Near the ghost only, and not where a sphere's grid pinches.
+	float boltNear = (1.0 - smoothstep(4.0, 14.0, away)) * pole;
+	bolt *= boltNear; boltGlow *= boltNear;
 	bolt *= appear; boltGlow *= appear;
 
 	// Contour lines in the rift smoke's dark maroon instead of glowing orange; the major ones a touch warmer.

@@ -86,6 +86,8 @@ internal class RitualClient
     }
 
     /// <summary>The ghost the own player looks at, as the server will work it out; ranges are the server's to check.</summary>
+    private Vec3d? AimedRift() => api.World.Player?.Entity is { } self ? RitualAim.AimedRift(self, 64) : null;
+
     private Vec3d? AimedGhost()
     {
         if (api.World.Player?.Entity is not { } self)
@@ -187,11 +189,18 @@ internal class RitualClient
     {
         if (blockSel == null)
         {
-            // Into the air: only a ritual aimed at a ghost begins there.
+            // Into the air: only a ritual aimed at a ghost, or a gear offered to the rift looked at, begins there.
             if (hint is { State: RitualState.Ready, LookAtGhost: true } && AimedGhost() is { } ghost)
             {
                 handling = EnumHandHandling.PreventDefault;
                 BeginHold(ghost, true);
+                return false;
+            }
+
+            if (hint is { State: RitualState.Offer } && AimedRift() is { } inAir)
+            {
+                handling = EnumHandHandling.PreventDefault;
+                BeginHold(inAir, true);
                 return false;
             }
 
@@ -206,8 +215,17 @@ internal class RitualClient
 
         if (h.State == RitualState.Offer)
         {
-            handling = EnumHandHandling.PreventDefault;
-            BeginHold(blockSel.Position.ToVec3d().Add(blockSel.HitPosition), false);
+            // Only looking at the rift: the ground near it would otherwise take the gear (or set the spawn point).
+            if (AimedRift() is { } rift)
+            {
+                handling = EnumHandHandling.PreventDefault;
+                BeginHold(rift, false);
+            }
+            else if (firstEvent)
+            {
+                api.TriggerIngameError(this, "temporalrebirth-lookatrift", Lang.Get("temporalrebirth:offer-lookatrift"));
+            }
+
             return false;
         }
 

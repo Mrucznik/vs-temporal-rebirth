@@ -20,3 +20,8 @@ BŁĄD: 3
 BŁĄD: 1
 
 - **G1.6** BŁĄD: przy przytrzymaniu jest ok, ale przy spamowaniu nie zawsze animacja sie odpala
+
+## Podsumowanie (00:46)
+
+Bez uwag.
+

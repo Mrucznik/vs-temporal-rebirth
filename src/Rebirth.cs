@@ -40,6 +40,7 @@ internal class Rebirth(ICoreServerAPI api, RebirthConfig config, Afterlife after
         LifeRules.SetMayRespawn(player.Entity, !player.Entity.Alive && LifeRules.MayRespawn(player.Entity));
         Downs.Watch(player);
 
+        afterlife.StartCount(player.PlayerUID);
         LostPlayer? lost = afterlife.Get(player.PlayerUID);
         if (lost == null)
         {
@@ -351,6 +352,7 @@ internal class Rebirth(ICoreServerAPI api, RebirthConfig config, Afterlife after
     /// <summary>Called every few seconds.</summary>
     public void CheckReturns()
     {
+        bool counted = false;
         foreach (var (uid, lost) in afterlife.Players.ToList())
         {
             if (control.Online(uid) is not { } player)
@@ -358,11 +360,18 @@ internal class Rebirth(ICoreServerAPI api, RebirthConfig config, Afterlife after
                 continue;
             }
 
+            afterlife.CountOnline(uid, lost);
+            counted = true;
             returns.Check(uid, lost);
             if (lost.Phase == Phase.Serving)
             {
                 SyncTimer(player, lost);
             }
+        }
+
+        if (counted)
+        {
+            afterlife.Save();
         }
     }
 

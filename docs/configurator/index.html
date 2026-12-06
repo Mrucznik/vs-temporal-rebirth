@@ -334,7 +334,7 @@ function storyRows() {
   if (walks) who += S.limits(limitCount(form === "Zombie" ? "Zombie." : "Exile."));
   rows.push([S.rows.state, who]);
   if (!ban) rows.push([S.rows.where, placeText() + (walks && state["Place.At"] === "Zone" ? S.access[state["Place.Access"]] : "")]);
-  rows.push([S.rows.time, capital(durationText()) + (!ban && !forever && state["Time.ShowTimer"] ? S.timer : "")]);
+  rows.push([S.rows.time, capital(durationText()) + (!ban && !forever && !state["Time.Offline"] ? S.online : "") + (!ban && !forever && state["Time.ShowTimer"] ? S.timer : "")]);
   if (walks) rows.push([S.rows.dies, S.dies]);
 
   let back;

@@ -56,6 +56,9 @@ internal class RebirthConfig(IReadOnlyDictionary<string, JToken> values)
     public Duration Duration => Duration.TryParse(Text("Time.Duration"), out Duration d) ? d : throw new InvalidOperationException("validated on load");
     public bool ShowTimer => Flag("Time.ShowTimer");
 
+    /// <summary>Off: only the time spent online counts towards the wait. A ban always counts real time.</summary>
+    public bool TimeOffline => Flag("Time.Offline");
+
     public Place ReturnAt => Choice<Place>("Return.At");
     public int ReturnLives => Int("Return.Lives");
     public bool DieAtEnd => Flag("Return.DieAtEnd");

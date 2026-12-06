@@ -122,7 +122,10 @@ window.TR_SCHEMA = {
 
     { "key": "Time.Duration", "section": "time", "type": "duration", "default": "next day 06:00", "main": true,
       "label": "Na jak długo",
-      "help": "Czas rzeczywisty, nie czas gry. Płynie też, gdy gracz jest offline.", "file": "Np. \"12h\", \"7d\", \"next day 06:00\" albo \"forever\"." },
+      "help": "Czas rzeczywisty, nie czas gry.", "file": "Np. \"12h\", \"7d\", \"next day 06:00\" albo \"forever\"." },
+    { "key": "Time.Offline", "section": "time", "type": "bool", "default": true, "whenNot": { "Time.Duration": ["forever"] }, "when": { "OutOfLives": ["Ghost", "Spectator", "Zombie", "Player"] },
+      "label": "Czas płynie offline",
+      "help": "Wyłączone: liczy się tylko czas w grze, więc nie da się przeczekać kary poza serwerem. Przy banie czas płynie zawsze." },
     { "key": "Time.ShowTimer", "section": "time", "type": "bool", "default": true, "whenNot": { "Time.Duration": ["forever"] }, "when": { "OutOfLives": ["Ghost", "Spectator", "Zombie", "Player"] },
       "label": "Licznik na ekranie",
       "help": "Gracz cały czas widzi u góry ekranu, ile zostało do powrotu." },

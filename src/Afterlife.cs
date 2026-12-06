@@ -71,6 +71,9 @@ internal sealed class LostPlayer
     /// <summary>Moved to their spawn point, because where they died is no place to be.</summary>
     public bool AtSpawn { get; set; }
 
+    /// <summary>Seconds spent online while out of lives; the wait when time does not run offline.</summary>
+    public double OnlineSeconds { get; set; }
+
     /// <summary>How they come back, from <see cref="Phase.Returning"/> on.</summary>
     public Return? Return { get; set; }
 
@@ -95,6 +98,11 @@ internal class Afterlife(ICoreServerAPI api, RebirthConfig config)
     private Dictionary<string, LostPlayer> players = new();
     private Dictionary<string, double[]> points = new();
     private Dictionary<string, DateTime> rituals = new();
+
+    /// <summary>When the online time of each player was last counted; not saved.</summary>
+    private readonly Dictionary<string, DateTime> counted = new();
+
+    private static readonly TimeSpan MaxGap = TimeSpan.FromSeconds(10);
 
     /// <summary>Rules put together for a player, with what they were put together from.</summary>
     private readonly ConditionalWeakTable<LostPlayer, BoundRules> bound = new();
@@ -155,8 +163,40 @@ internal class Afterlife(ICoreServerAPI api, RebirthConfig config)
         return b.Rules;
     }
 
-    /// <summary>When it ends by itself, or null when it never does.</summary>
-    public DateTime? EndUtc(LostPlayer lost) => Rules(lost).Duration.EndUtc(lost.DiedAtUtc);
+    /// <summary>
+    /// When it ends by itself, or null when it never does. When time does not run offline, the moment it would end if the
+    /// player stayed online from now on.
+    /// </summary>
+    public DateTime? EndUtc(LostPlayer lost)
+    {
+        RebirthConfig rules = Rules(lost);
+        if (rules.Duration.EndUtc(lost.DiedAtUtc) is not { } end)
+        {
+            return null;
+        }
+
+        return rules.TimeOffline || rules.Form == Form.Ban
+            ? end
+            : DateTime.UtcNow + (end - lost.DiedAtUtc) - TimeSpan.FromSeconds(lost.OnlineSeconds);
+    }
+
+    /// <summary>
+    /// Adds the time since the last count for a player who is online now. A gap longer than <see cref="MaxGap"/> (a login,
+    /// a stalled server) counts as that much only.
+    /// </summary>
+    public void CountOnline(string uid, LostPlayer lost)
+    {
+        DateTime now = DateTime.UtcNow;
+        if (lost.Phase == Phase.Serving && counted.TryGetValue(uid, out DateTime last))
+        {
+            lost.OnlineSeconds += Math.Clamp((now - last).TotalSeconds, 0, MaxGap.TotalSeconds);
+        }
+
+        counted[uid] = now;
+    }
+
+    /// <summary>A login starts a new count: the time away is not online time.</summary>
+    public void StartCount(string uid) => counted.Remove(uid);
 
     public bool Contains(string uid) => players.ContainsKey(uid);
 

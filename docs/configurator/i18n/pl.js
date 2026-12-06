@@ -72,6 +72,7 @@
       duration: (d) => d.kind === "forever" ? "bez limitu czasu" : d.kind === "next" ? "do następnego dnia, " + d.time
         : d.kind === "h" ? d.n + " " + (d.n === 1 ? "godzina" : Number.isInteger(d.n) ? few(d.n, "godziny", "godzin") : "godziny")
         : d.n + " " + (d.n === 1 ? "dzień" : Number.isInteger(d.n) ? "dni" : "dnia"),
+      online: ", tylko w grze",
       timer: ", licznik na ekranie",
       dies: "Wraca w to samo miejsce, a czas leci dalej. Zębatki nic mu nie dają.",
       back: { Spawn: "W punkcie odrodzenia", Body: "W miejscu śmierci", Fixed: "W wyznaczonym miejscu" },

@@ -172,6 +172,26 @@ def returns_after_hours_weakened(w):
     ala.quit()
 
 
+def only_time_online_counts(w):
+    """Time.Offline false: days away do not count, the minutes online do."""
+    settings(w, **{"Time.Duration": "0.006h", "Time.Offline": "false"})
+    ala, = w.join("Ron")
+    ala.lose_all_lives()
+    ala.until(mode="Spectator", alive=True)
+    ala.quit()
+    w.trt("age Ron 48")
+    ala.join()
+    back = time.monotonic()
+    time.sleep(7)
+    check(ala.state()["mode"] == "Spectator", "the time away did not count")
+    ala.until(mode="Survival", alive=True, lives=1, timeout=40)
+    online = time.monotonic() - back
+    check(online > 12, f"back after about 21 s online in all, {online:.0f} s of them after the login")
+    settings(w, **{"Time.Offline": "true"})
+    w.console("/rebirth config Time.Duration next day 06:00")
+    ala.quit()
+
+
 GROUPS = [
     {"name": "returns", "tests": [
         returns_the_next_day,
@@ -184,6 +204,7 @@ GROUPS = [
         no_timer_without_an_end,
         changed_settings_do_not_touch_running_sentences,
         waiting_list_shows_everyone,
+        only_time_online_counts,
     ]},
     {"name": "oldhours", "world": {'config': {'ReturnMode': 'Hours', 'ReturnAfterHours': 2, 'GhostNoClip': True, 'GhostTetherRadius': 0, 'ReturnHealthPercent': 40, 'ReturnSatietyPercent': 20}}, "tests": [
         returns_after_hours_weakened,

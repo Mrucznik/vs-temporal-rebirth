@@ -21,6 +21,7 @@ back at the spawn point the next day at 06:00, rituals at rifts next to the cast
 - Place: where you died, the spawn point, a place marked by an admin, or a zone made of land claims. A barrier you can
   see up close holds you inside.
 - Time in real time: hours, days, until a set hour the next day, or until someone brings you back. A timer on screen.
+  With `Time.Offline` off only the time spent in the game counts.
 - Where you come back, with how many lives, and whether the wait ends with a death that costs no life.
 
 **Rituals**

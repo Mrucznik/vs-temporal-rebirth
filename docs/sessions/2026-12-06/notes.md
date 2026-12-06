@@ -106,3 +106,17 @@ BŁĄD: 4
 - **F1.6** BŁĄD: nie, nie patrzy sie na mnie
 - **F2.1** BŁĄD: przy skradaniu mozna dac kamere ciut do przodu, bo tak to za bardzo widac rece
 - **F2.3** BŁĄD: mam wrażenie, że prędkość animacji nadal jest rozsynchronizowana z predkoscia zadawania obrazen, spamowanie klikiem tez czasami przechodzi (ale rzadziej)
+- 23:55:43 **G1.1** BŁĄD: zastanawiam się, czy nie warto byłoby dodać jakiegoś krótkiego taga informujacego o tym, że ta wiadomość jest od naszego moda? czy inne mody tak robią, czy to dobra praktyka?  ([zgłoszenie](reports/235543-G1.1/))
+  _krok: You are a ghost. The chat says when you come back and the ways back here: a ritual at a rift, without a gear f…_
+- 23:56:26 **G1.3** BŁĄD: czy mógłbyś mi dać bandaż - chciałbym spróbować się uleczyć, by potwierdzić, że nie działa leczenie zwykłymi środkami ([zgłoszenie](reports/235626-G1.3/))
+  _krok: The end of the health bar (2 of 15) is purple._
+- 23:57:27 **G1.4** BŁĄD: patrzy sie w lewo, nie na mnie ([zgłoszenie](reports/235728-G1.4/))
+  _krok: Funia is a ghost 4 blocks east. Look at her and hold the gear: she rises facing you._
+
+## Podsumowanie (23:57)
+
+BŁĄD: 3
+
+- **G1.1** BŁĄD: zastanawiam się, czy nie warto byłoby dodać jakiegoś krótkiego taga informujacego o tym, że ta wiadomość jest od naszego moda? czy inne mody tak robią, czy to dobra praktyka? 
+- **G1.3** BŁĄD: czy mógłbyś mi dać bandaż - chciałbym spróbować się uleczyć, by potwierdzić, że nie działa leczenie zwykłymi środkami
+- **G1.4** BŁĄD: patrzy sie w lewo, nie na mnie

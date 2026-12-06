@@ -990,6 +990,59 @@ def w18(c):
     s.w.console("/rebirth preset Ghost")
 
 
+@scene("Y1", "probe")
+def y1(c):
+    """Which way a player's body faces for a yaw, seen from a real client: Funia 4 blocks ahead, turned by the helper to
+    0/90/180/270 degrees, then turned to the camera, then revived by the camera's ritual (RitualAim.YawTowards)."""
+    s, d = c.s, c.d
+    funia = c.base(config=GHOST_RITUALS, dist=4, clock="12:00") if False else c.base(dist=4, clock="12:00", **GHOST_RITUALS)
+    away(c, "Finn") if "Finn" in s.bots else None
+    cam = c.cam.state()
+    f = funia.state()
+    log(f"Y1: camera {cam['x']:.1f},{cam['z']:.1f}; Funia {f['x']:.1f},{f['z']:.1f}")
+    # The pause menu was left open by the start of the run; Back to Game.
+    d.key("Escape")
+    time.sleep(1.5)
+    d.shot("Y1-start")
+    for deg in (0, 90, 180, 270):
+        s.w.trt(f"turn Funia {deg}")
+        time.sleep(2)
+        d.shot(f"Y1-yaw{deg}")
+    s.w.trt(f"face Funia {c.cam.name}")
+    time.sleep(2)
+    d.shot("Y1-face-helper")
+    s.w.trt("turn Funia 90")
+    time.sleep(1)
+    c.gears(1)
+    c.make_ghost(funia)
+    d.key("1")
+    time.sleep(1)
+    aim(s, d, LEVEL)
+    s.w.trt("gear " + c.cam.name)
+    funia.until(mode="Survival", alive=True, timeout=30)
+    time.sleep(2)
+    d.shot("Y1-after-ritual")
+    log(f"Y1: Funia yaw after the ritual {s.w.trt('view Funia')['yaw']:.2f}")
+    d.key("2")
+    # The camera revived by Funia: its own client turns it (FacePacket); she should be in the middle of the picture.
+    aim(s, d, LEVEL)
+    d.x("mousemove", "--", "0", "0")
+    s.w.trt("turn " + c.cam.name + " 0")
+    c.make_ghost(c.cam)
+    s.beside(funia, c.cam, 4, 0, 0)
+    time.sleep(1)
+    aim(s, d, LEVEL)
+    # Look away first, so a turn is needed.
+    d.x("mousemove_relative", "--", "-500", "0")
+    time.sleep(1)
+    d.shot("Y1-before-revived")
+    s.w.trt(f"face Funia {c.cam.name}")
+    s.w.trt("gear Funia")
+    c.cam.until(mode="Survival", alive=True, timeout=30)
+    time.sleep(2)
+    d.shot("Y1-camera-revived")
+
+
 # ---------- the run ----------
 
 def uninstall_recorder():

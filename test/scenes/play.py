@@ -644,7 +644,6 @@ def f1(s):
          "rift, hold the right button without a gear until she rises.", "key 2, hold right mouse")
     s.stand_in(f"/rebirth revive {funia.name}")
     funia.until(mode="Survival", alive=True, timeout=60)
-    s.do("Did Funia rise turned towards you?")
     s.w.trt("clearrifts")
     use(s.w, "Ghost", **{"Time.Duration": "24h", "Ritual.Where": "NearPlayer", "Ritual.ReviveAt": "InPlace"})
     s.put(funia, 3, 0)
@@ -780,13 +779,8 @@ def g1(s):
     s.do("The end of the health bar (2 of 15) is purple.", "look at the health bar")
     s.w.trt("clearrifts")
     use(s.w, "Ghost", **{"Time.Duration": "24h", "Ritual.Where": "NearPlayer", "Ritual.ReviveAt": "InPlace"})
-    s.put(funia, 4, 0)
-    s.lose(funia)
-    s.wear(cam, "game:gear-temporal")
-    s.do("Funia is a ghost 4 blocks east. Look at her and hold the gear: she rises facing you.", "key 1, hold right mouse at her")
-    s.stand_in(f"/rebirth revive {funia.name}")
-    funia.until(mode="Survival", alive=True, timeout=60)
-    s.do("Does Funia face you?")
+    # A bot's body shows the yaw its own client keeps, not the server's: whether the revived turns is seen from their own
+    # view (the next step), never on a bot.
     s.put(funia, 3, 0)
     s.lose(cam)
     s.cue("Funia performs the ritual on you: you rise facing her")

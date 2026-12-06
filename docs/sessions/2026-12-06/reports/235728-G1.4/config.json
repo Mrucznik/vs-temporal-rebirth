@@ -1,0 +1,169 @@
+{
+  "ConfigVersion": 1,
+  // Ready-made preset: Ghost, Rift, Drifter, Exile, Timeout, DontStarve, Hardcore.
+  // Enter a name and restart the server. The mod fills in the rest and clears this field.
+  "ApplyPreset": "",
+
+  "Lives": {
+    // What costs a life. Downs and DownsFinalDeath need the Downed mod; without it deaths are counted. Deaths = death, Downs = being downed, DownsFinalDeath = being downed, death takes all.
+    "Count": "Deaths",
+    // Lives per temporal gear. -1 = world setting.
+    "PerGear": 1,
+    // Limit of lives from gears. -1 = no limit. Whoever has this many lives gets no more from a gear.
+    "Max": -1
+  },
+
+  // What a player becomes after losing the last life. Ghost = ghost, Spectator = spectator, Zombie = zombie, Player = normal player, Ban = ban.
+  "OutOfLives": "Ghost",
+
+  "Ghost": {
+    // How others see it. Nobody = not at all, Wisp = wisp, WispAndEcho = wisp and echo.
+    "Visible": "WispAndEcho"
+  },
+
+  "Zombie": {
+    // What it looks like. Drifter = drifter, Zombie = zombie, Normal = normal player.
+    "Look": "Drifter",
+    // Can use items. Weapons, tools, food, throwing, the gear. Without this it uses nothing in hand. Dropping an item is always allowed.
+    "CanUseItems": false,
+    // Can place and break blocks.
+    "CanBuild": false,
+    // Can use blocks. Doors, chests, ovens and other blocks that open or are worked.
+    "CanUseBlocks": false,
+    // Can handle animals. Mounting, feeding, milking and other right clicks on a creature.
+    "CanTouchCreatures": false,
+    // Can pick up items from the ground.
+    "CanPickUp": false,
+    // Can hit. People and creatures. Whoever cannot use items hits bare-handed.
+    "CanHit": true,
+    // Can throw stones. Gets stones of the rock where it died, one every 3 seconds, up to 5 at once, and throws them as any player does. Thrown ones do not stay on the ground; they are gone after the return.
+    "CanThrow": true,
+    // Temporal stability at zero. Sees the world as at the lowest stability, but loses no health to it and does not draw drifters.
+    "Unstable": true,
+    // Drifters do not attack it. Hostile drifters treat it as one of their own. Other creatures attack as usual.
+    "DriftersIgnore": true
+  },
+
+  "Exile": {
+    // Can use items. Weapons, tools, food, throwing, the gear. Without this it uses nothing in hand. Dropping an item is always allowed.
+    "CanUseItems": true,
+    // Can place and break blocks.
+    "CanBuild": true,
+    // Can use blocks. Doors, chests, ovens and other blocks that open or are worked.
+    "CanUseBlocks": true,
+    // Can handle animals. Mounting, feeding, milking and other right clicks on a creature.
+    "CanTouchCreatures": true,
+    // Can pick up items from the ground.
+    "CanPickUp": true,
+    // Can hit. People and creatures. Whoever cannot use items hits bare-handed.
+    "CanHit": true
+  },
+
+  "Place": {
+    // Where the player stays. Body = place of death, Spawn = spawn point, Fixed = marked place, Zone = zone.
+    "At": "Body",
+    // How far they can go (blocks). 0 = no limit. Not used by Zone.
+    "Radius": 24,
+    // Group whose claims form the zone. One word. The player does not have to belong to it. Only for Zone.
+    "Group": "afterlife",
+    // What they may do in the zone. Only for Zone. The form's limits still apply. Traverse = only be there, Use = use things, All = build and break.
+    "Access": "All"
+  },
+
+  "Time": {
+    // For how long. Real time, not game time. For example "12h", "7d", "next day 06:00" or "forever".
+    "Duration": "24h",
+    // Time runs offline. Off: only time spent in the game counts, so nobody can wait it out away from the server. With a ban the time always runs.
+    "Offline": true,
+    // Timer on screen. The player always sees at the top of the screen how long until they return.
+    "ShowTimer": true
+  },
+
+  "Return": {
+    // Where they come back. When the time is up or an admin brings them back. Spawn = spawn point, Body = place of death, Fixed = marked place.
+    "At": "Spawn",
+    // With how many lives. -1 = starting lives.
+    "Lives": 1,
+    // Dies just before returning. Items drop by the world's rules, but this death costs no life. Without it they return with everything they have.
+    "DieAtEnd": false,
+    // Health on return (%). -1 = as in the game.
+    "HealthPercent": -1,
+    // Satiety on return (%). -1 = as in the game.
+    "SatietyPercent": -1
+  },
+
+  "Ritual": {
+    // Where the ritual works. A normal, living player holds a temporal gear for 3.5 s and brings another back before their time. The gear is used up. Disabled = off, Rift = at rifts, NearPlayer = next to the player, FixedPlace = at a marked place, Anywhere = anywhere.
+    "Where": "NearPlayer",
+    // How close you have to stand (blocks). For Rift, NearPlayer and FixedPlace.
+    "Range": 8,
+    // Where the revived player appears. Caster = next to the reviver, InPlace = where they are, Body = place of death, Spawn = spawn point.
+    "ReviveAt": "InPlace",
+    // Break before the same player can be revived again (hours). 0 = no break.
+    "CooldownHours": 0,
+    // The ritual lifts a ban.
+    "CanLiftBan": true,
+    // Revival at a rift for health (bars). 0 = off. At an active rift that a ghost is at too, a living player holds the right button without a gear. The revived player loses this much maximum health for good. A gear offered to a rift gives the same back. The ritual with a gear still works, at no cost in health.
+    "HealthCost": 0,
+    // Least health that must remain (bars). Whom a revival would push below this comes back only by a ritual with a gear.
+    "HealthMin": 5,
+    // Can come back alone at a rift. A ghost that hangs in an active rift for a few seconds, or a zombie that stands in one, comes back to life next to it. It pays in health like a revival for health (when that is off, for free).
+    "SelfAtRift": false
+  },
+
+  "Admin": {
+    // Changing settings. /rebirth preset, config, import. Viewing always works. Privilege: temporalrebirth.edit.
+    "AllowEdit": true,
+    // Marking places. /rebirth point set, point clear. Privilege: temporalrebirth.points.
+    "AllowPoints": true,
+    // Bringing players back early. /rebirth revive. Also offline players and those banned by the mod. Privilege: temporalrebirth.revive.
+    "AllowRevive": true,
+    // Changing the number of lives. /rebirth setlives. More than 0 brings a player back. To take all lives at once: set 0, then /entity cmd <player> kill. Privilege: temporalrebirth.setlives.
+    "AllowSetLives": true
+  },
+
+  "Messages": {
+    // Trying to join (ban). You can use: {time}, {player}. Empty = the mod's text.
+    "Ban": "",
+    // Becoming a ghost. You can use: {player}. Empty = the mod's text.
+    "Ghost": "",
+    // Becoming a spectator. You can use: {player}. Empty = the mod's text.
+    "Spectator": "",
+    // Becoming a zombie. You can use: {player}. Empty = the mod's text.
+    "Zombie": "",
+    // Living on in the given place. You can use: {player}. Empty = the mod's text.
+    "Player": "",
+    // When they return. You can use: {time}. Empty = the mod's text.
+    "ReturnAt": "",
+    // When there is no time limit. Empty = the mod's text.
+    "NoReturn": "",
+    // Trying to go too far. Empty = the mod's text.
+    "TooFar": "",
+    // Timer on screen. You can use: {time}. Empty = the mod's text.
+    "Timer": "",
+    // The time is up. You can use: {player}. Empty = the mod's text.
+    "Returned": "",
+    // Revived by a ritual. You can use: {caster}, {player}. Empty = the mod's text.
+    "RevivedRitual": "",
+    // Brought back by an admin. You can use: {player}. Empty = the mod's text.
+    "RevivedAdmin": "",
+    // Ritual succeeded (seen by the reviver). You can use: {player}. Empty = the mod's text.
+    "RitualDone": "",
+    // Nobody to revive. Empty = the mod's text.
+    "RitualNobody": "",
+    // A player has to be chosen. You can use: {players}. Empty = the mod's text.
+    "RitualChoose": "",
+    // Too early for another ritual. You can use: {player}, {time}. Empty = the mod's text.
+    "RitualCooldown": "",
+    // A life from a gear. You can use: {count}, {lives}. Empty = the mod's text.
+    "GearLives": "",
+    // Limit of lives reached. You can use: {lives}. Empty = the mod's text.
+    "LivesFull": "",
+    // Someone lost their last life. You can use: {player}. Empty = the mod's text.
+    "AnnounceOut": "",
+    // Someone was revived. You can use: {caster}, {player}. Empty = the mod's text.
+    "AnnounceRitual": "",
+    // Someone returned. You can use: {player}. Empty = the mod's text.
+    "AnnounceReturned": ""
+  }
+}

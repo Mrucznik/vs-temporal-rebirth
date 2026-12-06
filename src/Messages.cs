@@ -17,6 +17,11 @@ internal class Messages(ICoreServerAPI api, RebirthConfig config)
     public void TellText(IServerPlayer player, string langKey, params object[] args) =>
         player.SendMessage(GlobalConstants.GeneralChatGroup, Lang.GetL(player.LanguageCode, "temporalrebirth:" + langKey, args), EnumChatType.Notification);
 
+    /// <summary>Like <see cref="TellText"/>, in the colour of a hint: help about the mod, not a voice of the world.</summary>
+    public void TellHint(IServerPlayer player, string langKey, params object[] args) =>
+        player.SendMessage(GlobalConstants.GeneralChatGroup,
+            "<font color=\"#8fd3c4\">" + Lang.GetL(player.LanguageCode, "temporalrebirth:" + langKey, args) + "</font>", EnumChatType.Notification);
+
     public void TellEveryone(string key, params (string Name, object Value)[] args)
     {
         foreach (IServerPlayer player in api.World.AllOnlinePlayers.Cast<IServerPlayer>())

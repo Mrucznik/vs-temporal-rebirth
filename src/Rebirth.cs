@@ -334,16 +334,16 @@ internal class Rebirth(ICoreServerAPI api, RebirthConfig config, Afterlife after
         };
         if (ritual != null)
         {
-            messages.TellText(player, ritual, player.PlayerName);
+            messages.TellHint(player, ritual, player.PlayerName);
             if (rules.RitualHealthCost > 0)
             {
-                messages.TellText(player, "howback-byhand", rules.RitualHealthCost);
+                messages.TellHint(player, "howback-byhand", rules.RitualHealthCost);
             }
         }
 
         if (rules.RitualSelfAtRift)
         {
-            messages.TellText(player, rules.RitualHealthCost > 0 ? "howback-self" : "howback-self-free", rules.RitualHealthCost);
+            messages.TellHint(player, rules.RitualHealthCost > 0 ? "howback-self" : "howback-self-free", rules.RitualHealthCost);
         }
     }
 

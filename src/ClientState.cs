@@ -8,7 +8,10 @@ namespace TemporalRebirth;
 /// </summary>
 internal static class ClientState
 {
-    /// <summary>What the player has become, a <see cref="Form"/>.</summary>
+    /// <summary>
+    /// How the player looks: a <see cref="Form"/>, except that a zombie is "Drifter" or "Zombie" (tinted) and one that looks
+    /// like anyone else is "Player".
+    /// </summary>
     internal const string Form = "temporalrebirthForm";
 
     /// <summary>How other players see a ghost, a <see cref="GhostVisible"/>. Missing when they do not.</summary>
@@ -38,13 +41,22 @@ internal static class ClientState
     /// <summary>Set ("1") for a player out of lives who may not hit: their own client keeps them from swinging at creatures.</summary>
     internal const string NoHit = "temporalrebirthNoHit";
 
+    /// <summary>Set ("1") for a zombie who may throw stones with an empty hand; its own client watches the right button.</summary>
+    internal const string Throw = "temporalrebirthThrow";
+
+    /// <summary>Set ("1") for a zombie whose temporal stability is shown at zero and does nothing (see <see cref="Instability"/>).</summary>
+    internal const string Unstable = "temporalrebirthUnstable";
+
+    /// <summary>Set ("1") for a zombie hostile drifters take for one of their own (see <see cref="DrifterKin"/>).</summary>
+    internal const string Kin = "temporalrebirthKin";
+
     /// <summary>How far (0-100) a ghost hanging in a rift is from coming back alone.</summary>
     internal const string SelfRift = "temporalrebirthSelfRift";
 
     /// <summary>Maximum health given to rifts; stays after coming back, so it is not among the ones cleared.</summary>
     internal const string HealthLost = "temporalrebirthHealthLost";
 
-    private static readonly string[] All = [Form, Kind, NoItems, NoHit, SelfRift, GhostLook, TimerSeconds, TimerText, Leash, ZoneGroup, ZoneAccess];
+    private static readonly string[] All = [Form, Kind, NoItems, NoHit, Throw, Unstable, Kin, SelfRift, GhostLook, TimerSeconds, TimerText, Leash, ZoneGroup, ZoneAccess];
 
     /// <summary>Null removes it. Unchanged values are not sent again.</summary>
     internal static void Set(EntityPlayer entity, string key, string? value)
@@ -73,6 +85,12 @@ internal static class ClientState
 
     internal static void Clear(EntityPlayer entity)
     {
+        // Its client held temporal stability at zero while the server kept it unchanged; send the real value again.
+        if (entity.WatchedAttributes.HasAttribute(Unstable))
+        {
+            entity.WatchedAttributes.MarkPathDirty("temporalStability");
+        }
+
         foreach (string key in All)
         {
             Remove(entity, key);

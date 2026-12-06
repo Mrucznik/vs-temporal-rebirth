@@ -76,7 +76,7 @@ def spectator_passes_walls(w):
 
 
 def zombie_walks_until_revived_nearby(w):
-    settings(w, "Undead")
+    settings(w, "Drifter")
     ala, ola = w.join("Zwu", "ZwuB")
     last_life(w, ala)
     ala.kill()
@@ -97,7 +97,7 @@ def zombie_walks_until_revived_nearby(w):
 
 @slow(25)
 def zombie_does_not_rise_in_lava(w):
-    settings(w, "Undead")
+    settings(w, "Drifter")
     ala, = w.join("Zrl")
     last_life(w, ala)
     w.trt("surround Zrl lava-still-7 2")
@@ -138,7 +138,7 @@ def second_quick_death_moves_to_the_spawn_point(w):
 
 
 def zombie_without_items_fights_bare_handed(w):
-    settings(w, "Undead")
+    settings(w, "Drifter")
     ala, ola = w.join("Zwf", "ZwfB")
     check(w.trt("interact Zwf ZwfB game:blade-falx-copper 0")["allowed"], "before: a weapon")
     last_life(w, ala)
@@ -152,7 +152,7 @@ def zombie_without_items_fights_bare_handed(w):
     check(w.trt("limits Zwf") == nothing, f"no blocks, items or pickup: {w.trt('limits Zwf')}")
     w.console("/rebirth revive Zwf")
     consistent(w, ala)
-    settings(w, "Undead", **{"Zombie.CanUseItems": "true"})
+    settings(w, "Drifter", **{"Zombie.CanUseItems": "true"})
     last_life(w, ala)
     ala.kill()
     walks(w, ala)
@@ -184,7 +184,7 @@ def exile_limits_are_chosen(w):
 
 
 def players_out_of_lives_cannot_perform_rituals(w):
-    settings(w, "Undead")
+    settings(w, "Drifter")
     a, b = w.join("Poa", "Pob")
     for bot in (a, b):
         last_life(w, bot)
@@ -232,7 +232,7 @@ def ghosts_of_0_6_keep_what_they_had(w):
 
 
 def nothing_hurts_right_after_rising(w):
-    settings(w, "Undead")
+    settings(w, "Drifter")
     ala, = w.join("Nhr")
     serve(w, ala)
     check(not w.trt("hurt Nhr 500")["received"], "protected")

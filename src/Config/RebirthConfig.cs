@@ -7,6 +7,8 @@ internal enum Form { Ghost, Spectator, Zombie, Player, Ban }
 
 internal enum GhostVisible { Nobody, Wisp, WispAndEcho }
 
+internal enum ZombieAppearance { Drifter, Zombie, Normal }
+
 internal enum Place { Body, Spawn, Fixed, Zone }
 
 internal enum RitualPlace { Disabled, Rift, NearPlayer, FixedPlace, Anywhere }
@@ -41,7 +43,10 @@ internal class RebirthConfig(IReadOnlyDictionary<string, JToken> values)
         _ => Limits.None,
     };
 
-    public bool ZombieGlow => Flag("Zombie.Glow");
+    public ZombieAppearance ZombieLook => Choice<ZombieAppearance>("Zombie.Look");
+    public bool ZombieCanThrow => Flag("Zombie.CanThrow");
+    public bool ZombieUnstable => Flag("Zombie.Unstable");
+    public bool DriftersIgnore => Flag("Zombie.DriftersIgnore");
 
     public Place PlaceAt => Choice<Place>("Place.At");
     public int Radius => Int("Place.Radius");

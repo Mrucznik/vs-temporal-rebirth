@@ -60,7 +60,7 @@ internal class TimerHud : HudElement
 
         string time = Format(Math.Max(0, (endMs - now + 999) / 1000));
         string custom = attrs!.GetString(ClientState.TimerText, "");
-        string text = custom.Length > 0 ? custom.Replace("{time}", time) : Lang.Get(KeyFor(attrs.GetString(ClientState.Kind)), time);
+        string text = custom.Length > 0 ? custom.Replace("{time}", time) : Lang.Get(KeyFor(attrs.GetString(ClientState.Kind), attrs.GetString(ClientState.Form)), time);
 
         if (SingleComposer == null)
         {
@@ -129,8 +129,9 @@ internal class TimerHud : HudElement
     }
 
     /// <summary>The timer says what is waited for: the same countdown means something else to a ghost and to an exile.</summary>
-    private static string KeyFor(string? kind) => kind switch
+    private static string KeyFor(string? kind, string? look) => kind switch
     {
+        nameof(Form.Zombie) when look == "Drifter" => "temporalrebirth:timer-drifter",
         nameof(Form.Ghost) => "temporalrebirth:timer-ghost",
         nameof(Form.Spectator) => "temporalrebirth:timer-spectator",
         nameof(Form.Zombie) => "temporalrebirth:timer-zombie",

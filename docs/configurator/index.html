@@ -492,7 +492,7 @@ function control(f) {
 function durationControl(f, id) {
   const last = { h: 24, d: 7, time: "06:00" };
   const group = el("div", { class: "seg", id, role: "group", "aria-label": f.label });
-  const num = el("input", { type: "number", id: id + "-n", min: 1, max: 10000, step: "any", "aria-label": f.label });
+  const num = el("input", { type: "number", id: id + "-n", min: 0.01, max: 10000, step: "any", "aria-label": f.label });
   const time = el("input", { type: "time", id: id + "-time", "aria-label": f.label });
   const error = el("p", { class: "error", hidden: true });
   const kinds = [["h", T.hours], ["d", T.days], ["next", T.next], ["forever", T.forever]];

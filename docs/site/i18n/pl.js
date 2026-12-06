@@ -76,10 +76,10 @@
       lead: "Właściciel serwera wybiera jeden z gotowych presetów albo ustawia wszystko sam w konfiguratorze. Kliknij preset, żeby zobaczyć, co czeka gracza po ostatniej śmierci.",
       rows: { form: "Forma", where: "Miejsce", time: "Czas", back: "Powrót", ritual: "Rytuał" },
       configure: "Otwórz ten preset w konfiguratorze",
-      videos: { Ghost: "W4", Rift: "W15", Undead: "M2-zombie", Exile: "M2-exile", Timeout: "W11", DontStarve: "W15", Hardcore: "M2-ban" },
+      videos: { Ghost: "W4", Rift: "W15", Drifter: "M2-zombie", Exile: "M2-exile", Timeout: "W11", DontStarve: "W15", Hardcore: "M2-ban" },
       captions: {
         Ghost: "Gracz ginie, a w miejscu śmierci zostaje ognik.", Rift: "Przyjaciel odprawia rytuał przy wyrwie temporalnej.",
-        Undead: "Zombie ma zabarwione ciało i poświatę.", Exile: "Na wygnaniu grasz normalnie, ale daleko od bazy i przez określony czas.",
+        Drifter: "Dryfter rzuca kamieniami, a skradając się, czołga się po ziemi.", Exile: "Na wygnaniu grasz normalnie, ale daleko od bazy i przez określony czas.",
         Timeout: "Rytuał przy wyrwie zdejmuje bana.", DontStarve: "Przy wyrwie duch wraca sam albo z pomocą żywego, płacąc zdrowiem.", Hardcore: "Po ostatniej śmierci serwer rozłącza gracza.",
       },
       // Sentences from the preset's values (schema.js). s = all settings after the preset.
@@ -90,7 +90,8 @@
           WispAndEcho: "Duch. Inni widzą ognik, a gracz z zębatką w ręce widzi twoje echo.",
         }[s["Ghost.Visible"]],
         Spectator: "Obserwator. Przelatujesz przez ściany i nikt cię nie widzi.",
-        Zombie: s["Zombie.CanUseItems"] ? "Zombie. Możesz używać przedmiotów." : "Zombie. Walczysz gołymi rękami i nie otworzysz skrzyni.",
+        Zombie: (s["Zombie.Look"] === "Drifter" ? "Dryfter. " : "Zombie. ")
+          + (s["Zombie.CanUseItems"] ? "Możesz używać przedmiotów." : s["Zombie.CanThrow"] ? "Walczysz gołymi rękami i rzucasz kamieniami." : "Walczysz gołymi rękami i nie otworzysz skrzyni."),
         Player: s["Exile.CanUseItems"] ? "Wygnaniec. Grasz normalnie." : "Wygnaniec. Masz związane ręce.",
         Ban: "Ban. Nie wejdziesz na serwer.",
       })[s.OutOfLives],
@@ -153,7 +154,8 @@
           media: [{ v: "W7", caption: "Obserwator przelatuje przez ściany." }] },
         { id: "Zombie", name: "Zombie", wiki: "Zombie",
           text: ["Chodzisz po świecie i możesz walczyć, ale domyślnie tylko gołymi rękami. Nie użyjesz przedmiotów, niczego nie zbudujesz, nic nie podniesiesz z ziemi i nie otworzysz skrzyni ani drzwi. Admin może każdą z tych blokad zdjąć.",
-            "Wszyscy widzą zabarwione ciało i poświatę. Gdy zginiesz, znowu wstajesz jako zombie i przez 5 sekund nic cię nie zrani."],
+            "Domyślnie wyglądasz jak dryfter, a skradając się, czołgasz się jak on. Przytrzymując prawy przycisk z pustą ręką, rzucasz kamieniem. Dryftery biorą cię za swojego, a świat widzisz jak przy zerowej stabilności temporalnej, ale nic ci ona nie robi. Admin może zamiast dryftera ustawić zabarwione ciało z poświatą.",
+            "Gdy zginiesz, znowu wstajesz jako zombie i przez 5 sekund nic cię nie zrani."],
           media: [{ v: "W8", caption: "Zombie próbuje otworzyć skrzynię i nie może." }] },
         { id: "Exile", name: "Wygnaniec", wiki: "Exile",
           text: ["Grasz normalnie, ale w miejscu wyznaczonym przez admina, zwykle daleko od bazy. Bariera nie wypuści cię stamtąd, dopóki nie minie czas. Admin może ci dołożyć blokady zombie, np. zakaz budowania albo używania przedmiotów.",

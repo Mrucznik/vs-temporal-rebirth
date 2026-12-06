@@ -53,6 +53,10 @@ public sealed class HelperModSystem : ModSystem
         Add("hint", a => Hint(Player(a)), parsers.Word("player"));
         Add("choose", a => Choose(Player(a), (string)a[1]), parsers.Word("player"), parsers.Word("target, bind or cancel"));
         Add("handhold", a => HandHold(Player(a), (int)a[1]), parsers.Word("player"), parsers.Int("step: 0 begin, 1 let go, 2 done"));
+        Add("throw", a => Throw(Player(a), (int)a[1]), parsers.Word("player"), parsers.Int("step: 0 begin, 1 let go, 2 done"));
+        Add("stones", a => Stones(Player(a)), parsers.Word("player"));
+        Add("stability", a => Stability(Player(a), (int)a[1]), parsers.Word("player"), parsers.Int("percent to set, -1 only reads"));
+        Add("drifterwants", a => DrifterWants(Player(a)), parsers.Word("player"));
         Add("rift", a => AddRift(Player(a), (int)a[1]), parsers.Word("player"), parsers.Int("distance"));
         Add("riftnear", a => RiftNear(Find((string)a[0]), (int)a[1], (int)a[2], (int)a[3], (int)a[4]), parsers.Word("player"), parsers.Int("dx"), parsers.Int("dy"), parsers.Int("dz"), parsers.Int("size"));
         Add("clearrifts", _ => ClearRifts());
@@ -180,6 +184,67 @@ public sealed class HelperModSystem : ModSystem
         packetType.GetProperty("Step")!.SetValue(packet, step);
         rituals.GetType().GetMethod("OnHandHold", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(rituals, [p, packet]);
         return new { offered = Offered(p) };
+    }
+
+    /// <summary>What a zombie's client sends for a hold of the right button with an empty hand.</summary>
+    private object Throw(IServerPlayer p, int step)
+    {
+        object throws = Part("Throws");
+        Type packetType = throws.GetType().Assembly.GetType("TemporalRebirth.ThrowPacket")!;
+        object packet = Activator.CreateInstance(packetType)!;
+        packetType.GetProperty("Step")!.SetValue(packet, step);
+        throws.GetType().GetMethod("OnPacket", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(throws, [p, packet]);
+        return Stones(p);
+    }
+
+    /// <summary>Thrown stones in flight or lying near a player, and stones on the ground as items.</summary>
+    private object Stones(IServerPlayer p)
+    {
+        Entity[] near = api.World.GetEntitiesAround(p.Entity.Pos.XYZ, 40, 40, e => e is EntityThrownStone || (e is EntityItem item && item.Itemstack?.Collectible.Code.Path.StartsWith("stone-") == true));
+        return new
+        {
+            thrown = near.Count(e => e is EntityThrownStone && e.Alive),
+            items = near.Count(e => e is EntityItem),
+            collectible = near.OfType<EntityThrownStone>().Count(s => !s.NonCollectible),
+            total = (int)Part("Throws").GetType().GetProperty("Thrown", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(Part("Throws"))!,
+        };
+    }
+
+    private static object Stability(IServerPlayer p, int percent)
+    {
+        if (percent >= 0)
+        {
+            p.Entity.WatchedAttributes.SetDouble("temporalStability", percent / 100.0);
+        }
+
+        return new { stability = p.Entity.WatchedAttributes.GetDouble("temporalStability", -1), health = p.Entity.WatchedAttributes.GetTreeAttribute("health")?.GetFloat("currenthealth", 0f) };
+    }
+
+    /// <summary>A drifter next to the player: which of its tasks would take the player for a target. It is gone afterwards.</summary>
+    private object DrifterWants(IServerPlayer p)
+    {
+        EntityProperties type = api.World.GetEntityType(new AssetLocation("drifter-normal"))!;
+        Entity drifter = api.World.ClassRegistry.CreateEntity(type);
+        drifter.Pos.SetPos(p.Entity.Pos.XYZ.Add(3, 0, 0));
+        drifter.ServerPos.SetPos(drifter.Pos);
+        api.World.SpawnEntity(drifter);
+        try
+        {
+            var wants = new List<string>();
+            foreach (IAiTask task in drifter.GetBehavior<EntityBehaviorTaskAI>()!.TaskManager.AllTasks)
+            {
+                if (task is AiTaskBaseTargetable targetable && targetable.IsTargetableEntity(p.Entity, 30))
+                {
+                    wants.Add(task.GetType().Name);
+                }
+            }
+
+            return new { wants };
+        }
+        finally
+        {
+            drifter.Die(EnumDespawnReason.Removed);
+        }
     }
 
     /// <summary>What a click in the chooser sends: a bot name, "bind" or "cancel". Bots cannot click.</summary>

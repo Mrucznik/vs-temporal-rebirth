@@ -202,7 +202,7 @@ console.log("mixes", n);
   console.log("near ok");
 }
 {
-  const u = T.applyPreset("Undead");
+  const u = T.applyPreset("Drifter");
   assert.deepEqual(
     [u.OutOfLives, u["Ritual.Where"], u["Ritual.ReviveAt"], u["Return.At"]],
     ["Zombie", "NearPlayer", "InPlace", "Spawn"],

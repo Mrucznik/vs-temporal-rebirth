@@ -265,7 +265,7 @@ def m2(c):
         time.sleep(2.2)
     d.key("2")
     # Zombie.
-    funia = c.base("Undead", dist=3)
+    funia = c.base("Drifter", dist=3)
     s.lose(funia, "Survival")
     s.age_revive()
     s.time(DUSK)
@@ -525,7 +525,7 @@ def w7(c):
 @scene("W8", "wiki")
 def w8(c):
     s, d = c.s, c.d
-    funia = c.base("Undead", clock="23:30", dist=7)
+    funia = c.base("Drifter", clock="23:30", dist=7)
     s.lose(funia, "Survival")
     s.age_revive()
     s.time("23:30")
@@ -705,12 +705,91 @@ def import_code(preset, **values):
     return base64.urlsafe_b64encode(json.dumps(data, separators=(",", ":")).encode()).decode().rstrip("=")
 
 
+@scene("Z1", "drifter", trim=(0.0, 0.0))
+def z1(c):
+    """The zombie as a drifter: a bot from the front and the side, then the camera itself in first and third person,
+    standing, walking and crawling (sneak)."""
+    s, d = c.s, c.d
+    funia = c.base("Drifter", clock="12:00", dist=3)
+    s.lose(funia, "Survival")
+    s.age_revive()
+    s.time("12:00")
+    s.arrive(funia, f"front Funia {c.cam.name} 3")
+    aim(s, d, LEVEL)
+    time.sleep(2)
+    d.shot("Z1-bot-front")
+    c.place(funia, 3, 1.5)
+    time.sleep(2)
+    d.shot("Z1-bot-side")
+    s.back(funia)
+    time.sleep(2)
+    d.shot("Z1-bot-back-to-seraph")
+    s.beside(funia, c.cam, 80, 0, 80)
+    # The camera.
+    s.lose(c.cam, "Survival")
+    s.age_revive()
+    time.sleep(2)
+    d.shot("Z1-self-fp")
+    d.key("F5")
+    time.sleep(2)
+    d.shot("Z1-self-tp")
+    with c.recording("Z1-self", "drifter", (0, 0)):
+        time.sleep(1.5)
+        d.x("keydown", "w")
+        time.sleep(2.5)
+        d.x("keydown", "shift")
+        time.sleep(3)
+        d.x("keyup", "w")
+        time.sleep(1.5)
+        d.x("keyup", "shift")
+        time.sleep(1.5)
+    d.key("F5")
+    time.sleep(1)
+    d.key("F5")
+    time.sleep(1)
+    s.back(c.cam)
+    time.sleep(2)
+    d.shot("Z1-self-back")
+
+
+@scene("Z2", "drifter", trim=(0.0, 0.0))
+def z2(c):
+    """The camera as a drifter throws stones at a living player: first person, then third person from behind."""
+    s, d = c.s, c.d
+    funia = c.base("Drifter", clock="12:00", dist=7)
+    s.lose(c.cam, "Survival")
+    s.age_revive()
+    s.arrive(funia, f"front Funia {c.cam.name} 7")
+    aim(s, d, LEVEL)
+    time.sleep(1.5)
+    with c.recording("Z2-fp", "drifter", (0, 0)):
+        time.sleep(0.8)
+        d.x("keydown", "Scroll_Lock")
+        time.sleep(1.2)
+        d.x("keyup", "Scroll_Lock")
+        time.sleep(2.5)
+    d.key("F5")
+    time.sleep(1.5)
+    with c.recording("Z2-tp", "drifter", (0, 0)):
+        time.sleep(0.8)
+        d.x("keydown", "Scroll_Lock")
+        time.sleep(1.2)
+        d.x("keyup", "Scroll_Lock")
+        time.sleep(2.5)
+    d.shot("Z2-after")
+    d.key("F5")
+    time.sleep(1)
+    d.key("F5")
+    time.sleep(1)
+    s.back(c.cam)
+
+
 @scene("W18", "wiki")
 def w18(c):
     s, d = c.s, c.d
     c.base("Ghost", people=(), clock="12:00")
     time.sleep(1)
-    code = import_code("Undead", **{"Time.Duration": "12h", "Lives.Max": 5})
+    code = import_code("Drifter", **{"Time.Duration": "12h", "Lives.Max": 5})
     with c.recording("W18", "wiki"):
         time.sleep(1)
         c.type("/rebirth import " + code, 5)

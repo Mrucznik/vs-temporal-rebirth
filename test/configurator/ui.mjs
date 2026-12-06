@@ -83,7 +83,7 @@ const full = async (n, w) => {
 };
 await full("ghost", 1280);
 {
-  for (const p of ["Ghost", "Rift", "Undead", "Exile", "Timeout", "Hardcore"]) {
+  for (const p of ["Ghost", "Rift", "Drifter", "Exile", "Timeout", "Hardcore"]) {
     await ev(`document.getElementById("preset-${p}").click()`);
     console.log(p, "\n  ", await sent());
   }
@@ -367,7 +367,7 @@ console.log(
   "undead",
   await ev(
     page(() => {
-      document.getElementById("preset-Undead").click();
+      document.getElementById("preset-Drifter").click();
       return (
         [...document.querySelectorAll("#sentences dd")]
           .slice(-2)

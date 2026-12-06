@@ -30,7 +30,7 @@ def configurator_code_is_imported(w):
 
 
 def every_preset_imports_like_it_applies(w):
-    for preset in ("Ghost", "Rift", "Undead", "Exile", "Timeout", "Hardcore"):
+    for preset in ("Ghost", "Rift", "Drifter", "Exile", "Timeout", "Hardcore"):
         w.console("/rebirth import " + node(f"process.stdout.write(T.encode('{preset}',T.applyPreset('{preset}')))"))
         time.sleep(0.4)
         check(w.config_path.read_text(encoding="utf8") == node(f"process.stdout.write(T.toFile(T.applyPreset('{preset}'),true))"), preset)
@@ -57,10 +57,10 @@ def rights(w):
     w.console("/player Rgt privilege grant temporalrebirth.revive")
     time.sleep(0.5)
     ala.ask("/rebirth revive Rgt", "still has lives left")
-    ala.ask("/rebirth preset Undead", "do not have permission")
+    ala.ask("/rebirth preset Drifter", "do not have permission")
     w.console("/player Rgt privilege grant temporalrebirth.edit")
     time.sleep(0.5)
-    ala.ask("/rebirth preset Undead", "Using preset Undead")
+    ala.ask("/rebirth preset Drifter", "Using preset Drifter")
     ala.ask("/rebirth config", "OutOfLives")
     settings(w)
     ala.quit()
@@ -125,7 +125,7 @@ def admin_actions_can_be_turned_off(w):
     time.sleep(0.5)
     ghost(w, ala)
     ola.ask("/rebirth revive Aao", "turned off in the server's config")
-    ola.ask("/rebirth preset Undead", "turned off in the server's config")
+    ola.ask("/rebirth preset Drifter", "turned off in the server's config")
     w.console("/rebirth revive Aao")
     ala.until(mode="Survival")
     ala.quit(), ola.quit()

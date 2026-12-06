@@ -1,6 +1,6 @@
 # State and next steps
 
-As of 2026-11-25, everything is on `main` (0.10.0-dev.1). Released: 0.6.1.
+As of 2026-12-06, `main` has 0.10.0-dev.1 and branch `drifter` has 1.0.0-dev.1. Released: 0.6.1. The next release is 1.0.
 
 ## Done
 
@@ -56,6 +56,24 @@ As of 2026-11-25, everything is on `main` (0.10.0-dev.1). Released: 0.6.1.
   paying the health cost (free when it is 0); works with any preset. Preset DontStarve: ghost, free, no time limit, rituals at
   rifts, `InPlace`, cost 2, alone at rifts. The bare-hand hold is watched by the client (no item to hold) and reported with
   `HandHoldPacket`; the server checks again. Scenarios in `test/scenarios/riftbargain.py`, scene T15 for a client.
+- **The zombie as a drifter (2026-12-06, branch `drifter`)**:
+  - Look (`Client/DrifterShape.cs`, `Client/ZombieLook.cs`): the game's surface drifter shape, read at runtime, stands in for
+    the player's. Its bones are renamed where the game looks them up (arms for first person, `Neck`, `root`, `RightHand`,
+    `LeftHand`, `Eyes`); its left limbs are the player's right ones (same side, low z). Its animations are copied under the
+    player's codes (walk, sprint, idle, hurt, die, hit, throw; sneaking is the crawl). Skin and clothing are dropped; each
+    player always gets the same of the three surface textures. Our client behaviour `DrifterBody` is added last to every
+    player and swaps the shape in `OnTesselation`. Without the shape or texture: the old tint. Nothing from rpdrifters is
+    used (no license); it does the same by hand through Player Model Library, which has no API to set a model from the
+    server.
+  - `Zombie.Look` (Drifter, Zombie = tint and glow, Normal) replaces `Zombie.Glow`. `Zombie.CanThrow`: the right button
+    held 0.7 s with an empty hand throws the game's drifter stone (`thrownstone-<rock under the feet>`, non-collectible: gone a
+    second after it lands), 1 damage, once in 3 s; the server checks form, hand and pause (`StoneThrow.cs`).
+    `Zombie.Unstable`: its client shows temporal stability at zero, the server keeps it at 1, so no harm and no drifters
+    drawn closer (`InstabilityPatch`). `Zombie.DriftersIgnore`: drifters' AI tasks do not take it for a target, nor flee it
+    (`DrifterKinPatch`, old and new AI tasks).
+  - Preset `Drifter` replaces `Undead` (never released, so no migration).
+  - Scenarios in `test/scenarios/drifter.py` (the stability one turns it on in the world and restarts); scenes Z1 (look,
+    crawl) and Z2 (throw) for a client.
 - **Review of 0.7.0**: 11 faults, each with a test and fixed.
 - **Structure and performance**: `Rebirth.cs` split up, Harmony patches reach the server side through
   `TemporalRebirthModSystem.Server`, how a player comes back is one saved object, less work per frame and tick (not measured).
@@ -66,7 +84,7 @@ As of 2026-11-25, everything is on `main` (0.10.0-dev.1). Released: 0.6.1.
 
 ## Decided by the user
 
-- Lives out: form, place and time are independent. Presets: Ghost (the default), Rift, Undead, Exile, Timeout, DontStarve, Hardcore.
+- Lives out: form, place and time are independent. Presets: Ghost (the default), Rift, Drifter, Exile, Timeout, DontStarve, Hardcore.
 - Ghost (was Classic): rituals next to the ghost, who rises where the ghost is. Rift (was Rescue): no time limit, rituals at
   rifts, revived next to the caster. A migrated 0.6.x file gets rituals at rifts next to the caster written out, as 0.6 did.
   Test worlds without a config get the same (`harness.World`, `steps.settings`), since most scenarios assume it.
@@ -97,6 +115,12 @@ As of 2026-11-25, everything is on `main` (0.10.0-dev.1). Released: 0.6.1.
   close; looks akin to a rift (own shader, not a copy); glows where it is hit. The client stops the player at the edge; the
   server only checks now and then for being far outside. Zones (boxes) stop smoothly too and are drawn the same way, visible
   from close (about 50 blocks).
+- The next release is 1.0, with the drifter, before the second test session (2026-12-06).
+- Preset Drifter (2026-12-06): one life is the world's setting (`playerlives`), not the preset's. After it: a zombie that
+  looks like a drifter for half an hour (`0.5h`), no items, building, blocks, creatures or pickup; hits bare-handed and throws
+  stones (1 damage, every 3 s, not configurable); temporal stability shown at zero without harm or drifters drawn closer;
+  drifters do not attack it. A ritual with a gear next to it brings it back where it stands; standing in a rift brings it
+  back alone for 2 bars of maximum health. The tinted zombie stays as `Zombie.Look` Zombie.
 - Zombies and normal players out of lives cannot be hurt for 5 s after they rise, in addition to the safe ground and the move to
   the spawn point after a second quick death.
 
@@ -105,7 +129,7 @@ As of 2026-11-25, everything is on `main` (0.10.0-dev.1). Released: 0.6.1.
 1. A second test session for what changed on 2026-11-25 (T12 rituals with aiming, motes and the end sound; the barrier at
    the top, in a cave, near the edge and under the player; zone walls; T13 zombie swing; T14 Downed; T15 Don't Starve), on a
    client; then one with two real players.
-2. Zombie look rework (the user wants it; how is not decided yet). The drifter look is an idea for 1.1, see Ideas.
+2. The drifter on a client: see "Not verified".
 3. Media (re-recorded 2026-11-27: M1-M4, W1, W2, W4-W12, W14-W17, M5; site videos in `docs/media` rebuilt). Still to do:
    M6 (DontStarve: a ghost back alone at a rift) is recorded but the spot is bad (terrain in the shot, the rift hardly seen):
    pick an open spot and record again, then use it for the DontStarve preset on the site (now W15 stands in). GIFs over
@@ -113,7 +137,7 @@ As of 2026-11-25, everything is on `main` (0.10.0-dev.1). Released: 0.6.1.
    The mod's page uses videos, the GitHub wiki needs no GIFs. ModDB takes a YouTube trailer and YouTube embeds in the
    description; gallery images at most 2 MB each (12). Decide ModDB media, then re-record what changed (barrier, rituals).
 4. Publish the configurator; new ModDB text and README.
-5. Release 0.10 in place of 0.6.1 (GitHub, ModDB, mruserv).
+5. Release 1.0 in place of 0.6.1 (GitHub, ModDB, mruserv). Wiki pages Zombie, Presets and Settings-Guide `#zombie` follow the drifter.
 
 ## Ideas (not decided)
 
@@ -124,27 +148,10 @@ As of 2026-11-25, everything is on `main` (0.10.0-dev.1). Released: 0.6.1.
 - In the game and in its mood, the way Vintage Story's lore is found (notes, books, tablets, inscriptions), not as a
   chat message.
 
-### Zombie as a drifter (user's idea, 2026-11-26; for 1.1, not before the 0.10 release)
+### Drifter extras (user's idea, 2026-11-26; not before 1.0)
 
-- The zombie looks like a drifter instead of a tinted player. The limits stay as they are (no items, hotbar, building,
-  breaking; bare hands may fight), now switchable per form.
-- Holding the throw button throws a stone, like a drifter does, without having one in the inventory. Needs a cooldown or
-  a limit so it is not a machine gun. The game's drifter shapes have the animations (`standgetrock`, `standthrowright`).
-- Crouching makes it crawl (the drifter's `crawl*` animations).
-- Existing mod: [Role-Playables: Drifters](https://mods.vintagestory.at/rpdrifters) (`rpdrifters`, by Greybones, 0.0.2,
-  game 1.22.0-1.22.3, no license and no source shown). It swaps the player model through
-  [Player Model Library](https://mods.vintagestory.at/playermodellib) (needs Overhaul Library and JSON Patches Library):
-  five drifter types, their textures and voices, crawling when crouched, immunity to temporal stability loss and being
-  unseen by enemy creatures. The author calls it janky (some animations borrowed from the seraph, armour scaled oddly)
-  and is on a hiatus. A model is unlocked by an admin (`/player <name> enablePlayerModel rpdrifters:rpdriftersurface`)
-  and chosen by the player (`.charsel`).
-- Way in: a soft integration. With PML and rpdrifters on the server a zombie gets the drifter model, without them the tint
-  stays. The open question: can the server set a player's model through PML (an API), or only the player with `.charsel`?
-  Check PML's code first and try rpdrifters on 1.22.7.
-- Without PML: our own shape swap in `EntityBehavior.OnTesselation` with the drifter shape from
-  `shapes/entity/lore/drifter/` and its animations mapped to the player's codes (`standwalk` -> `walk`, `standrun` ->
-  `sprint`, `standidle` -> `idle1`, ...). Unknowns: textures through the player's skin system, attachment points for held
-  items and armour.
+- Other drifter types (deep, tainted, corrupt, nightmare shapes are in the game) and the drifters' voices.
+- A stone picked up first (`standgetrock`) instead of out of nowhere.
 
 ## Not verified
 
@@ -155,6 +162,10 @@ player; the timer with chat, dialogs, block names and interface scales; zombie i
 with Downed (respawn at 0 lives with downs); three ghosts at 30-35 frames a second on the laptop.
 
 Not yet seen on a client:
+- The drifter (seen in scene Z1 only: a bot from the front and side, the camera walking and crawling in third person): coming
+  back to the seraph after a revival, items in hand (attachment points may hold them crooked), the throw's arm and stone,
+  stability at zero on screen (scene worlds have temporal stability off), the camera 1.7 high over a body about 1.35 high,
+  a drifter look for other mods' clothes or armour (dropped).
 - Everything changed after the session (see Done): the new barrier and zone walls, aiming at ghosts, motes, the end sound,
   turning to the caster, the gear's description, the zombie swing, the timer texts, the new death screen texts, the new echo.
 - A zombie in lava; a zombie in armour or with a torch; relogs (bots cover them on the server); creatures and zombies.

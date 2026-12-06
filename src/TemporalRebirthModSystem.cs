@@ -39,6 +39,9 @@ public sealed class TemporalRebirthModSystem : ModSystem
         TryPatch(api, typeof(LeashStepPatch));
         new ZombieLook(api).Start();
         new BoundHands(api).Start();
+        new StoneThrowClient(api).Start();
+        // Without it a zombie's screen shows its real temporal stability.
+        TryPatchOnce(api, typeof(InstabilityPatch));
         var ghosts = new Ghosts(api);
         ghosts.Start();
         new WispLook(api, ghosts).Start();
@@ -81,7 +84,8 @@ public sealed class TemporalRebirthModSystem : ModSystem
         var bargain = new RiftBargain(api, config, afterlife, returns, messages);
         var rituals = new Rituals(api, config, afterlife, returns, messages, bargain);
         var limits = new FormLimits(api, afterlife);
-        Server = new ServerParts(config, afterlife, rebirth, bans, rituals, messages, limits);
+        var throws = new StoneThrow(api);
+        Server = new ServerParts(config, afterlife, rebirth, bans, rituals, messages, limits, throws);
 
         api.Event.SaveGameLoaded += afterlife.Load;
         api.Event.SaveGameLoaded += () => afterlife.PinOldEntries(config.Snapshot());
@@ -105,6 +109,7 @@ public sealed class TemporalRebirthModSystem : ModSystem
             .RegisterMessageType<FacePacket>()
             .RegisterMessageType<HandHoldPacket>());
         bargain.Start();
+        throws.Register();
 
         harmony = new Harmony(HarmonyId + ".server");
         // Without the respawn patch, extra lives would be shown but vanilla would still refuse the respawn.
@@ -121,6 +126,9 @@ public sealed class TemporalRebirthModSystem : ModSystem
         TryPatch(api, typeof(GearHoldCancelPatch));
         TryPatch(api, typeof(PickUpLimitPatch));
         TryPatch(api, typeof(ProtectionPatch));
+        // Without these a zombie loses health to instability, draws drifters, and drifters attack it.
+        TryPatchOnce(api, typeof(InstabilityPatch));
+        TryPatch(api, typeof(DrifterKinPatch));
         if (!TryPatch(api, typeof(JoinPatch)))
         {
             api.Logger.ModError("Bans do not work until the mod is updated for this game version: players are disconnected but can rejoin.");
@@ -135,6 +143,24 @@ public sealed class TemporalRebirthModSystem : ModSystem
     /// Patches one class, logging instead of crashing when a game update renamed the target.
     /// Each patch is independent so one broken target does not take the others down.
     /// </summary>
+    private static readonly HashSet<Type> PatchedOnce = new();
+    private readonly List<Type> ownOnce = new();
+
+    /// <summary>For a patch both sides need: in singleplayer both run in one process and must not patch twice.</summary>
+    private bool TryPatchOnce(ICoreAPI api, Type patchClass)
+    {
+        lock (PatchedOnce)
+        {
+            if (!PatchedOnce.Add(patchClass))
+            {
+                return true;
+            }
+
+            ownOnce.Add(patchClass);
+            return TryPatch(api, patchClass);
+        }
+    }
+
     private bool TryPatch(ICoreAPI api, Type patchClass)
     {
         try
@@ -184,6 +210,10 @@ public sealed class TemporalRebirthModSystem : ModSystem
         }
 
         harmony?.UnpatchAll(harmony.Id);
+        lock (PatchedOnce)
+        {
+            PatchedOnce.ExceptWith(ownOnce);
+        }
         harmony = null;
         sapi = null;
         capi = null;
@@ -191,4 +221,4 @@ public sealed class TemporalRebirthModSystem : ModSystem
 }
 
 /// <summary>The parts of the server side that Harmony patches need.</summary>
-internal sealed record ServerParts(RebirthConfig Config, Afterlife Afterlife, Rebirth Rebirth, Bans Bans, Rituals Rituals, Messages Messages, FormLimits Limits);
+internal sealed record ServerParts(RebirthConfig Config, Afterlife Afterlife, Rebirth Rebirth, Bans Bans, Rituals Rituals, Messages Messages, FormLimits Limits, StoneThrow Throws);

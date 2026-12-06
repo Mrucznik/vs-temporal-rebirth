@@ -34,7 +34,7 @@ def ghost_of(s, name="Funia", dx=8, dz=0, above=1, **config):
 
 def zombie_of(s, name="Funia", dx=5, dz=0, **config):
     zombie = s.bot(name)
-    use(s.w, "Undead", **{"Time.Duration": "24h", "Zombie.Glow": "true", **config})
+    use(s.w, "Drifter", **{"Time.Duration": "24h", **config})
     s.put(zombie, dx, dz)
     s.lose(zombie, "Survival")
     s.put(zombie, dx, dz)
@@ -246,7 +246,7 @@ def t4(s):
 
 @scene("T5", "the timer with Downed texts, chat, open inventory, small and large interface", mods=("downed",))
 def t5(s):
-    use(s.w, "Undead", **{"Time.Duration": "24h"})
+    use(s.w, "Drifter", **{"Time.Duration": "24h"})
     s.lose(s.camera, "Survival")
     if s.camera.state()["seconds"] < 0:
         raise Failed("no timer")
@@ -386,7 +386,7 @@ def t9(s):
 @scene("T10", "nothing hurts for 5 s after rising")
 def t10(s):
     cam = s.camera
-    use(s.w, "Undead", **{"Time.Duration": "24h"})
+    use(s.w, "Drifter", **{"Time.Duration": "24h"})
     s.cue("rising as a zombie; hits of 2 every second from the start")
     s.last_death(cam)
     cam.until(alive=False)
@@ -467,7 +467,7 @@ def t13(s):
     cam = s.camera
     finn = s.bot("Finn")
     s.put(finn, 4, 0)
-    use(s.w, "Undead", **{"Time.Duration": "24h"})
+    use(s.w, "Drifter", **{"Time.Duration": "24h"})
     s.lose(cam, "Survival")
     s.age_revive()
     for item in ("game:knife-generic-flint", "game:torch-basic-lit-up"):
@@ -484,7 +484,7 @@ def t13(s):
 @scene("T14", "Downed: a zombie downed (timer and Downed texts), then the last death after a Downed revive", mods=("downed",))
 def t14(s):
     cam = s.camera
-    use(s.w, "Undead", **{"Time.Duration": "24h"})
+    use(s.w, "Drifter", **{"Time.Duration": "24h"})
     s.lose(cam, "Survival")
     use(s.w, "Ghost", **{"Lives.Count": "Downs"})
     time.sleep(3)

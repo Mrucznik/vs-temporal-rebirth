@@ -41,6 +41,8 @@ public sealed class TemporalRebirthModSystem : ModSystem
         new BoundHands(api).Start();
         // Without it a zombie's screen shows its real temporal stability.
         TryPatchOnce(api, typeof(InstabilityPatch));
+        // Without it a drifter sees from a player's height.
+        TryPatchOnce(api, typeof(DrifterEyesPatch));
         var ghosts = new Ghosts(api);
         ghosts.Start();
         new WispLook(api, ghosts).Start();
@@ -127,6 +129,7 @@ public sealed class TemporalRebirthModSystem : ModSystem
         TryPatch(api, typeof(ProtectionPatch));
         // Without these a zombie loses health to instability, draws drifters, and drifters attack it.
         TryPatchOnce(api, typeof(InstabilityPatch));
+        TryPatchOnce(api, typeof(DrifterEyesPatch));
         TryPatch(api, typeof(DrifterKinPatch));
         if (!TryPatch(api, typeof(JoinPatch)))
         {

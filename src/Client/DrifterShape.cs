@@ -51,6 +51,10 @@ internal static class DrifterShape
         ("hit", "standattack"), ("breakhand", "standattack"), ("breakhand-fp", "standattack"),
         ("cry", "standcry"), ("cry-fp", "standcry"),
         ("throw", "standthrowright"),
+        // The Downed mod's prone poses: a downed drifter crawls as it does when sneaking.
+        // Keyed by the code of the animation entry, as the others; its animation names too, should a version look them up.
+        ("downedprone", "crawlidle"), ("pronecrawl", "crawlwalk"), ("deathprone", "crawlidle"),
+        ("pronecrawlingidle", "crawlidle"), ("pronecrawling", "crawlwalk"),
     ];
 
     private static Shape? template;

@@ -16,10 +16,10 @@ def ritual_brings_a_ghost_back(w):
     check(ola.gear(), "the gear is used up")
     s = ala.until(mode="Survival", alive=True, lives=1)
     check(distance(s, ola.state()) < 4, "revived next to the caster")
-    # Turned to the caster: the yaw the mod gives towards a point (see RitualAim.YawTowards).
+    # Turned to the caster: a player's front at yaw y is (sin y, cos y) (see RitualAim.YawTowards).
     time.sleep(0.5)
     s, o = ala.state(), ola.state()
-    want = math.atan2(-(o["x"] - s["x"]), -(o["z"] - s["z"]))
+    want = math.atan2(o["x"] - s["x"], o["z"] - s["z"])
     yaw = w.trt("view Rgb")["yaw"]
     check(abs((yaw - want + math.pi) % (2 * math.pi) - math.pi) < 0.3, f"faces the caster: yaw {yaw:.2f}, towards {want:.2f}")
     ala.heard("RgbB offered a temporal gear", since)

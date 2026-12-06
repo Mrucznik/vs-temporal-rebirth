@@ -41,5 +41,16 @@ internal static class DrifterEyesPatch
 
         __instance.Attributes.SetDouble(ScaleKey, scale);
         __instance.LocalEyePos.Y *= scale;
+        // Crawling, the eyes go a little ahead too, past the arms; a player's front at yaw y is (sin y, cos y).
+        double ahead = scale >= Standing ? 0 : Math.Clamp((Standing - scale) / (Standing - Crawling), 0, 1) * Ahead;
+        if (ahead > 0)
+        {
+            float yaw = __instance.BodyYaw;
+            __instance.LocalEyePos.X = Math.Sin(yaw) * ahead;
+            __instance.LocalEyePos.Z = Math.Cos(yaw) * ahead;
+        }
     }
+
+    /// <summary>How far ahead of the body the eyes are while crawling, in blocks.</summary>
+    private const double Ahead = 0.35;
 }

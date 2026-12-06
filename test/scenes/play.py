@@ -626,7 +626,7 @@ def f1(s):
         s.w.trt(f"move {cam.name} 6 0 0")
     cam.until(mode="Survival", alive=True, timeout=120)
     s.verify("max health 13 after coming back alone", cam.state()["maxHealth"] == 13, cam.state()["maxHealth"])
-    s.do("The health bar keeps its full length; its last part (2 of 15) is dark rust: health lost for good.", "look at the health bar")
+    s.do("The health bar keeps its full length; its last part (2 of 15) is purple: health lost for good.", "look at the health bar")
     s.w.trt("clearrifts")
     s.w.trt(f"riftnear {cam.name} 4 1 0 3")
     s.wear(cam, "game:gear-temporal")
@@ -759,6 +759,51 @@ def f5(s):
     s.back(cam)
 
 
+@scene("G1", "the second look: turned to the helper both ways, how back after death, purple bar, crawl view, swings in time")
+def g1(s):
+    cam = s.camera
+    level(s)
+    funia, finn = s.bot("Funia"), s.bot("Finn")
+    s.weather("clearsky")
+    s.time("12:00")
+    use(s.w, "DontStarve")
+    s.w.trt("clearrifts")
+    s.lose(cam)
+    s.do("You are a ghost. The chat says when you come back and the ways back here: a ritual at a rift, without a gear for "
+         "health, alone in a rift.", "T to read the chat")
+    s.w.trt(f"riftnear {cam.name} 4 1 0 3")
+    s.do("Fly into the rift 4 blocks east and hang there: the bar fills with the ritual's rising sound; you come back.",
+         "fly east, stay in the rift")
+    if s.check:
+        s.w.trt(f"move {cam.name} 4 0 0")
+    cam.until(mode="Survival", alive=True, timeout=120)
+    s.do("The end of the health bar (2 of 15) is purple.", "look at the health bar")
+    s.w.trt("clearrifts")
+    use(s.w, "Ghost", **{"Time.Duration": "24h", "Ritual.Where": "NearPlayer", "Ritual.ReviveAt": "InPlace"})
+    s.put(funia, 4, 0)
+    s.lose(funia)
+    s.wear(cam, "game:gear-temporal")
+    s.do("Funia is a ghost 4 blocks east. Look at her and hold the gear: she rises facing you.", "key 1, hold right mouse at her")
+    s.stand_in(f"/rebirth revive {funia.name}")
+    funia.until(mode="Survival", alive=True, timeout=60)
+    s.do("Does Funia face you?")
+    s.put(funia, 3, 0)
+    s.lose(cam)
+    s.cue("Funia performs the ritual on you: you rise facing her")
+    s.w.trt(f"face {funia.name} {cam.name}")
+    s.w.trt(f"gear {funia.name}")
+    cam.until(mode="Survival", alive=True, timeout=30)
+    s.do("Do you face Funia (3 blocks east)?")
+    s.back(funia)
+    s.put(finn, 3, 0)
+    use(s.w, "Drifter", **{"Time.Duration": "24h"})
+    s.lose(cam, "Survival")
+    s.age_revive()
+    s.do("A drifter. Sneak: the view sinks and moves a little ahead, past the arms.", "hold Shift")
+    s.do("Hold the left button on Finn (3 east): one blow a second, each with one whole swing, in time.", "an empty slot, hold left mouse")
+    s.back(cam)
+
+
 # ---------- the mod page ----------
 
 @scene("M1", "last death, wisp, a friend with a gear, the echo, ritual, back")
@@ -877,6 +922,14 @@ def install_guide():
     with zipfile.ZipFile(CLIENT / "Mods/trtguide.zip", "w") as z:
         for name in ("modinfo.json", "trtguide.dll"):
             z.write(guide / "bin/mod" / name, name)
+    # The mod itself, as just built: the client loads its own copy (same file name across builds), and an old one there
+    # once made a whole session test the previous build on the client side.
+    built = harness.newest(REPO / "dist", "temporalrebirth")
+    for old in (CLIENT / "Mods").glob("temporalrebirth_*.zip"):
+        old.unlink()
+    shutil.copy2(built, CLIENT / "Mods" / built.name)
+    if (CLIENT / "Mods" / built.name).read_bytes() != built.read_bytes():
+        sys.exit("the client's copy of the mod differs from the build")
 
 
 def others_running():

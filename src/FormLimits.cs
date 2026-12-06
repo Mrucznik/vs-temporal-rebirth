@@ -13,6 +13,8 @@ namespace TemporalRebirth;
 /// </summary>
 internal class FormLimits(ICoreServerAPI api, Afterlife afterlife)
 {
+    private readonly Dictionary<string, long> lastBlow = new();
+
     public void Register()
     {
         api.Event.CanUseBlock += (player, _) => !Of(player.PlayerUID).Blocks;
@@ -37,6 +39,18 @@ internal class FormLimits(ICoreServerAPI api, Afterlife afterlife)
         // The zombie's own stones count as an empty hand (DrifterStones).
         bool holds = slot?.Empty == false && !DrifterStones.IsOurs(slot.Itemstack);
         bool forbidden = (mode == (int)EnumInteractMode.Attack ? limits.Hit : limits.Creatures) || (holds && limits.Items);
+        // A zombie's blows land at the pace of its swing (BoundHands.SwingMs), whatever the client sends.
+        if (!forbidden && mode == (int)EnumInteractMode.Attack && afterlife.Get(player.PlayerUID) is { Phase: Phase.Serving } lost
+            && afterlife.Rules(lost).Form == Form.Zombie)
+        {
+            long now = api.World.ElapsedMilliseconds;
+            forbidden = now - lastBlow.GetValueOrDefault(player.PlayerUID, long.MinValue / 2) < BoundHands.SwingMs - 100;
+            if (!forbidden)
+            {
+                lastBlow[player.PlayerUID] = now;
+            }
+        }
+
         if (forbidden)
         {
             handling = EnumHandling.PreventSubsequent;

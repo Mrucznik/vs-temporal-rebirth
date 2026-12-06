@@ -122,5 +122,12 @@
   "rift-offered": "The rift takes the gear and gives back {0} health.",
   "rift-tooweak": "You are too weak to cross the rift alone. Only a temporal gear can bring you back now.",
   "rift-selfback": "You tear yourself out of the rift. It kept a piece of you.",
-  "rift-paid": "The rift let you go, but kept {0} of your health."
+  "rift-paid": "The rift let you go, but kept {0} of your health.",
+  "howback-near": "A living friend can bring you back sooner: next to you, a temporal gear in hand, looking at you.",
+  "howback-rift": "A living friend can bring you back sooner at an active temporal rift, with a temporal gear.",
+  "howback-place": "A living friend can bring you back sooner at the place the admin marked, with a temporal gear.",
+  "howback-anywhere": "A living friend can bring you back sooner from anywhere: /rebirth target {0}, then a temporal gear.",
+  "howback-byhand": "At a rift they can also do it without a gear; you then lose {0} health for good.",
+  "howback-self": "You can also come back alone: find an active rift and stay in it, losing {0} health for good.",
+  "howback-self-free": "You can also come back alone: find an active rift and stay in it."
 }

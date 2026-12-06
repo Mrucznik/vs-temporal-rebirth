@@ -122,5 +122,12 @@
   "rift-offered": "Der Riss nimmt das Zahnrad und gibt {0} Gesundheit zurück.",
   "rift-tooweak": "Du bist zu schwach, um allein durch den Riss zu gehen. Nur ein temporales Zahnrad bringt dich jetzt zurück.",
   "rift-selfback": "Du reißt dich aus dem Riss. Er hat ein Stück von dir behalten.",
-  "rift-paid": "Der Riss hat dich gehen lassen, aber {0} deiner Gesundheit behalten."
+  "rift-paid": "Der Riss hat dich gehen lassen, aber {0} deiner Gesundheit behalten.",
+  "howback-near": "Ein lebender Freund kann dich früher zurückholen: neben dir, ein temporales Zahnrad in der Hand, den Blick auf dich.",
+  "howback-rift": "Ein lebender Freund kann dich früher an einem aktiven temporalen Riss zurückholen, mit einem temporalen Zahnrad.",
+  "howback-place": "Ein lebender Freund kann dich früher an dem vom Admin markierten Ort zurückholen, mit einem temporalen Zahnrad.",
+  "howback-anywhere": "Ein lebender Freund kann dich früher von überall zurückholen: /rebirth target {0}, dann ein temporales Zahnrad.",
+  "howback-byhand": "An einem Riss geht es auch ohne Zahnrad; dann verlierst du dauerhaft {0} Gesundheit.",
+  "howback-self": "Du kannst auch allein zurückkehren: Finde einen aktiven Riss und bleib darin, du verlierst dauerhaft {0} Gesundheit.",
+  "howback-self-free": "Du kannst auch allein zurückkehren: Finde einen aktiven Riss und bleib darin."
 }

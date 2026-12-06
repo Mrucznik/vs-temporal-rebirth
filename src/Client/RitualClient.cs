@@ -86,7 +86,7 @@ internal class RitualClient
     }
 
     /// <summary>The ghost the own player looks at, as the server will work it out; ranges are the server's to check.</summary>
-    private Vec3d? AimedRift() => api.World.Player?.Entity is { } self ? RitualAim.AimedRift(self, 64) : null;
+    private Vec3d? AimedRift(Vec3d? blockHit = null) => api.World.Player?.Entity is { } self ? RitualAim.AimedRift(self, 64, blockHit) : null;
 
     private Vec3d? AimedGhost()
     {
@@ -216,7 +216,7 @@ internal class RitualClient
         if (h.State == RitualState.Offer)
         {
             // Only looking at the rift: the ground near it would otherwise take the gear (or set the spawn point).
-            if (AimedRift() is { } rift)
+            if (AimedRift(blockSel.Position.ToVec3d().Add(blockSel.HitPosition)) is { } rift)
             {
                 handling = EnumHandHandling.PreventDefault;
                 BeginHold(rift, false);
@@ -368,6 +368,8 @@ internal class RitualClient
     }
 
     /// <summary>A ghost hanging in a rift sees the bar fill until it comes back.</summary>
+    private ILoadedSound? selfSound;
+
     private void ShowSelfRift(EntityPlayer? self)
     {
         int? percent = self?.WatchedAttributes.TryGetInt(ClientState.SelfRift);
@@ -377,6 +379,17 @@ internal class RitualClient
             {
                 progress.Show();
                 selfShown = true;
+                // The same rising sound as a ritual's hold: every bar that fills sounds alike.
+                selfSound = api.World.LoadSound(new SoundParams
+                {
+                    Location = new AssetLocation("sounds/effect/translocate-active.ogg"),
+                    ShouldLoop = true,
+                    RelativePosition = true,
+                    DisposeOnFinish = false,
+                    Volume = 0.5f,
+                    Pitch = 0.6f,
+                });
+                selfSound?.Start();
             }
 
             progress.Set(p / 100f);
@@ -384,6 +397,9 @@ internal class RitualClient
         else if (selfShown)
         {
             selfShown = false;
+            selfSound?.Stop();
+            selfSound?.Dispose();
+            selfSound = null;
             if (!Holding)
             {
                 progress.Hide();

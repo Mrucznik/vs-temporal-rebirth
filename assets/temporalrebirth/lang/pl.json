@@ -122,5 +122,12 @@
   "rift-offered": "Wyrwa przyjmuje zębatkę i oddaje {0} zdrowia.",
   "rift-tooweak": "Jesteś za słaby, by samemu przejść przez wyrwę. Teraz wróci cię tylko zębatka temporalna.",
   "rift-selfback": "Wyrywasz się z wyrwy. Zatrzymała kawałek ciebie.",
-  "rift-paid": "Wyrwa cię wypuściła, ale zatrzymała {0} twojego zdrowia."
+  "rift-paid": "Wyrwa cię wypuściła, ale zatrzymała {0} twojego zdrowia.",
+  "howback-near": "Żywy przyjaciel może cię wskrzesić wcześniej: obok ciebie, z zębatką temporalną w ręce, patrząc na ciebie.",
+  "howback-rift": "Żywy przyjaciel może cię wskrzesić wcześniej przy aktywnej wyrwie temporalnej, z zębatką temporalną.",
+  "howback-place": "Żywy przyjaciel może cię wskrzesić wcześniej w miejscu wyznaczonym przez admina, z zębatką temporalną.",
+  "howback-anywhere": "Żywy przyjaciel może cię wskrzesić wcześniej z dowolnego miejsca: /rebirth target {0}, potem zębatka temporalna.",
+  "howback-byhand": "Przy wyrwie może to zrobić także bez zębatki; tracisz wtedy na stałe {0} zdrowia.",
+  "howback-self": "Możesz też wrócić sam: znajdź aktywną wyrwę i zostań w niej, tracąc na stałe {0} zdrowia.",
+  "howback-self-free": "Możesz też wrócić sam: znajdź aktywną wyrwę i zostań w niej."
 }

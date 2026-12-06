@@ -63,3 +63,46 @@ BŁĄD: 18, AUTO ✗: 1
 - **T14.1** BŁĄD: jestem drifterem
 - **T14.1** BŁĄD: nie widze zadnego tekstu downed
 - **T14.2** BŁĄD: bedac downed jako drifter powinienem sie czolgac
+- 23:16:22 **F1.1** BŁĄD: niech każdy pasek ładowania (jak ten teraz w rifcie) odtwarza ten dźwięk ładowania co w przypadku odprawiania rytuau ([zgłoszenie](reports/231622-F1.1/))
+  _krok: You are a ghost. Fly into the rift 6 blocks east and hang there until you come back._
+- 23:16:52 **F1.2** BŁĄD: niestety, nie widzę by kolor helthbara był gdziekolwiek inny niż czerwony ([zgłoszenie](reports/231653-F1.2/))
+  _krok: The health bar keeps its full length; its last part (2 of 15) is dark rust: health lost for good._
+- 23:19:32 **F1.1** BŁĄD: widac, ze 2 paski sa puste, ale niech wypełnienie też ma kolor ciemnordzawy - bo tak to można pomylić z tym, żę  jest po prostu brak tego życia (i moge je odnowić bandażem) ([zgłoszenie](reports/231933-F1.1/))
+  _krok: You are a ghost. Fly into the rift 6 blocks east and hang there until you come back._
+- 23:20:15 **F1.3** AUTO ✗: the gear stays (is: 0 gears)
+- 23:21:18 **F1.5** BŁĄD: nie działa, nic sie nie dzieje gdy trzymam przycisk ([zgłoszenie](reports/232118-F1.5/))
+  _krok: Funia is a ghost 4 blocks north of the rift, not in it: she must not come back by herself. Empty slot, stand b…_
+- 23:25:44 **F2.1** BŁĄD: szybkie spamowanie przyciskiem spawnuje kampanie (mam teraz 5), nie wiem czy to zamierzone. Mozna poprawic jesli to nie trunde,, ale to chyba nie ma tragiedii jak tych kamieni bedziemy mieli nieskonczonosc. Ew. można zrobić, że dostaje się ich 64 domyślnie tylko po smierci ([zgłoszenie](reports/232545-F2.1/))
+  _krok: You are a drifter: your eyes are lower than a player's (a drifter's 1.3 blocks). Sneak: the view sinks smoothl…_
+- 23:27:08 **F2.3** BŁĄD: w sumie odnawianie jest ok bo nie da sie ich podniesc, wiec to jest OK ([zgłoszenie](reports/232708-F2.3/))
+  _krok: Hit Finn bare-handed, clicking as fast as you can: about one swing in 0.7 s, each swing plays through, no rest…_
+- 23:28:06 **F2.3** BŁĄD: spamowanie przyciskiem nadal canceluje animacje - powinien byc cooldown na odtworzeni animacji ataku taki sam jaki jest na czas trwania ataku ([zgłoszenie](reports/232806-F2.3/))
+  _krok: Hit Finn bare-handed, clicking as fast as you can: about one swing in 0.7 s, each swing plays through, no rest…_
+
+## Podsumowanie (23:36)
+
+BŁĄD: 5, AUTO ✗: 1
+
+- **F1.1** BŁĄD: widac, ze 2 paski sa puste, ale niech wypełnienie też ma kolor ciemnordzawy - bo tak to można pomylić z tym, żę  jest po prostu brak tego życia (i moge je odnowić bandażem)
+- **F1.3** AUTO ✗: the gear stays (is: 0 gears)
+- **F1.5** BŁĄD: nie działa, nic sie nie dzieje gdy trzymam przycisk
+- **F2.1** BŁĄD: szybkie spamowanie przyciskiem spawnuje kampanie (mam teraz 5), nie wiem czy to zamierzone. Mozna poprawic jesli to nie trunde,, ale to chyba nie ma tragiedii jak tych kamieni bedziemy mieli nieskonczonosc. Ew. można zrobić, że dostaje się ich 64 domyślnie tylko po smierci
+- **F2.3** BŁĄD: w sumie odnawianie jest ok bo nie da sie ich podniesc, wiec to jest OK
+- **F2.3** BŁĄD: spamowanie przyciskiem nadal canceluje animacje - powinien byc cooldown na odtworzeni animacji ataku taki sam jaki jest na czas trwania ataku
+- 23:41:40 **F1.1** BŁĄD: działa OK. Może zróbmy jednak inny kolor, np. purpurowy. Dodatkowo po śmierci, mogłoby być jakieś info, jak przywrócić się do życia w zależności od ustawień na serwerze. by gracz od razu wiedział co i jak ([zgłoszenie](reports/234140-F1.1/))
+  _krok: You are a ghost. Fly into the rift 6 blocks east and hang there until you come back._
+- 23:43:00 **F1.6** BŁĄD: nie, nie patrzy sie na mnie ([zgłoszenie](reports/234301-F1.6/))
+  _krok: Did Funia rise turned towards you?_
+- 23:44:30 **F2.1** BŁĄD: przy skradaniu mozna dac kamere ciut do przodu, bo tak to za bardzo widac rece ([zgłoszenie](reports/234430-F2.1/))
+  _krok: You are a drifter: your eyes are lower than a player's (a drifter's 1.3 blocks). Sneak: the view sinks smoothl…_
+- 23:46:01 **F2.3** BŁĄD: mam wrażenie, że prędkość animacji nadal jest rozsynchronizowana z predkoscia zadawania obrazen, spamowanie klikiem tez czasami przechodzi (ale rzadziej) ([zgłoszenie](reports/234601-F2.3/))
+  _krok: Hit Finn bare-handed, clicking as fast as you can: about one swing in 0.7 s, each swing plays through, no rest…_
+
+## Podsumowanie (23:46)
+
+BŁĄD: 4
+
+- **F1.1** BŁĄD: działa OK. Może zróbmy jednak inny kolor, np. purpurowy. Dodatkowo po śmierci, mogłoby być jakieś info, jak przywrócić się do życia w zależności od ustawień na serwerze. by gracz od razu wiedział co i jak
+- **F1.6** BŁĄD: nie, nie patrzy sie na mnie
+- **F2.1** BŁĄD: przy skradaniu mozna dac kamere ciut do przodu, bo tak to za bardzo widac rece
+- **F2.3** BŁĄD: mam wrażenie, że prędkość animacji nadal jest rozsynchronizowana z predkoscia zadawania obrazen, spamowanie klikiem tez czasami przechodzi (ale rzadziej)

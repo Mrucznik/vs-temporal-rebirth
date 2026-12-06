@@ -1,12 +1,13 @@
 using HarmonyLib;
 using Vintagestory.API.Client;
+using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Vintagestory.Client.NoObf;
 
 namespace TemporalRebirth;
 
 /// <summary>
-/// Health given to rifts for good (<see cref="RiftBargain"/>) shows as the end of the health bar in dark rust, instead of a
+/// Health given to rifts for good (<see cref="RiftBargain"/>) shows as the end of the health bar in purple, instead of a
 /// bar cut into fewer pieces: the bar keeps the length of the full health, the part that cannot be healed is marked.
 /// </summary>
 [HarmonyPatch(typeof(HudStatbar), "UpdateHealth")]
@@ -42,17 +43,28 @@ internal static class LostHealthBarPatch
 [HarmonyPatch(typeof(GuiElementStatbar), nameof(GuiElementStatbar.RenderInteractiveElements))]
 internal static class LostHealthDrawPatch
 {
-    private static readonly int Rust = ColorUtil.ToRgba(210, 90, 34, 22);
+    // RenderRectangle draws nothing in the GUI pass; the bar itself is textures, so is this: white, tinted purple,
+    // a little see-through so the bar's pieces still show.
+    private static readonly AssetLocation White = new("temporalrebirth", "textures/gui/white.png");
+    private static readonly Vec4f Lost = new(0.45f, 0.14f, 0.55f, 0.9f);
+    private static int texture;
 
     private static void Postfix(GuiElementStatbar __instance, ICoreClientAPI ___api)
     {
-        if (!ReferenceEquals(__instance, LostHealthBarPatch.Bar) || LostHealthBarPatch.LostShare <= 0 || __instance.HideWhenFull)
+        if (!ReferenceEquals(__instance, LostHealthBarPatch.Bar) || LostHealthBarPatch.LostShare <= 0)
         {
             return;
         }
 
+        if (texture == 0)
+        {
+            texture = ___api.Render.GetOrLoadTexture(White);
+        }
+
         ElementBounds b = __instance.Bounds;
-        double width = b.InnerWidth * LostHealthBarPatch.LostShare;
-        ___api.Render.RenderRectangle((float)(b.renderX + b.InnerWidth - width), (float)b.renderY, 50, (float)width, (float)b.InnerHeight, Rust);
+        double pad = GuiElement.scaled(2);
+        double inner = b.OuterWidth - (2 * pad);
+        double width = inner * LostHealthBarPatch.LostShare;
+        ___api.Render.RenderTexture(texture, b.renderX + pad + inner - width, b.renderY + pad, width, b.OuterHeight - (2 * pad), 50f, Lost);
     }
 }

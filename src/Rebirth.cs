@@ -317,6 +317,34 @@ internal class Rebirth(ICoreServerAPI api, RebirthConfig config, Afterlife after
         {
             messages.Tell(player, "NoReturn");
         }
+
+        TellHowBack(player, afterlife.Rules(lost));
+    }
+
+    /// <summary>Right after the last death: the ways back these settings allow, so nobody has to ask.</summary>
+    private void TellHowBack(IServerPlayer player, RebirthConfig rules)
+    {
+        string? ritual = rules.RitualWhere switch
+        {
+            RitualPlace.NearPlayer => "howback-near",
+            RitualPlace.Rift => "howback-rift",
+            RitualPlace.FixedPlace => "howback-place",
+            RitualPlace.Anywhere => "howback-anywhere",
+            _ => null,
+        };
+        if (ritual != null)
+        {
+            messages.TellText(player, ritual, player.PlayerName);
+            if (rules.RitualHealthCost > 0)
+            {
+                messages.TellText(player, "howback-byhand", rules.RitualHealthCost);
+            }
+        }
+
+        if (rules.RitualSelfAtRift)
+        {
+            messages.TellText(player, rules.RitualHealthCost > 0 ? "howback-self" : "howback-self-free", rules.RitualHealthCost);
+        }
     }
 
     // ---------- staying in place ----------

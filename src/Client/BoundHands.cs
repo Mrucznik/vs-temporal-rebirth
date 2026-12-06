@@ -16,26 +16,32 @@ internal class BoundHands(ICoreClientAPI api)
     private const long MessageIntervalMs = 3000;
     private long lastMessageMs = -MessageIntervalMs;
 
-    /// <summary>The drifter's "standattack" (30 frames) at the 1.5 speed of its own melee task.</summary>
-    private const long SwingMs = 700;
+    /// <summary>The drifter's "standattack" (30 frames) at the speed of the player's "hit" (1), which is what plays.</summary>
+    internal const long SwingMs = 1000;
     private long lastSwingMs = -SwingMs;
 
     public void Start() => api.Input.InWorldAction += OnAction;
 
     private void OnAction(EnumEntityAction action, bool on, ref EnumHandling handled)
     {
-        if (action == EnumEntityAction.InWorldLeftMouseDown && on && api.World.Player?.Entity is { } swinger
+        // Both the press (it starts the swing's animation) and the in-world action (the blow itself, also repeated while held).
+        if (action is EnumEntityAction.InWorldLeftMouseDown or EnumEntityAction.LeftMouseDown && on && api.World.Player?.Entity is { } swinger
             && swinger.WatchedAttributes.GetString(ClientState.Kind) == nameof(Form.Zombie))
         {
             long at = api.World.ElapsedMilliseconds;
-            if (at - lastSwingMs < SwingMs)
+            // Held, the game tries a blow every 250 ms; a gate a little under the swing lets every 4th through, so the blows
+            // fall exactly once a second, with the animation. At the full second, clock jitter let some wait a 5th try.
+            if (at - lastSwingMs < SwingMs - 60)
             {
                 handled = EnumHandling.PreventDefault;
                 return;
             }
 
-            lastSwingMs = at;
-            return;
+            if (action == EnumEntityAction.InWorldLeftMouseDown)
+            {
+                lastSwingMs = at;
+                return;
+            }
         }
 
         if (action != EnumEntityAction.LeftMouseDown || !on || api.World.Player is not { Entity: { } self } player)

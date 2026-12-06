@@ -188,14 +188,23 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
 
     private void SendHint(IServerPlayer player)
     {
-        // Only whoever holds a gear sees a hint; working it out for everyone would be wasted.
-        if (channel == null || player.ConnectionState != EnumClientState.Playing || player.Entity == null
-            || player.InventoryManager.ActiveHotbarSlot?.Itemstack?.Collectible is not ItemTemporalGear)
+        // Only whoever holds a gear sees a hint, or stands at a rift where a revival without a gear is possible (the empty
+        // hand's line and hold depend on it); working it out for everyone would be wasted.
+        if (channel == null || player.ConnectionState != EnumClientState.Playing || player.Entity == null)
         {
             return;
         }
 
-        RitualHintPacket hint = Hint(player);
+        bool asked = player.InventoryManager.ActiveHotbarSlot?.Itemstack?.Collectible is ItemTemporalGear
+            || (config.RitualHealthCost > 0 && Rifts.IsNearActiveRift(api.World, player.Entity.Pos.XYZ, config.RitualRange));
+        bool stale = hints.TryGetValue(player.PlayerUID, out var sent) && sent.Hint.ByHand;
+        if (!asked && !stale)
+        {
+            return;
+        }
+
+        // Away from the rift again: the empty hand's line must go, so the last word is "nothing by hand".
+        RitualHintPacket hint = asked ? Hint(player) : new RitualHintPacket { State = sent.Hint.State, AtSite = sent.Hint.AtSite };
         long now = api.World.ElapsedMilliseconds;
         // The client counts a cooldown down itself; only a jump (another ritual, a changed setting) is sent.
         if (hints.TryGetValue(player.PlayerUID, out var last) && hint.SameAs(last.Hint)
@@ -221,7 +230,7 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
         // A gear is offered looking at the rift itself, in the air or with a block behind it.
         if (state == RitualState.Offer)
         {
-            if (RitualAim.AimedRift(caster.Entity, config.RitualRange) is not { } rift)
+            if (RitualAim.AimedRift(caster.Entity, config.RitualRange, blockSel?.Position.ToVec3d().Add(blockSel.HitPosition)) is not { } rift)
             {
                 return false;
             }
@@ -290,6 +299,7 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
         if (Hint(caster).State == RitualState.Offer)
         {
             // Only to the rift looked at (the client starts no hold otherwise; this keeps the server to it too).
+            // The block under the crosshair was checked when the hold began (BeginHold); the look must still be on the rift.
             if (RitualAim.AimedRift(caster.Entity, config.RitualRange) != null)
             {
                 bargain.Offer(caster, slot);

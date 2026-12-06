@@ -1,0 +1,300 @@
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.GenCreatures
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.ModSystemWorldGenStructures
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemItemRendererOptimizer
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.AiRuntimeConfig
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemSyncHarvestableDropsToClient
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemEmotes
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.LeafBlockDecay
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.POIRegistry
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.RoomRegistry
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.WeatherSystemCommands
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.WeatherSystemServer
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.SystemRemotePlayerTracking
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.WorldMapManager
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.GenDeposits
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.NoObf.ModRegistryObjectTypeLoader
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.LoadColorMaps
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.GenCaves
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.GenStructures
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.WgenCommands
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.GenBlockLayers
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.GenPonds
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ClothManager
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.GenStructuresPosPass
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.GenVegetationAndPatches
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.GenRivulets
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.GenLightSurvival
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.CollectibleBuffDebug
+6.12.2026 23:37:45 [Server Notification]     Mod 'VSSurvivalMod.dll' (survival):
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemControlPoints
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.SurvivalCoreSystem
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.Systems.StoryLockableDoor
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.Client.NoObf.StoryGenFailedSystem
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.UpgradeTasks
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.ChiselBlockBulkSetMaterial
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.ModSystemDetailModeSync
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.NpcControl
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.ModSystemTiledDungeons
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemExplosionAffectedStability
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.MyceliumSystem
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModsystemButterflySpawnCondsExtra
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemFishInstaFlee
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemCatchCreature
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.FishingSupportModSystem
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemGliding
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemSnowShoveling
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemSubTongsDurability
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemSwoopDev
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.Timeswitch
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ClutterBookshelfUtil
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ScreenshakeToClientModSystem
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemResoArchiveCommands
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.StoryStructuresSpawnConditions
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemNPCHairStyling
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemSkinnableAdditions
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemVillagerDebug
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemAuction
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemBlockReinforcement
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.Core
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemBoatingSoundAndRatlineStamina
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.CharacterSystem
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.CustomSpawnConditions
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.VariablesModSystem
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModsystemElevator
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ActivityModSystem
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ActivityEditorSystem
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemFarming
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemCommandHandbook
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemTutorial
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.HeldItemMouseInputHandler
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemCorpseReturnTeleporter
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemNightVision
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.TobiasTeleporter
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModJournal
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.LiquidItemStackRenderer
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemStructureLocator
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModLootRandomizer
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemEntityOwnership
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemRifts
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemRiftWeather
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSleeping
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemSupportBeamPlacer
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.TeleporterManager
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModTemperature
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.SystemTemporalStability
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.TemporalStabilityEffects
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemClimateSpecificTraderTypes
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemWearableStats
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemEditableBook
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.Mechanics.ModSystemWindTurbulence
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.Mechanics.MechanicalPowerMod
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.GenDungeons
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.GenStoryStructures
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.WgenCommandsExt
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.GenDevastationLayer
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.RecipeRegistrySystem
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.RecipeLoader
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemFishDepletion
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemWormGrunting
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemFireFromLightning
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemOreMap
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemSnowballs
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.HumanoidOutfits
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.ModSystemDevastationEffects
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.GameContent.DisableRecipeRegisteringSystem
+6.12.2026 23:37:45 [Server Notification]     Mod 'VSCreativeMod.dll' (creative):
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.Core
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.WorldEdit.WorldEdit
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.GenBlockLayersFlat
+6.12.2026 23:37:45 [Server Notification]         Vintagestory.ServerMods.GenLightCreative
+6.12.2026 23:37:45 [Server Notification]     Mod 'trt' (trt):
+6.12.2026 23:37:45 [Server Notification]         TemporalRebirth.TestHelper.HelperModSystem
+6.12.2026 23:37:45 [Server Notification]     Mod 'temporalrebirth_1.0.0-dev.1.zip' (temporalrebirth):
+6.12.2026 23:37:45 [Server Notification]         TemporalRebirth.TemporalRebirthModSystem
+6.12.2026 23:37:45 [Server Event] 26 traits loaded from 1 files
+6.12.2026 23:37:45 [Server Event] 6 classes loaded from 1 files
+6.12.2026 23:37:47 [Server Debug] Loading leaf block decay system
+6.12.2026 23:37:47 [Server Debug] Finished loading leaf block decay system
+6.12.2026 23:37:47 [Server Notification] [temporalrebirth] World now has limited lives; starting lives epoch 1, death counts restart.
+6.12.2026 23:37:47 [Server Warning] [temporalrebirth] EntityPlayer.ShouldReceiveDamage is also changed by: trt.helper.neighbour. If it misbehaves, try without that mod and report it.
+6.12.2026 23:37:47 [Server Debug] Block simulation loaded blocks
+6.12.2026 23:37:47 [Server Debug] Block simulation loaded items
+6.12.2026 23:37:47 [Server Notification] Server map set
+6.12.2026 23:37:47 [Server Debug] Unique crafting ingredients count: 1887
+6.12.2026 23:37:47 [Server Notification] Entering runphase GameReady
+6.12.2026 23:37:47 [Server Notification] Entering runphase WorldReady
+6.12.2026 23:37:47 [Server Event] Starting world generators...
+6.12.2026 23:37:47 [Server Debug] Dungeon TileGenerator-big66-blastfurnace-main Setting RequireClosed to s-ud-wop,s-lr-smy,m-ste,m-smy,s-lr-wop,c-ul-gec,c-ur-smy,inc-dl-smy,m-wop,m-ene,c-dl-smy,c-ul-smy,inc-dl-wop,s-ud-ste,inc-ur-ste,c-ul-ste,c-ul-wop,inc-dr-smy,s-lr-ste,inc-dr-ste,s-ud-smy,66gm,66gs-lp-rw,,66gs-lp-lw,epstr-ud-ene,66gc-rp-lw,epstd-lr-ene,66gc-lp-lw,66gs-rp-lw,66gc-rp-rw,66gc-lp-rw,66gs-rp-rw,lpstr-ud-ene,lpctd-ul-ene,lpstd-lr-ene,lpctr-ul-ene,rpstd-lr-ene,rpctd-ul-ene,rpstr-ud-ene,rpctr-ul-ene
+6.12.2026 23:37:49 [Server Debug] Dungeon TileGenerator-big66-blastfurnace-main Setting RequireClosed to s-ud-wop,s-lr-smy,m-ste,m-smy,c-ul-gec,c-ur-smy,m-ene,c-ul-smy,inc-dl-smy,inc-dl-wop,s-ud-ste,c-ul-ste,inc-dr-smy,s-lr-wop,s-lr-ste,s-ud-smy,m-wop,c-ul-wop,66gm,66gs-lp-lw,,epstr-ud-ene,66gc-rp-lw,epstd-lr-ene,66gc-lp-lw,66gc-rp-rw,66gs-rp-lw,lpstr-ud-ene,lpctd-ul-ene,lpstd-lr-ene,lpctr-ul-ene,rpstd-lr-ene,rpctd-ul-ene,rpstr-ud-ene,rpctr-ul-ene
+6.12.2026 23:37:50 [Server Notification] Reloaded 35 tree generators
+6.12.2026 23:37:50 [Server Event] Loading 7x7x8 spawn chunks...
+6.12.2026 23:37:50 [Server Event] 0% (49 in queue)
+6.12.2026 23:37:51 [Server Event] Begin game ticking...
+6.12.2026 23:37:51 [Server Notification] Entering runphase RunGame
+6.12.2026 23:37:51 [Server Notification] Successfully loaded 0 waypoints
+6.12.2026 23:37:51 [Server Notification] Starting server threads
+6.12.2026 23:37:51 [Server Event] Dedicated Server now running on Port 42430 and ip 127.0.0.1!
+6.12.2026 23:37:51 [Server Notification] Please be aware that as of 1.20, servers default configurations have changed - servers no longer register themselves to the public servers list and are invite-only (whitelisted) out of the box. If you desire so, you can enable server advertising with '/serverconfig advertise on' and disable the whitelist mode with '/serverconfig whitelistmode off'
+6.12.2026 23:37:52 [Server Notification] Handling Console Command /serverconfig whitelistmode off
+6.12.2026 23:37:52 [Server Notification] WhitelistMode set to Off
+6.12.2026 23:37:52 [Server Notification] Handling Console Command /trt players
+6.12.2026 23:37:52 [Server Notification] TRT []
+6.12.2026 23:37:52 [Server Notification] 
+6.12.2026 23:37:53 [Server Notification] Handling Console Command /trt players
+6.12.2026 23:37:53 [Server Notification] TRT []
+6.12.2026 23:37:53 [Server Notification] 
+6.12.2026 23:37:54 [Server Notification] Handling Console Command /trt players
+6.12.2026 23:37:54 [Server Notification] TRT []
+6.12.2026 23:37:54 [Server Notification] 
+6.12.2026 23:37:55 [Server Notification] Handling Console Command /trt players
+6.12.2026 23:37:55 [Server Notification] TRT []
+6.12.2026 23:37:55 [Server Notification] 
+6.12.2026 23:37:55 [Server Notification] A Client attempts connecting via TCP on 127.0.0.1:42626, assigning client id 1
+6.12.2026 23:37:55 [Server Debug] UDP: Client 1 connected via: 127.0.0.1:36993
+6.12.2026 23:37:55 [Server Notification] Client 1 uid ikRZua2yu77A4M4Nsaz60SvH attempting identification. Name: Mrucznik
+6.12.2026 23:37:55 [Server Debug] UDP: Client 1 did send UDP
+6.12.2026 23:37:55 [Server Notification] Delayed join, attempt random spawn position.
+6.12.2026 23:37:55 [Server Notification] Sending server identification. Server control privilege is False
+6.12.2026 23:37:56 [Server Notification] Placing Mrucznik at 511971,5 126 511997,5
+6.12.2026 23:37:56 [Server Notification] Handling Console Command /trt players
+6.12.2026 23:37:56 [Server Notification] TRT []
+6.12.2026 23:37:56 [Server Notification] 
+6.12.2026 23:37:57 [Server Notification] Handling Console Command /trt players
+6.12.2026 23:37:57 [Server Notification] TRT []
+6.12.2026 23:37:57 [Server Notification] 
+6.12.2026 23:37:58 [Server Notification] Handling Console Command /trt players
+6.12.2026 23:37:58 [Server Notification] TRT []
+6.12.2026 23:37:58 [Server Notification] 
+6.12.2026 23:37:59 [Server Notification] Handling Console Command /trt players
+6.12.2026 23:37:59 [Server Notification] TRT []
+6.12.2026 23:37:59 [Server Notification] 
+6.12.2026 23:38:00 [Server Notification] Handling Console Command /trt players
+6.12.2026 23:38:00 [Server Notification] TRT []
+6.12.2026 23:38:00 [Server Notification] 
+6.12.2026 23:38:01 [Server Notification] Handling Console Command /trt players
+6.12.2026 23:38:01 [Server Notification] TRT []
+6.12.2026 23:38:01 [Server Notification] 
+6.12.2026 23:38:02 [Server Notification] Handling Console Command /trt players
+6.12.2026 23:38:02 [Server Notification] TRT []
+6.12.2026 23:38:02 [Server Notification] 
+6.12.2026 23:38:03 [Server Notification] Handling Console Command /trt players
+6.12.2026 23:38:03 [Server Notification] TRT []
+6.12.2026 23:38:03 [Server Notification] 
+6.12.2026 23:38:04 [Server Notification] Handling Console Command /trt players
+6.12.2026 23:38:04 [Server Notification] TRT []
+6.12.2026 23:38:04 [Server Notification] 
+6.12.2026 23:38:05 [Server Notification] Handling Console Command /trt players
+6.12.2026 23:38:05 [Server Notification] TRT []
+6.12.2026 23:38:05 [Server Notification] 
+6.12.2026 23:38:06 [Server Notification] Handling Console Command /trt players
+6.12.2026 23:38:06 [Server Notification] TRT []
+6.12.2026 23:38:06 [Server Notification] 
+6.12.2026 23:38:07 [Server Notification] Handling Console Command /trt players
+6.12.2026 23:38:07 [Server Notification] TRT []
+6.12.2026 23:38:07 [Server Notification] 
+6.12.2026 23:38:07 [Server Event] Mrucznik 127.0.0.1:42626 joins.
+6.12.2026 23:38:07 [Server Notification] A client reconnected, resuming game calendar.
+6.12.2026 23:38:08 [Server Notification] Handling Console Command /trt players
+6.12.2026 23:38:08 [Server Notification] TRT ["Mrucznik"]
+6.12.2026 23:38:08 [Server Notification] 
+6.12.2026 23:38:10 [Server Notification] Handling Console Command /rebirth preset Ghost
+6.12.2026 23:38:10 [Server Notification] Using preset Ghost. It applies to deaths from now on.
+6.12.2026 23:38:10 [Server Notification] Handling Console Command /rebirth config Lives.Count Deaths
+6.12.2026 23:38:10 [Server Notification] Lives.Count is now "Deaths".
+6.12.2026 23:38:10 [Server Notification] Handling Console Command /trt registry
+6.12.2026 23:38:10 [Server Notification] TRT {}
+6.12.2026 23:38:10 [Server Notification] 
+6.12.2026 23:38:10 [Server Notification] Handling Console Command /trt state Mrucznik
+6.12.2026 23:38:10 [Server Notification] TRT {"alive":true,"mode":"Survival","noclip":false,"deaths":0,"lives":3,"downed":false,"x":511971.5,"y":126.0,"z":511997.5,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":1500.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+6.12.2026 23:38:10 [Server Notification] 
+6.12.2026 23:38:10 [Server Notification] Handling Console Command /rebirth setlives Mrucznik 3
+6.12.2026 23:38:10 [Server Notification] Mrucznik now has 3 lives left.
+6.12.2026 23:38:10 [Server Notification] Handling Console Command /trt unclaim
+6.12.2026 23:38:10 [Server Notification] TRT {"left":0}
+6.12.2026 23:38:10 [Server Notification] 
+6.12.2026 23:38:10 [Server Notification] Handling Console Command /trt clearrifts
+6.12.2026 23:38:10 [Server Notification] TRT {"ok":true}
+6.12.2026 23:38:10 [Server Notification] 
+6.12.2026 23:38:10 [Server Notification] Handling Console Command /time set 12:00
+6.12.2026 23:38:10 [Server Notification] Ok, time set to 1. May, Year 0, 12:00
+6.12.2026 23:38:10 [Server Notification] Handling Console Command /trt put Mrucznik Mrucznik 0 0 0
+6.12.2026 23:38:10 [Server Notification] ARRIVED Mrucznik
+6.12.2026 23:38:10 [Server Notification] TRT {"x":511971,"y":126,"z":511997}
+6.12.2026 23:38:10 [Server Notification] 
+6.12.2026 23:38:11 [Server Notification] Handling Console Command /trt meadow Mrucznik
+6.12.2026 23:38:11 [Server Notification] ARRIVED Mrucznik
+6.12.2026 23:38:11 [Server Notification] TRT {"found":true,"range":0,"x":-28,"z":-92}
+6.12.2026 23:38:11 [Server Notification] 
+6.12.2026 23:38:11 [Server Notification] Handling Console Command /trt box Mrucznik game:soil-medium-normal -10 -3 -10 10 -1 10
+6.12.2026 23:38:11 [Server Notification] TRT {"ok":true}
+6.12.2026 23:38:11 [Server Notification] 
+6.12.2026 23:38:11 [Server Notification] Handling Console Command /trt box Mrucznik game:air -10 0 -10 10 6 10
+6.12.2026 23:38:11 [Server Notification] TRT {"ok":true}
+6.12.2026 23:38:11 [Server Notification] 
+6.12.2026 23:38:11 [Server Notification] A Client attempts connecting via TCP on 127.0.0.1:34700, assigning client id 2
+6.12.2026 23:38:11 [Server Notification] Client 2 uid bot-Funia attempting identification. Name: Funia
+6.12.2026 23:38:11 [Server Notification] Delayed join, attempt random spawn position.
+6.12.2026 23:38:11 [Server Notification] Sending server identification. Server control privilege is False
+6.12.2026 23:38:11 [Server Notification] Placing Funia at 512027,5 126 512018,5
+6.12.2026 23:38:12 [Server Event] Funia 127.0.0.1:34700 joins.
+6.12.2026 23:38:13 [Server Notification] Handling Console Command /trt dress Funia 1
+6.12.2026 23:38:13 [Server Notification] TRT {"characterClass":"commoner"}
+6.12.2026 23:38:13 [Server Notification] 
+6.12.2026 23:38:13 [Server Notification] Handling Console Command /op Funia
+6.12.2026 23:38:13 [Server Notification] Ok, role Admin assigned to Funia
+6.12.2026 23:38:13 [Server Notification] Handling Console Command /trt put Funia Mrucznik -6 0 0
+6.12.2026 23:38:13 [Server Notification] ARRIVED Funia
+6.12.2026 23:38:13 [Server Notification] TRT {"x":511937,"y":114,"z":511905}
+6.12.2026 23:38:13 [Server Notification] 
+6.12.2026 23:38:14 [Server Notification] Reloaded 19 weather patterns, 5 wind patterns and 5 weather events
+6.12.2026 23:38:14 [Server Notification] Handling Console Command /rebirth preset DontStarve
+6.12.2026 23:38:14 [Server Notification] Using preset DontStarve. It applies to deaths from now on.
+6.12.2026 23:38:14 [Server Notification] Handling Console Command /rebirth config Lives.Max -1
+6.12.2026 23:38:14 [Server Notification] Lives.Max is now -1.
+6.12.2026 23:38:14 [Server Notification] Handling Console Command /rebirth config Lives.PerGear 1
+6.12.2026 23:38:14 [Server Notification] Lives.PerGear is now 1.
+6.12.2026 23:38:14 [Server Notification] Handling Console Command /trt clearrifts
+6.12.2026 23:38:14 [Server Notification] TRT {"ok":true}
+6.12.2026 23:38:14 [Server Notification] 
+6.12.2026 23:38:14 [Server Notification] Handling Console Command /rebirth setlives Mrucznik 1
+6.12.2026 23:38:14 [Server Notification] Mrucznik now has 1 lives left.
+6.12.2026 23:38:14 [Server Notification] Handling Console Command /trt state Mrucznik
+6.12.2026 23:38:14 [Server Notification] TRT {"alive":true,"mode":"Survival","noclip":false,"deaths":0,"lives":1,"downed":false,"x":511943.5,"y":114.0,"z":511905.5,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":1500.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+6.12.2026 23:38:14 [Server Notification] 
+6.12.2026 23:38:14 [Server Notification] Handling Console Command /entity cmd Mrucznik kill
+6.12.2026 23:38:14 [Server Notification] Ok, entity killed
+6.12.2026 23:38:14 [Server Notification] Handling Console Command /trt state Mrucznik
+6.12.2026 23:38:14 [Server Notification] TRT {"alive":false,"mode":"Survival","noclip":false,"deaths":0,"lives":1,"downed":false,"x":511943.5,"y":114.0,"z":511905.5,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":0.0,"maxHealth":15.0,"satiety":1500.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+6.12.2026 23:38:14 [Server Notification] 
+6.12.2026 23:38:14 [Server Notification] Handling Console Command /trt state Mrucznik
+6.12.2026 23:38:14 [Server Notification] TRT {"alive":false,"mode":"Survival","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511943.5,"y":114.0,"z":511905.5,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":0.0,"maxHealth":15.0,"satiety":1500.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+6.12.2026 23:38:14 [Server Notification] 
+6.12.2026 23:38:15 [Server Notification] Handling Console Command /trt state Mrucznik
+6.12.2026 23:38:15 [Server Notification] TRT {"alive":false,"mode":"Survival","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511943.5,"y":114.0,"z":511905.5,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":0.0,"maxHealth":15.0,"satiety":1500.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+6.12.2026 23:38:15 [Server Notification] 
+6.12.2026 23:38:15 [Server Notification] Handling Console Command /trt state Mrucznik
+6.12.2026 23:38:15 [Server Notification] TRT {"alive":false,"mode":"Survival","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511943.5,"y":114.0,"z":511905.5,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":0.0,"maxHealth":15.0,"satiety":1500.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+6.12.2026 23:38:15 [Server Notification] 
+6.12.2026 23:38:16 [Server Notification] Handling Console Command /trt state Mrucznik
+6.12.2026 23:38:16 [Server Notification] TRT {"alive":true,"mode":"Spectator","noclip":false,"deaths":1,"lives":0,"downed":false,"x":511943.5,"y":114.0,"z":511905.5,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":750.0,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":"Ghost","look":"WispAndEcho","seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+6.12.2026 23:38:16 [Server Notification] 
+6.12.2026 23:38:18 [Server Notification] Handling Console Command /trt riftnear Mrucznik 6 1 0 3
+6.12.2026 23:38:18 [Server Notification] TRT {"RiftId":1}
+6.12.2026 23:38:18 [Server Notification] 
+6.12.2026 23:38:21 [Server Debug] UDP: Server did not receive any UDP packets from Client 2, telling the client to send positions over TCP.
+6.12.2026 23:38:21 [Server Warning] QueueTask: UDPServerDidReceiveUdp_2 threw an exception!
+6.12.2026 23:38:21 [Server Warning] Exception: Value cannot be null. (Parameter 'key')
+   at System.Collections.Generic.Dictionary`2.Remove(TKey key)
+   at Vintagestory.Server.ServerMain.<>c__DisplayClass335_0.<<FinalizePlayerIdentification>b__0>d.MoveNext() in VintagestoryLib\Server\ServerMainNetworking.cs:line 463
+--- End of stack trace from previous location ---
+   at Vintagestory.API.Common.TyronThreadPool.<>c__DisplayClass12_0.<<QueueTask>b__0>d.MoveNext() in VintagestoryApi\Common\TyronThreadPool.cs:line 136
+6.12.2026 23:38:24 [Server Warning] An entity wolf-eurasian-adult-male failed to complete initialisation, will not be physics ticked.
+6.12.2026 23:41:41 [Server Notification] Handling Console Command /trt state Mrucznik
+6.12.2026 23:41:41 [Server Notification] TRT {"alive":true,"mode":"Survival","noclip":false,"deaths":1,"lives":1,"downed":false,"x":511941.74322509766,"y":114.0,"z":511910.74627685547,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":13.0,"maxHealth":13.0,"satiety":742.78986,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+6.12.2026 23:41:41 [Server Notification] 
+6.12.2026 23:41:41 [Server Notification] Handling Console Command /trt state Funia
+6.12.2026 23:41:41 [Server Notification] TRT {"alive":true,"mode":"Survival","noclip":false,"deaths":0,"lives":3,"downed":false,"x":511937.5,"y":114.0,"z":511905.5,"spawnX":512000.5,"spawnY":123.0,"spawnZ":512000.5,"health":15.0,"maxHealth":15.0,"satiety":1451.9259,"maxSatiety":1500.0,"gears":0,"liquid":false,"mayRespawn":false,"form":null,"look":null,"seconds":-1,"timerText":null,"leash":null,"zoneAccess":null}
+6.12.2026 23:41:41 [Server Notification] 
+6.12.2026 23:41:41 [Server Notification] Handling Console Command /trt registry
+6.12.2026 23:41:41 [Server Notification] TRT {}
+6.12.2026 23:41:41 [Server Notification] 

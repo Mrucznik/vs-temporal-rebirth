@@ -13,6 +13,7 @@
 |---|---|
 | `bots/` | players without graphics: join, chat, respawn, leave |
 | `helper/` | server mod for tests only: reads state, uses gears, adds rifts, deals damage, moves clocks |
+| `guide/` | client mod for manual sessions (`scenes/play.py` installs it): the current step in the top left corner of the game; End, F9 or `.d` in chat = done; `.ok`, `.bug <text>`, `.idea <text>`, `.n <text>` go to `docs/sessions/<date>/notes.md`. Talks to play.py through files in the client's `guide/` folder, so the server never knows. F9 sent by xdotool does not reach the game; End and `.d` do |
 | `harness.py` | starts servers and bots, waits for what should happen |
 | `steps.py` | steps the scenarios share: waiting for a phase, setting up a ghost or a zone, changing settings |
 | `scenarios/<mechanic>.py` | one file per mechanic: `lives`, `forms`, `places`, `returns`, `rituals`, `bans`, `config`, `downed` |

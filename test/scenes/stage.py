@@ -1,5 +1,5 @@
 """What all scenes share: one server on a fixed port, the player in front of the camera, steps printed one by one."""
-import functools, os, shutil, subprocess, sys, time, types
+import functools, json, os, select, shutil, subprocess, sys, threading, time, types
 from pathlib import Path
 
 os.environ.setdefault("TRT_WORK", str(Path.home() / ".cache/temporalrebirth-gifs"))
@@ -33,11 +33,112 @@ class Camera(Bot):
             super().respawn()
 
 
+class Guide:
+    """The in-game box of test/guide: the step goes to guide/step.json in the client's data folder, F9 and the chat notes
+    come back in guide/replies.jsonl. Notes are appended to docs/sessions/<date>/notes.md as they arrive."""
+
+    LABELS = {"ok": "OK", "bug": "BŁĄD", "idea": "POMYSŁ", "note": "UWAGA"}
+
+    def __init__(self, folder, notes):
+        self.dir, self.notes = Path(folder), Path(notes)
+        self.dir.mkdir(parents=True, exist_ok=True)
+        self.replies = self.dir / "replies.jsonl"
+        self.offset = self.replies.stat().st_size if self.replies.exists() else 0
+        self.step, self.next_id, self.done = {}, int(time.time()), set()
+        self.lock = threading.Lock()
+        threading.Thread(target=self._poll, daemon=True).start()
+
+    def show(self, **step):
+        with self.lock:
+            self.next_id += 1
+            self.step = {"id": self.next_id, "notes": [], "keys": "", "text": "", **step}
+            self._write()
+            return self.next_id
+
+    def add_note(self, text):
+        with self.lock:
+            if self.step:
+                self.step["notes"].append(text)
+                self._write()
+
+    def set_kind(self, kind):
+        with self.lock:
+            if self.step:
+                self.step["kind"] = kind
+                self._write()
+
+    def wait(self, step_id, prompt):
+        """Until F9 in the game for this step, or Enter in the terminal when it is one."""
+        tty = sys.stdin.isatty()
+        if tty:
+            print(prompt, end="", flush=True)
+        while step_id not in self.done:
+            if tty and select.select([sys.stdin], [], [], 0.3)[0]:
+                sys.stdin.readline()
+                return
+            if not tty:
+                time.sleep(0.3)
+        if tty:
+            print("(F9)", flush=True)
+
+    def close(self):
+        (self.dir / "step.json").unlink(missing_ok=True)
+
+    def _write(self):
+        temp = self.dir / "step.json.tmp"
+        temp.write_text(json.dumps(self.step), encoding="utf8")
+        temp.replace(self.dir / "step.json")
+
+    def _poll(self):
+        while True:
+            time.sleep(0.3)
+            if not self.replies.exists():
+                continue
+            with open(self.replies, encoding="utf8") as f:
+                f.seek(self.offset)
+                lines = f.readlines()
+                self.offset = f.tell()
+            for line in lines:
+                try:
+                    reply = json.loads(line)
+                except ValueError:
+                    continue
+                kind = reply.get("Kind")
+                if kind == "next":
+                    self.done.add(reply.get("Id"))
+                elif kind in self.LABELS:
+                    self._note(reply)
+
+    def _note(self, reply):
+        with self.lock:
+            step = self.step if self.step.get("id") == reply.get("Id") else {}
+        where = f"{step['scene']}.{step['number']}" if step.get("number") else (step.get("scene") or "—")
+        label = self.LABELS[reply["Kind"]]
+        text = reply.get("Text", "")
+        line = f"- {reply.get('Time', '')} **{where}** {label}" + (f": {text}" if text else "")
+        if step.get("text"):
+            line += f"\n  _krok: {step['text'][:110]}{'…' if len(step['text']) > 110 else ''}_"
+        if not self.notes.exists():
+            self.notes.parent.mkdir(parents=True, exist_ok=True)
+            self.notes.write_text(f"# Sesja testowa {time.strftime('%Y-%m-%d')} — uwagi\n\n", encoding="utf8")
+        with open(self.notes, "a", encoding="utf8") as f:
+            f.write(line + "\n")
+        print(f"       >> {label} {where}: {text}", flush=True)
+
+
 class Stage:
     def __init__(self, check, mods=()):
         self.check, self.mods, self.number = check, mods, 0
-        self.w = World("scene", lives=3, mods=mods, flat=False, files={"ModConfig/downed.json": {"DurationSeconds": int(os.environ.get("TRT_DOWNED_SECONDS", "15"))}} if "downed" in mods else None)
+        self.scene, self.about, self.guide = "", "", None
+        # "unstable" is no mod: the world gets temporal stability and hostile creatures (scenes of the drifter among drifters).
+        real = tuple(m for m in mods if m != "unstable")
+        self.w = World("scene", lives=3, mods=real, flat=False, files={"ModConfig/downed.json": {"DurationSeconds": int(os.environ.get("TRT_DOWNED_SECONDS", "15"))}} if "downed" in mods else None)
         self.bots, self.camera = {}, None
+        if "unstable" in mods:
+            # Temporal stability is added to players when the game loads its assets: only a restart brings it.
+            self.w.console("/worldconfig temporalStability true")
+            self.w.console("/worldconfig creatureHostility aggressive")
+            self.w.restart()
         # The server only listens on this computer.
         self.w.console("/serverconfig whitelistmode off")
 
@@ -150,13 +251,30 @@ class Stage:
 
     def note(self, text):
         print("       " + text, flush=True)
+        if self.guide:
+            self.guide.add_note(text)
+
+    def _step(self, kind, text, keys, prompt, label):
+        """One step for the human: printed, shown in the game, and waited for (F9 in the game or Enter here)."""
+        self.number += 1
+        print(f"  {self.number:2}.  {label}: {text}" + (f"\n       keys: {keys}" if keys else ""), flush=True)
+        if self.check:
+            return
+        if not self.guide:
+            input(prompt)
+            return
+        step_id = self.guide.show(scene=self.scene, about=self.about, number=self.number, kind=kind, text=text, keys=keys)
+        self.guide.wait(step_id, prompt)
+        self.guide.set_kind("wait")
+
+    def stand_in(self, command):
+        """In a check, a console command does what the human would (a ritual, say); with a human it does nothing."""
+        if self.check:
+            self.w.console(command)
 
     def do(self, text, keys=""):
-        """What the human or an input script does now. Waits for Enter, so the server side never runs ahead."""
-        self.number += 1
-        print(f"  {self.number:2}.  YOU: {text}" + (f"\n       keys: {keys}" if keys else ""), flush=True)
-        if not self.check:
-            input("       [Enter when done] ")
+        """What the human or an input script does now. Waits for Enter (or F9 in the game), so the server never runs ahead."""
+        self._step("do", text, keys, "       [Enter or F9 when done] ", "YOU")
 
     def expect(self, who, dx, dz, dy=None):
         """Someone is where the scene needs them, also after the mod has had time to pull them back."""
@@ -168,22 +286,18 @@ class Stage:
             raise Failed(f"{who.name} is {a['x'] - b['x']:.0f} {a['y'] - b['y']:.0f} {a['z'] - b['z']:.0f} from the camera, wanted {dx} {dy} {dz}")
 
     def shot(self, text):
-        """Everything stands ready: record for as long as it takes."""
-        self.number += 1
-        print(f"  {self.number:2}.  SHOT: {text}", flush=True)
-        if not self.check:
-            input("       [Enter when recorded] ")
+        """Everything stands ready: record, or look, for as long as it takes."""
+        self._step("shot", text, "", "       [Enter or F9 when recorded] ", "SHOT")
 
     def cue(self, text, seconds=3):
         """A shot in which the server does something: start recording, then Enter, then it happens."""
-        self.number += 1
-        print(f"  {self.number:2}.  SHOT: {text}; start recording, it happens {seconds} s after Enter", flush=True)
-        if self.check:
-            return
-        input("       [Enter starts the countdown] ")
-        time.sleep(seconds)
+        self._step("cue", text, "", "       [Enter or F9 starts the countdown] ", f"SHOT (it happens {seconds} s after Enter)")
+        if not self.check:
+            time.sleep(seconds)
 
     def stop(self):
+        if self.guide:
+            self.guide.close()
         # Keep this run's logs: the next run starts in the same folder.
         logs = self.w.dir / "Logs"
         if logs.is_dir():

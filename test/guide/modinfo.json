@@ -1,0 +1,9 @@
+{
+  "type": "code",
+  "modid": "trtguide",
+  "name": "Temporal Rebirth test guide",
+  "description": "Manual test sessions only: shows the scene's current step in the game; End, F9 or .d goes on; .ok .bug .idea .n send notes.",
+  "version": "1.0.0",
+  "side": "Client",
+  "requiredOnServer": false
+}

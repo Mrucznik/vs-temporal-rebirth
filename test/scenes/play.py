@@ -4,8 +4,9 @@
 Prints what to do and when. --check plays the scenes without a client (a bot stands in), --list names them,
 --no-build skips the build. Never start this while test/run.py of someone else is running.
 """
-import argparse, subprocess, sys, time
-from stage import AIR, GLASS, GRASS, LAVA, LEAVES, STONE, WATER, Failed, Stage, harness, use
+import argparse, os, shutil, subprocess, sys, time, zipfile
+from pathlib import Path
+from stage import AIR, GLASS, GRASS, LAVA, LEAVES, STONE, WATER, Failed, Guide, Stage, harness, use
 
 GEAR_USE = "hold right mouse on the ground block for 4 s"
 SCENES = {}
@@ -425,6 +426,7 @@ def t12(s):
     s.do("Funia is a ghost 5 blocks east. Hold the gear again: 'Perform the ritual, looking at the ghost (1 waiting)'.", "key 2, then key 1")
     s.do("Walk 15 blocks west, away from Funia: the hint should say you are too far.", "hold S")
     s.do("Come back, look at Funia's wisp (in the air, not at the ground) and hold right mouse until the ritual completes. Rising sound, rust motes gathering on her, a bar, an end sound, a flash.", "hold right mouse")
+    s.stand_in(f"/rebirth revive {funia.name}")
     funia.until(mode="Survival", alive=True, timeout=60)
     s.note(f"Funia is back; gears left with you: {cam.state()['gears']} (0 expected)")
     s.do("Was the gear taken? Did Funia rise where her ghost was, turned towards you?")
@@ -433,6 +435,7 @@ def t12(s):
     mira = ghost_of(s, "Mira", dx=5, dz=2, **here)
     s.wear(cam, gear)
     s.do("Two ghosts. Look at Mira (south of Funia) and hold the gear: Mira comes back, no chooser.", "key 1, hold right mouse at Mira")
+    s.stand_in(f"/rebirth revive {mira.name}")
     mira.until(mode="Survival", alive=True, timeout=60)
     s.back(mira)
     mira = ghost_of(s, "Mira", dx=5, dz=2, **here)
@@ -444,6 +447,7 @@ def t12(s):
     funia = ghost_of(s, "Funia", dx=5, **{**here, "Ritual.CooldownHours": 2})
     s.wear(cam, gear)
     s.do("A cooldown of 2 hours was just switched on: it must not count the rituals before. Bring Funia back.", "key 1, hold right mouse at her")
+    s.stand_in(f"/rebirth revive {funia.name}")
     funia.until(mode="Survival", alive=True, timeout=60)
     s.lose(funia)
     s.wear(cam, gear)
@@ -457,6 +461,7 @@ def t12(s):
     s.do("Rituals at rifts now, no rift around. The hint says you are too far from a rift.", "key 1")
     s.w.trt(f"riftnear {cam.name} 4 1 0 3")
     s.do("A rift opened 4 blocks east of you. The hint changes; perform the ritual.", "look east, hold right mouse")
+    s.stand_in(f"/rebirth revive {funia.name}")
     funia.until(mode="Survival", alive=True, timeout=60)
     s.note("Funia is back next to you.")
     s.w.trt("clearrifts")
@@ -515,6 +520,8 @@ def t15(s):
     s.w.trt(f"riftnear {cam.name} 6 1 0 3")
     s.do("You are a ghost. A rift opened 6 blocks east. Fly into it and hang there: a bar fills, then you come back with "
          "2 health less (the health bar is shorter).", "fly east, stay in the rift")
+    if s.check:
+        s.w.trt(f"move {cam.name} 6 0 0")
     cam.until(mode="Survival", alive=True, timeout=120)
     s.note(f"max health now {cam.state()['maxHealth']} (13 expected)")
     s.w.trt(f"wear {cam.name} game:gear-temporal")
@@ -525,9 +532,56 @@ def t15(s):
     s.w.trt(f"riftnear {cam.name} 4 1 0 3")
     s.do("Funia is a ghost at the rift (4 blocks east). Take an empty slot: a line under the crosshair says you can call her "
          "back. Hold the right button without a gear until she rises.", "key 2, hold right mouse")
+    s.stand_in(f"/rebirth revive {funia.name}")
     funia.until(mode="Survival", alive=True, timeout=60)
     s.note(f"Funia max health {funia.state()['maxHealth']} (13 expected); your gears unchanged")
     s.w.trt("clearrifts")
+    use(s.w, "Drifter", **{"Time.Duration": "24h"})
+    s.lose(cam, "Survival")
+    s.age_revive()
+    s.w.trt(f"riftnear {cam.name} 5 1 0 3")
+    s.do("You are a drifter. A rift opened 5 blocks east. Walk into it and stand there: a bar fills, then you come back in "
+         "your own body with 2 health less.", "walk east, stay in the rift")
+    if s.check:
+        s.w.trt(f"move {cam.name} 5 0 0")
+    cam.until(form=None, mode="Survival", alive=True, timeout=120)
+    s.note(f"max health now {cam.state()['maxHealth']}")
+    s.w.trt("clearrifts")
+
+
+@scene("T16", "the drifter: look, crawl, thrown stones, zero stability on screen, real drifters at night, back to the seraph", mods=("unstable",))
+def t16(s):
+    cam = s.camera
+    finn = s.bot("Finn")
+    s.weather("clearsky")
+    s.time("12:00")
+    s.put(finn, 7, 0)
+    use(s.w, "Drifter", **{"Time.Duration": "24h"})
+    s.lose(cam, "Survival")
+    s.age_revive()
+    s.do("You are a drifter. Third person: look at yourself from all sides. Then first person: does anything block the view, "
+         "do you miss the hands?", "F5 (twice back to first person), mouse")
+    s.do("Camera height: your eyes are at a player's 1.7 blocks over a body about 1.35 high. Keep it, or lower the eyes and "
+         "the collision box to the drifter? Say which.")
+    s.do("Sneak, standing and walking: the drifter crawls.", "hold Shift, then Shift+W")
+    s.do("Finn stands 7 blocks east. Empty hand, hold the right button about 0.7 s: the arm swings, the stone flies where you "
+         "look and hits him. Try again at once (nothing before 3 s), then running, up and down. Stones vanish after landing.",
+         "key 2, hold right mouse, W, look up/down")
+    s.do("Temporal stability is at zero on your screen: the glitches, fog and sounds; the gear meter in the corner at zero; "
+         "your health does not drop.", "look around for a minute")
+    s.do("The timer at the top says 'Drifter: back to life in ...'.")
+    s.time("23:00")
+    for dx, dz in ((6, 3), (8, -3), (10, 0)):
+        s.w.trt(f"spawn {cam.name} drifter-normal {dx} {dz}")
+    s.do("Night, three drifters 6-10 blocks east. They neither attack, throw nor flee. Walk among them. Then hit one: does it "
+         "fight back (that is allowed)?", "walk east, left mouse")
+    s.time("12:00")
+    s.w.console(f"/rebirth revive {cam.name}")
+    cam.until(form=None, mode="Survival", alive=True, timeout=20)
+    s.do("Back to life: your own body again (skin, hair, clothes), stability on screen back to normal.", "F5")
+    funia = zombie_of(s, "Funia", dx=4)
+    s.do("Funia is a drifter 4 blocks east: look at her close up, standing still.", "F5 if you like")
+    s.back(funia)
 
 
 # ---------- the mod page ----------
@@ -548,6 +602,7 @@ def m1(s):
     s.do("The ritual, looking at the ground in front of the echo.", GEAR_USE)
     if s.check and not s.camera.gear():
         raise Failed("the ritual did not work")
+    s.stand_in(f"/rebirth revive {funia.name}")
     funia.until(mode="Survival", alive=True, timeout=60)
     s.note("Funia is back on the spot. Stop after 2 s.")
 
@@ -633,6 +688,22 @@ def exile(s, radius):
 
 # W1-W18, for the wiki, go here as further @scene functions.
 
+CLIENT = Path.home() / ".var/app/at.vintagestory.VintageStory/trt-client"
+REPO = Path(__file__).resolve().parent.parent.parent
+
+
+def install_guide():
+    """Builds test/guide and puts it into the test client's Mods: the step in the corner of the game, F9, chat notes."""
+    guide = REPO / "test/guide"
+    game = os.environ.get("VINTAGE_STORY")
+    dotnet = shutil.which("dotnet") or str(Path.home() / ".dotnet/dotnet")
+    subprocess.run([dotnet, "build", "-c", "Release", "-v", "q"], cwd=guide, check=True, env={**os.environ, "VINTAGE_STORY": game})
+    (CLIENT / "Mods").mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(CLIENT / "Mods/trtguide.zip", "w") as z:
+        for name in ("modinfo.json", "trtguide.dll"):
+            z.write(guide / "bin/mod" / name, name)
+
+
 def others_running():
     """Servers and test runs that are not ours: the laptop has no memory for both."""
     own = {process.proc.pid for process in harness.RUNNING}
@@ -663,6 +734,11 @@ def main():
         sys.exit("a test server or test/run.py is already running; not starting another one")
     if not args.no_build:
         harness.build()
+    guide = None
+    if not args.check:
+        install_guide()
+        guide = Guide(CLIENT / "guide", REPO / "docs/sessions" / time.strftime("%Y-%m-%d") / "notes.md")
+        print(f"Test guide installed in the client; notes go to {guide.notes}", flush=True)
     stage, failed = None, []
     try:
         for name in args.names:
@@ -674,9 +750,12 @@ def main():
                 if stage:
                     stage.stop()
                 stage = Stage(args.check, mods)
+                stage.guide = guide
                 stage.wait_for_camera()
             print(f"\n=== {name}: {about} ===", flush=True)
-            stage.number = 0
+            stage.number, stage.scene, stage.about = 0, name, about
+            if guide:
+                guide.show(scene=name, about=about, number=0, kind="wait")
             began = time.monotonic()
             try:
                 stage.reset()
@@ -689,10 +768,14 @@ def main():
     finally:
         if stage and not args.check:
             # Whoever plays should see the end of the last step before the server goes away.
-            try:
-                input("\nAll scenes done. [Enter stops the server] ")
-            except (EOFError, KeyboardInterrupt):
-                pass
+            if guide:
+                done = guide.show(scene="", about="", number=0, kind="do", text="All scenes done. F9 stops the server.")
+                guide.wait(done, "\nAll scenes done. [Enter or F9 stops the server] ")
+            else:
+                try:
+                    input("\nAll scenes done. [Enter stops the server] ")
+                except (EOFError, KeyboardInterrupt):
+                    pass
         if stage:
             stage.stop()
         harness.kill_everything()

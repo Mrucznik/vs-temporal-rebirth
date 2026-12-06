@@ -56,6 +56,7 @@ public sealed class HelperModSystem : ModSystem
         Add("throw", a => Throw(Player(a), (int)a[1]), parsers.Word("player"), parsers.Int("step: 0 begin, 1 let go, 2 done"));
         Add("stones", a => Stones(Player(a)), parsers.Word("player"));
         Add("stability", a => Stability(Player(a), (int)a[1]), parsers.Word("player"), parsers.Int("percent to set, -1 only reads"));
+        Add("spawn", a => Spawn(Player(a), (string)a[1], (int)a[2], (int)a[3]), parsers.Word("player"), parsers.Word("entity code"), parsers.Int("dx"), parsers.Int("dz"));
         Add("drifterwants", a => DrifterWants(Player(a)), parsers.Word("player"));
         Add("rift", a => AddRift(Player(a), (int)a[1]), parsers.Word("player"), parsers.Int("distance"));
         Add("riftnear", a => RiftNear(Find((string)a[0]), (int)a[1], (int)a[2], (int)a[3], (int)a[4]), parsers.Word("player"), parsers.Int("dx"), parsers.Int("dy"), parsers.Int("dz"), parsers.Int("size"));
@@ -218,6 +219,24 @@ public sealed class HelperModSystem : ModSystem
         }
 
         return new { stability = p.Entity.WatchedAttributes.GetDouble("temporalStability", -1), health = p.Entity.WatchedAttributes.GetTreeAttribute("health")?.GetFloat("currenthealth", 0f) };
+    }
+
+    /// <summary>A creature on the ground near a player, for scenes.</summary>
+    private object Spawn(IServerPlayer p, string code, int dx, int dz)
+    {
+        EntityProperties? type = api.World.GetEntityType(new AssetLocation(code));
+        if (type == null)
+        {
+            return new { error = "no entity " + code };
+        }
+
+        Entity entity = api.World.ClassRegistry.CreateEntity(type);
+        BlockPos at = p.Entity.Pos.AsBlockPos.AddCopy(dx, 0, dz);
+        at.Y = api.World.BlockAccessor.GetRainMapHeightAt(at) + 1;
+        entity.Pos.SetPos(at.ToVec3d().Add(0.5, 0, 0.5));
+        entity.ServerPos.SetPos(entity.Pos);
+        api.World.SpawnEntity(entity);
+        return new { id = entity.EntityId };
     }
 
     /// <summary>A drifter next to the player: which of its tasks would take the player for a target. It is gone afterwards.</summary>

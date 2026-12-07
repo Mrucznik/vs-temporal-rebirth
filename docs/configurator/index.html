@@ -360,17 +360,21 @@ function storyRows() {
   const health = state["Return.HealthPercent"], satiety = state["Return.SatietyPercent"];
   rows.push([S.rows.back, back + (health !== -1 ? S.health(health) : "") + (satiety !== -1 ? S.satiety(satiety) : "")]);
 
+  const cost = state["Ritual.HealthCost"];
   if (!ritualWorks()) {
     rows.push([S.rows.ritual, state["Ritual.Where"] === "Disabled" ? S.ritualOff : S.noLift]);
   } else {
     const c = state["Ritual.CooldownHours"];
-    const cost = state["Ritual.HealthCost"];
+    const byHand = !ban && !state["Ritual.NeedsGear"];
+    const gearPays = !ban && cost > 0 && state["Ritual.GearPaysHealth"];
     rows.push([S.rows.ritual, S.ritualAt[state["Ritual.Where"]](state["Ritual.Range"]) + ". " + S.appears(state["Ritual.ReviveAt"], ban) + (c > 0 ? S.cooldown(c) : "")
-      + (cost > 0 ? S.healthCost(cost, state["Ritual.HealthMin"]) : "")]);
+      + (byHand ? S.byHand(cost) : "") + (gearPays ? S.gearPays(cost) : "")]);
   }
-  if (state["Ritual.SelfAtRift"] && state.OutOfLives !== "Ban") {
-    rows.push([S.rows.alone, S.selfAtRift(state["Ritual.HealthCost"])]);
-  }
+  const self = ban ? "Disabled" : state["Ritual.Self"];
+  if (self !== "Disabled") rows.push([S.rows.alone, S.self[self](cost)]);
+  // Health is paid only where something costs it: the bare hand, the gear under GearPaysHealth, or coming back alone.
+  const pays = !ban && cost > 0 && ((ritualWorks() && (!state["Ritual.NeedsGear"] || state["Ritual.GearPaysHealth"])) || self !== "Disabled");
+  if (pays) rows.push([S.rows.health, S.lost(cost, state["Ritual.HealthMin"]) + S.offer[state["Ritual.Offer"]]]);
   return rows;
 }
 

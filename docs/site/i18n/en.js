@@ -111,12 +111,12 @@
           ? "Nothing. They start " + p.at + " and can go as far as they like."
           : "Bound " + p.with + ". They cannot go further than " + count(s["Place.Radius"], "block", "blocks") + ".";
       },
-      time: (d, s) => d.kind === "forever" ? (s && s["Ritual.SelfAtRift"] ? "No limit. They wait for help or find a rift themselves." : "No limit. They wait until someone brings them back.")
+      time: (d, s) => d.kind === "forever" ? (s && s["Ritual.Self"] !== "Disabled" ? "No limit. They wait for help or find a rift themselves." : "No limit. They wait until someone brings them back.")
         : d.kind === "next" ? "Until " + d.time + " the next day, server time."
         : (d.kind === "h" ? count(d.n, "hour", "hours") : count(d.n, "day", "days")) + " of real time.",
       back: (s, forever) => {
         const lives = s["Return.Lives"] === -1 ? "with all starting lives" : s["Return.Lives"] === 1 ? "with one life" : "with " + s["Return.Lives"] + " lives";
-        if (forever) return (s["Ritual.SelfAtRift"] ? "Through a ritual or alone through a rift." : "Only through a ritual or an admin.") + " They come back " + lives + ".";
+        if (forever) return (s["Ritual.Self"] !== "Disabled" ? "Through a ritual or alone through a rift." : "Only through a ritual or an admin.") + " They come back " + lives + ".";
         const at = places[s["Return.At"]].at;
         return s["Return.DieAtEnd"]
           ? "When the time is up, they die without losing a life and appear " + at + " " + lives + "."

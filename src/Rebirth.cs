@@ -324,6 +324,7 @@ internal class Rebirth(ICoreServerAPI api, RebirthConfig config, Afterlife after
     /// <summary>Right after the last death: the ways back these settings allow, so nobody has to ask.</summary>
     private void TellHowBack(IServerPlayer player, RebirthConfig rules)
     {
+        int cost = rules.RitualHealthCost;
         string? ritual = rules.RitualWhere switch
         {
             RitualPlace.NearPlayer => "howback-near",
@@ -335,15 +336,26 @@ internal class Rebirth(ICoreServerAPI api, RebirthConfig config, Afterlife after
         if (ritual != null)
         {
             messages.TellHint(player, ritual, player.PlayerName);
-            if (rules.RitualHealthCost > 0 && rules.RitualByHand)
+            if (rules.RitualByHand)
             {
-                messages.TellHint(player, "howback-byhand", rules.RitualHealthCost);
+                messages.TellHint(player, cost > 0 ? "howback-byhand" : "howback-byhand-free", cost);
+            }
+
+            if (cost > 0 && rules.RitualGearPaysHealth)
+            {
+                messages.TellHint(player, "howback-gearpays", cost);
             }
         }
 
-        if (rules.RitualSelfAtRift)
+        string? self = rules.RitualSelf switch
         {
-            messages.TellHint(player, rules.RitualHealthCost > 0 ? "howback-self" : "howback-self-free", rules.RitualHealthCost);
+            SelfPlace.Rift => cost > 0 ? "howback-self" : "howback-self-free",
+            SelfPlace.FixedPlace => cost > 0 ? "howback-selfplace" : "howback-selfplace-free",
+            _ => null,
+        };
+        if (self != null)
+        {
+            messages.TellHint(player, self, cost);
         }
     }
 

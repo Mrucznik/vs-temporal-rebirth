@@ -43,7 +43,7 @@ internal class RitualChooser : GuiDialog
 
         GuiComposer composer = capi.Gui.CreateCompo("temporalrebirth-chooser", dialog)
             .AddShadedDialogBG(background)
-            .AddDialogTitleBar(Lang.Get("temporalrebirth:chooser-title"), () => TryClose());
+            .AddDialogTitleBar(Lang.Get(offer.Entries.Count > 0 ? "temporalrebirth:chooser-title" : "temporalrebirth:chooser-title-gear"), () => TryClose());
         composer.BeginChildElements(background);
 
         double y = GuiStyle.TitleBarHeight + 6;
@@ -56,6 +56,12 @@ internal class RitualChooser : GuiDialog
         }
 
         y += 8;
+        if (offer.OfferHealth > 0)
+        {
+            composer.AddSmallButton(Lang.Get("temporalrebirth:chooser-offer", offer.OfferHealth), () => Answer(new ChooserPickPacket { Offer = true }), ElementBounds.Fixed(0, y, width - 120 - Gap, 28));
+            y += 34;
+        }
+
         if (offer.AllowBind)
         {
             composer.AddSmallButton(Lang.Get("temporalrebirth:chooser-bind"), () => Answer(new ChooserPickPacket { Bind = true }), ElementBounds.Fixed(0, y, width - 120 - Gap, 28));

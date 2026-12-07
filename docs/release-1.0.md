@@ -28,8 +28,10 @@ back at the spawn point the next day at 06:00, rituals at rifts next to the cast
 - Next to the ghost (the default), at a rift, at a marked place, or anywhere. Look at the ghost and hold a temporal gear
   for 3.5 seconds; with several waiting, a list asks whom to bring back. The gear's hint says whether a ritual will work
   and why not. Sound, motes and a bar show the hold.
-- Optional: a revival without a gear at a rift for health (`Ritual.HealthCost`), a gear offered to the rift to win it
-  back, and ghosts coming back alone at a rift (`Ritual.SelfAtRift`). A cooldown per player.
+- Optional: revivals without a gear wherever the ritual works (`Ritual.NeedsGear`), paid in maximum health
+  (`Ritual.HealthCost`, also with a gear under `Ritual.GearPaysHealth`); coming back alone at a rift or a marked place
+  (`Ritual.Self`); a gear that buys the health back at a rift, a marked place or anywhere (`Ritual.Offer`). A cooldown per
+  player.
 
 **Presets**: Ghost, Rift, Drifter, Afterlife, DontStarve, Timeout, Hardcore (`/rebirth preset <name>`).
 

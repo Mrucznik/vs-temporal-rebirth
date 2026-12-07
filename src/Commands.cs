@@ -10,7 +10,7 @@ namespace TemporalRebirth;
 
 internal class Commands(ICoreServerAPI api, RebirthConfig config, ConfigFile file, Afterlife afterlife, Returns returns, Rituals rituals, Zones zones)
 {
-    private static readonly string[] PointNames = ["start", "return", "ritual"];
+    private static readonly string[] PointNames = ["start", "return", "ritual", "self", "offer"];
 
     public void Register()
     {
@@ -258,9 +258,14 @@ internal class Commands(ICoreServerAPI api, RebirthConfig config, ConfigFile fil
             missing.Add("return");
         }
 
-        if (config.RitualWhere == RitualPlace.FixedPlace && afterlife.Point("ritual") == null)
+        // Rites share a place unless each has its own: one marked is enough for all of them.
+        string? site = config.RitualWhere == RitualPlace.FixedPlace ? "ritual"
+            : config.Form != Form.Ban && config.RitualSelf == SelfPlace.FixedPlace ? "self"
+            : config.Form != Form.Ban && config.RitualHealthCost > 0 && config.RitualOffer == OfferPlace.FixedPlace ? "offer"
+            : null;
+        if (site != null && afterlife.SitePoint(site) == null)
         {
-            missing.Add("ritual");
+            missing.Add(site);
         }
 
         string text = string.Concat(missing.Select(m => "\n" + T(args, "cmd-point-missing", m)));
@@ -291,7 +296,9 @@ internal class Commands(ICoreServerAPI api, RebirthConfig config, ConfigFile fil
     }
 
     private TextCommandResult ShowPoints(TextCommandCallingArgs args) =>
-        Success(args, string.Join("\n", PointNames.Select(n => n + ": " + (afterlife.Point(n) is { } p ? Local(p) : T(args, "cmd-point-none")))));
+        Success(args, string.Join("\n", PointNames.Select(n => n + ": " + (afterlife.Point(n) is { } p ? Local(p)
+            : Afterlife.SitePoints.Contains(n) && afterlife.SitePoint(n) is { } shared ? T(args, "cmd-point-shared", Local(shared))
+            : T(args, "cmd-point-none")))));
 
     /// <summary>The coordinates players see in game.</summary>
     private string Local(Vec3d pos) => pos.AsBlockPos.ToLocalPosition(api).ToString();

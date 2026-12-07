@@ -119,12 +119,12 @@
           ? "Brak. Zaczyna " + p.at + " i może odejść dowolnie daleko."
           : "Związany " + p.with + ". Nie odejdzie dalej niż na " + count(s["Place.Radius"], "blok", "bloki", "bloków", "bloku") + ".";
       },
-      time: (d, s) => d.kind === "forever" ? (s && s["Ritual.SelfAtRift"] ? "Bez limitu. Czeka na pomoc albo sam szuka wyrwy." : "Bez limitu. Czeka, aż ktoś go wskrzesi.")
+      time: (d, s) => d.kind === "forever" ? (s && s["Ritual.Self"] !== "Disabled" ? "Bez limitu. Czeka na pomoc albo sam szuka wyrwy." : "Bez limitu. Czeka, aż ktoś go wskrzesi.")
         : d.kind === "next" ? "Do " + d.time + " następnego dnia, według czasu serwera."
         : (d.kind === "h" ? count(d.n, "godzina", "godziny", "godzin", "godziny") : count(d.n, "dzień", "dni", "dni", "dnia")) + " czasu rzeczywistego.",
       back: (s, forever) => {
         const lives = s["Return.Lives"] === -1 ? "z pełną pulą żyć" : s["Return.Lives"] === 1 ? "z jednym życiem" : "z " + s["Return.Lives"] + " życiami";
-        if (forever) return (s["Ritual.SelfAtRift"] ? "Przez rytuał albo sam przez wyrwę." : "Tylko przez rytuał albo admina.") + " Wraca " + lives + ".";
+        if (forever) return (s["Ritual.Self"] !== "Disabled" ? "Przez rytuał albo sam przez wyrwę." : "Tylko przez rytuał albo admina.") + " Wraca " + lives + ".";
         const at = places[s["Return.At"]].at;
         return s["Return.DieAtEnd"]
           ? "Gdy minie czas, ginie bez utraty życia i pojawia się " + at + " " + lives + "."

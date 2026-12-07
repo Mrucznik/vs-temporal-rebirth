@@ -111,12 +111,12 @@
           ? "Nirgends. Er beginnt " + p.at + " und kann beliebig weit gehen."
           : "Gebunden " + p.with + ". Er kommt nicht weiter als " + count(s["Place.Radius"], "Block", "Blöcke") + ".";
       },
-      time: (d, s) => d.kind === "forever" ? (s && s["Ritual.SelfAtRift"] ? "Unbegrenzt. Er wartet auf Hilfe oder sucht selbst einen Riss." : "Unbegrenzt. Er wartet, bis ihn jemand wiederbelebt.")
+      time: (d, s) => d.kind === "forever" ? (s && s["Ritual.Self"] !== "Disabled" ? "Unbegrenzt. Er wartet auf Hilfe oder sucht selbst einen Riss." : "Unbegrenzt. Er wartet, bis ihn jemand wiederbelebt.")
         : d.kind === "next" ? "Bis " + d.time + " Uhr am nächsten Tag, nach Serverzeit."
         : (d.kind === "h" ? count(d.n, "Stunde", "Stunden") : count(d.n, "Tag", "Tage")) + " Echtzeit.",
       back: (s, forever) => {
         const lives = s["Return.Lives"] === -1 ? "mit allen Startleben" : "mit " + s["Return.Lives"] + " Leben";
-        if (forever) return (s["Ritual.SelfAtRift"] ? "Durch ein Ritual oder allein durch einen Riss." : "Nur durch ein Ritual oder einen Admin.") + " Er kehrt " + lives + " zurück.";
+        if (forever) return (s["Ritual.Self"] !== "Disabled" ? "Durch ein Ritual oder allein durch einen Riss." : "Nur durch ein Ritual oder einen Admin.") + " Er kehrt " + lives + " zurück.";
         const at = places[s["Return.At"]].at;
         return s["Return.DieAtEnd"]
           ? "Ist die Zeit um, stirbt er, ohne ein Leben zu verlieren, und erscheint " + at + " " + lives + "."

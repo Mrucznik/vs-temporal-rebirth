@@ -8,9 +8,9 @@ using Vintagestory.GameContent;
 namespace TemporalRebirth;
 
 /// <summary>A normal, living player offers a temporal gear to bring back someone who is out of lives.</summary>
-internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife afterlife, Returns returns, Messages messages, RiftBargain bargain)
+internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife afterlife, Returns returns, Messages messages, HealthBargain bargain)
 {
-    /// <summary>Caster uid -> when a hold without a gear at a rift began (Ritual.HealthCost).</summary>
+    /// <summary>Caster uid -> when a hold without a gear began (Ritual.NeedsGear off).</summary>
     private readonly Dictionary<string, long> handHolds = new();
 
     /// <summary>
@@ -41,9 +41,11 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
 
     private sealed record Candidate(string Uid, LostPlayer Lost, IServerPlayer? Player);
 
-    /// <summary>What was offered: the same time out of lives, not just the same player, must still be waiting.</summary>
-    /// <summary>ByHealth: opened by a hold without a gear, so the choice costs the revived player health, not a gear.</summary>
-    private sealed record Pending(BlockPos Pos, Vec3d From, long UntilMs, List<(string Uid, LostPlayer Lost)> Offered, bool AllowBind, bool ByHealth = false);
+    /// <summary>
+    /// What was offered: the same time out of lives, not just the same player, must still be waiting. ByHand: opened by a
+    /// hold without a gear. OfferHealth: the gear can also be given for this much health (Ritual.Offer Anywhere).
+    /// </summary>
+    private sealed record Pending(BlockPos Pos, Vec3d From, long UntilMs, List<(string Uid, LostPlayer Lost)> Offered, bool AllowBind, bool ByHand = false, int OfferHealth = 0);
 
     /// <summary>Hints only matter to whoever holds a gear; a second is quick enough for walking up to a rift.</summary>
     private const int HintIntervalMs = 1000;
@@ -85,7 +87,7 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
         return config.RitualWhere switch
         {
             RitualPlace.Rift => Rifts.IsNearActiveRift(api.World, pos, config.RitualRange),
-            RitualPlace.FixedPlace => afterlife.Point("ritual") is { } point && point.DistanceTo(pos) <= config.RitualRange,
+            RitualPlace.FixedPlace => afterlife.SitePoint("ritual") is { } point && point.DistanceTo(pos) <= config.RitualRange,
             RitualPlace.NearPlayer => Near(caster, candidates).Count > 0,
             // The gear opens the chooser, which can still bind the caster here. With nobody to choose it works as usual.
             RitualPlace.Anywhere => candidates.Any(c => CooldownEnd(c) == null),
@@ -95,7 +97,7 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
 
     // ---------- the hint ----------
 
-    /// <summary>What holding a gear (or, at a rift, the bare hand) would do for this caster now, for the client.</summary>
+    /// <summary>What holding a gear (or, where rituals need none, the bare hand) would do for this caster now, for the client.</summary>
     public RitualHintPacket Hint(IServerPlayer caster)
     {
         RitualHintPacket hint = GearHint(caster);
@@ -106,13 +108,18 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
 
         if (hint.State != RitualState.Ready && bargain.OfferNow(caster) is > 0 and int back)
         {
-            return new RitualHintPacket { State = RitualState.Offer, AtSite = true, Health = back };
+            return new RitualHintPacket { State = RitualState.Offer, AtSite = true, Health = back, OfferAt = (int)config.RitualOffer };
         }
 
-        if (config.RitualWhere != RitualPlace.Disabled && HandCandidates(caster).Count > 0)
+        if (HandCandidates(caster).Count > 0)
         {
             hint.ByHand = true;
             hint.Health = config.RitualHealthCost;
+        }
+
+        if (hint.State == RitualState.Ready && config.RitualGearPaysHealth)
+        {
+            hint.GearCost = config.RitualHealthCost;
         }
 
         return hint;
@@ -188,22 +195,22 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
 
     private void SendHint(IServerPlayer player)
     {
-        // Only whoever holds a gear sees a hint, or stands at a rift where a revival without a gear is possible (the empty
-        // hand's line and hold depend on it); working it out for everyone would be wasted.
+        // Only whoever holds a gear sees a hint, or stands where a revival without a gear is possible (the empty hand's line
+        // and hold depend on it); working it out for everyone would be wasted.
         if (channel == null || player.ConnectionState != EnumClientState.Playing || player.Entity == null)
         {
             return;
         }
 
         bool asked = player.InventoryManager.ActiveHotbarSlot?.Itemstack?.Collectible is ItemTemporalGear
-            || (config.RitualHealthCost > 0 && config.RitualByHand && Rifts.IsNearActiveRift(api.World, player.Entity.Pos.XYZ, config.RitualRange));
+            || HandCandidates(player).Count > 0;
         bool stale = hints.TryGetValue(player.PlayerUID, out var sent) && sent.Hint.ByHand;
         if (!asked && !stale)
         {
             return;
         }
 
-        // Away from the rift again: the empty hand's line must go, so the last word is "nothing by hand".
+        // Away from the site again: the empty hand's line must go, so the last word is "nothing by hand".
         RitualHintPacket hint = asked ? Hint(player) : new RitualHintPacket { State = sent.Hint.State, AtSite = sent.Hint.AtSite };
         long now = api.World.ElapsedMilliseconds;
         // The client counts a cooldown down itself; only a jump (another ritual, a changed setting) is sent.
@@ -227,9 +234,20 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
     {
         holds.Remove(caster.PlayerUID);
         RitualState state = Hint(caster).State;
-        // A gear is offered looking at the rift itself, in the air or with a block behind it.
+        // A gear is offered to a rift looking at the rift itself, in the air or with a block behind it; elsewhere on a block.
         if (state == RitualState.Offer)
         {
+            if (config.RitualOffer != OfferPlace.Rift)
+            {
+                if (blockSel == null)
+                {
+                    return false;
+                }
+
+                holds[caster.PlayerUID] = (blockSel.Position.ToVec3d().Add(blockSel.HitPosition), 0, false);
+                return true;
+            }
+
             if (RitualAim.AimedRift(caster.Entity, config.RitualRange, blockSel?.Position.ToVec3d().Add(blockSel.HitPosition)) is not { } rift)
             {
                 return false;
@@ -296,13 +314,21 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
     {
         EndHold(caster);
         pending.Remove(caster.PlayerUID);
-        if (Hint(caster).State == RitualState.Offer)
+        if (Hint(caster) is { State: RitualState.Offer, Health: var back })
         {
-            // Only to the rift looked at (the client starts no hold otherwise; this keeps the server to it too).
-            // The block under the crosshair was checked when the hold began (BeginHold); the look must still be on the rift.
-            if (RitualAim.AimedRift(caster.Entity, config.RitualRange) != null)
+            switch (config.RitualOffer)
             {
-                bargain.Offer(caster, slot);
+                // Anywhere the gear may as well bind the caster here, or bring someone back: the chooser decides.
+                case OfferPlace.Anywhere:
+                    OpenChooser(caster, [], ritualPos ?? caster.Entity.Pos.AsBlockPos, offerHealth: back);
+                    break;
+                // Only to the rift looked at (the client starts no hold otherwise; this keeps the server to it too).
+                // The block under the crosshair was checked when the hold began (BeginHold); the look must still be on the rift.
+                case OfferPlace.Rift when RitualAim.AimedRift(caster.Entity, config.RitualRange) == null:
+                    break;
+                default:
+                    bargain.Offer(caster, slot);
+                    break;
             }
 
             return;
@@ -326,16 +352,17 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
         // A choice made with /rebirth target, else the ghost looked at. Several and none of them meant: the chooser.
         Candidate? target = Chosen(caster, ready) ?? Aimed(caster, ready);
 
-        // Anywhere a gear may also bind the caster to the place, so even one candidate needs the chooser, unless the world
-        // forbids that.
-        if (target == null && ready.Count == 1 && !CanBind())
+        // Anywhere a gear may also bind the caster to the place or buy health back, so even one candidate needs the chooser,
+        // unless neither is possible.
+        int offer = config.RitualOffer == OfferPlace.Anywhere ? bargain.OfferNow(caster) : 0;
+        if (target == null && ready.Count == 1 && !CanBind() && offer == 0)
         {
             target = ready[0];
         }
 
         if (target != null)
         {
-            if (Perform(caster, target, ritualPos ?? (target.Player?.Entity ?? caster.Entity).Pos.AsBlockPos))
+            if (PerformWithGear(caster, target, ritualPos ?? (target.Player?.Entity ?? caster.Entity).Pos.AsBlockPos))
             {
                 slot.TakeOut(1);
                 slot.MarkDirty();
@@ -344,19 +371,19 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
             return;
         }
 
-        OpenChooser(caster, ready, ritualPos ?? caster.Entity.Pos.AsBlockPos);
+        OpenChooser(caster, ready, ritualPos ?? caster.Entity.Pos.AsBlockPos, offerHealth: offer);
     }
 
     // ---------- the chooser ----------
 
-    private void OpenChooser(IServerPlayer caster, List<Candidate> ready, BlockPos ritualPos, bool byHealth = false)
+    private void OpenChooser(IServerPlayer caster, List<Candidate> ready, BlockPos ritualPos, bool byHand = false, int offerHealth = 0)
     {
         Vec3d from = caster.Entity.Pos.XYZ;
-        bool allowBind = !byHealth && CanBind();
+        bool allowBind = !byHand && (CanBind() || offerHealth > 0) && api.World.Config.GetAsInt("temporalGearRespawnUses", -1) != 0;
         pending[caster.PlayerUID] = new Pending(ritualPos.Copy(), from, api.World.ElapsedMilliseconds + (RitualNet.ChooserSeconds * 1000L),
-            ready.Select(c => (c.Uid, c.Lost)).ToList(), allowBind, byHealth);
+            ready.Select(c => (c.Uid, c.Lost)).ToList(), allowBind, byHand, offerHealth);
 
-        var packet = new ChooserOpenPacket { AllowBind = allowBind, X = from.X, Y = from.Y, Z = from.Z };
+        var packet = new ChooserOpenPacket { AllowBind = allowBind, OfferHealth = offerHealth, X = from.X, Y = from.Y, Z = from.Z };
         foreach (Candidate c in ready)
         {
             DateTime? end = afterlife.EndUtc(c.Lost);
@@ -371,7 +398,7 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
         }
 
         channel?.SendPacket(packet, caster);
-        api.Logger.ModNotification("{0} chooses whom to revive: {1}", caster.PlayerName, string.Join(", ", ready.Select(c => c.Lost.Name)));
+        api.Logger.ModNotification("{0} chooses whom to revive: {1}{2}", caster.PlayerName, string.Join(", ", ready.Select(c => c.Lost.Name)), offerHealth > 0 ? " (or health back)" : "");
     }
 
     /// <summary>Whether the chooser also offers what the gear does without a ritual: setting the spawn point here.</summary>
@@ -387,7 +414,7 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
         }
         else
         {
-            Pick(caster, pick.Bind ? null : pick.Uid);
+            Pick(caster, pick.Bind || pick.Offer ? null : pick.Uid, pick.Offer);
         }
     }
 
@@ -395,12 +422,12 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
     public void Cancel(IServerPlayer caster) => pending.Remove(caster.PlayerUID);
 
     /// <summary>
-    /// A choice from the chooser: whom to bring back, or null to bind the caster to the place instead. Everything is
-    /// checked again, since time passed and the packet comes from the client. One choice per chooser: the session is gone
-    /// before anything else happens, so a second packet finds nothing.
+    /// A choice from the chooser: whom to bring back, or null to bind the caster to the place instead (or, with offer, to
+    /// give the gear for health). Everything is checked again, since time passed and the packet comes from the client.
+    /// One choice per chooser: the session is gone before anything else happens, so a second packet finds nothing.
     /// </summary>
     /// <returns>Whether the gear was used.</returns>
-    public bool Pick(IServerPlayer caster, string? uid)
+    public bool Pick(IServerPlayer caster, string? uid, bool offer)
     {
         if (!pending.Remove(caster.PlayerUID, out Pending? session))
         {
@@ -413,15 +440,20 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
             return false;
         }
 
-        if (session.ByHealth)
+        if (session.ByHand)
         {
-            return uid != null && PickByHealth(caster, session, uid);
+            return uid != null && PickByHand(caster, session, uid);
         }
 
         if (FindGear(caster) is not { } slot)
         {
             messages.TellText(caster, "ritual-nogear");
             return false;
+        }
+
+        if (offer)
+        {
+            return session.OfferHealth > 0 && config.RitualOffer == OfferPlace.Anywhere && bargain.Offer(caster, slot);
         }
 
         if (uid == null)
@@ -449,7 +481,7 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
             return false;
         }
 
-        if (!Perform(caster, target, session.Pos))
+        if (!PerformWithGear(caster, target, session.Pos))
         {
             return false;
         }
@@ -459,7 +491,7 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
         return true;
     }
 
-    private bool PickByHealth(IServerPlayer caster, Pending session, string uid)
+    private bool PickByHand(IServerPlayer caster, Pending session, string uid)
     {
         var offered = session.Offered.FirstOrDefault(o => o.Uid == uid);
         Candidate? target = HandCandidates(caster).FirstOrDefault(c => c.Uid == uid && c.Lost == offered.Lost);
@@ -469,24 +501,30 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
             return false;
         }
 
-        return PerformByHealth(caster, target, session.Pos);
+        return PerformPaying(caster, target, session.Pos);
     }
 
-    // ---------- without a gear, at a rift ----------
+    // ---------- without a gear ----------
 
     /// <summary>
-    /// Ghosts a living player at a rift can bring back without a gear: online, at that rift too, not in a cooldown, and with
-    /// enough health to give.
+    /// Whom a living player can bring back here without a gear (Ritual.NeedsGear off): those a gear would reach, not in a
+    /// cooldown, and able to pay. Paying needs the player in the world, so banned ones only when it is free.
     /// </summary>
     private List<Candidate> HandCandidates(IServerPlayer caster)
     {
-        if (config.RitualHealthCost <= 0 || !config.RitualByHand || Rifts.NearestActive(api.World, caster.Entity.Pos.XYZ, config.RitualRange) is not { } rift)
+        if (!config.RitualByHand || caster.Entity == null)
         {
             return [];
         }
 
-        return Candidates(caster)
-            .Where(c => c.Player?.Entity is { } e && e.Pos.XYZ.DistanceTo(rift) <= config.RitualRange && CooldownEnd(c) == null && bargain.CanPay(e))
+        List<Candidate> candidates = Candidates(caster);
+        if (!IsSite(caster, candidates))
+        {
+            return [];
+        }
+
+        return Pool(caster, candidates)
+            .Where(c => CooldownEnd(c) == null && (c.Player?.Entity is { } e ? bargain.CanPay(e) : !bargain.Costs))
             .ToList();
     }
 
@@ -503,7 +541,8 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
                 }
 
                 handHolds[uid] = api.World.ElapsedMilliseconds;
-                holds[uid] = (RitualAim.PointOf(here[0].Player!.Entity), 0, false);
+                Candidate first = Aimed(caster, here) ?? here[0];
+                holds[uid] = (first.Player?.Entity is { } ghost ? RitualAim.PointOf(ghost) : caster.Entity.Pos.XYZ.Add(0, 1, 0), 0, false);
                 return;
             case 1:
                 handHolds.Remove(uid);
@@ -542,26 +581,57 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
             return;
         }
 
-        BlockPos at = Rifts.NearestActive(api.World, caster.Entity.Pos.XYZ, config.RitualRange)?.AsBlockPos ?? caster.Entity.Pos.AsBlockPos;
-        Candidate? target = Chosen(caster, here) ?? (here.Count == 1 ? here[0] : null);
+        BlockPos at = (config.RitualWhere == RitualPlace.Rift ? Rifts.NearestActive(api.World, caster.Entity.Pos.XYZ, config.RitualRange)?.AsBlockPos : null)
+            ?? caster.Entity.Pos.AsBlockPos;
+        Candidate? target = Chosen(caster, here) ?? Aimed(caster, here) ?? (here.Count == 1 ? here[0] : null);
         if (target == null)
         {
-            OpenChooser(caster, here, at, byHealth: true);
+            OpenChooser(caster, here, at, byHand: true);
             return;
         }
 
-        PerformByHealth(caster, target, at);
+        PerformPaying(caster, target, at);
     }
 
-    private bool PerformByHealth(IServerPlayer caster, Candidate target, BlockPos at)
+    /// <summary>A revival that costs the revived player health (when it costs anything); refused when they cannot pay.</summary>
+    private bool PerformPaying(IServerPlayer caster, Candidate target, BlockPos at)
     {
-        if (target.Player?.Entity is not { } entity || !bargain.CanPay(entity) || !Perform(caster, target, at))
+        if (target.Player?.Entity is { } entity ? !bargain.CanPay(entity) : bargain.Costs)
+        {
+            messages.TellText(caster, "ritual-gone", target.Lost.Name);
+            return false;
+        }
+
+        if (!Perform(caster, target, at))
         {
             return false;
         }
 
-        bargain.Charge(entity);
-        messages.TellText(target.Player, "rift-paid", config.RitualHealthCost);
+        if (target.Player != null)
+        {
+            bargain.Charge(target.Player);
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// A revival with a gear: free, unless Ritual.GearPaysHealth makes it cost health too. Who cannot pay (or is not in the
+    /// world to pay) still comes back, free: a gear must never be refused for want of health.
+    /// </summary>
+    private bool PerformWithGear(IServerPlayer caster, Candidate target, BlockPos at)
+    {
+        bool pays = config.RitualGearPaysHealth && target.Player?.Entity is { } entity && bargain.Costs && bargain.CanPay(entity);
+        if (!Perform(caster, target, at))
+        {
+            return false;
+        }
+
+        if (pays)
+        {
+            bargain.Charge(target.Player!);
+        }
+
         return true;
     }
 

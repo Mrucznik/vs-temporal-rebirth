@@ -23,7 +23,7 @@ internal class RitualClient
     private readonly RitualHandHud handHint;
     private readonly Ghosts ghosts;
 
-    // A hold without a gear at a rift (Ritual.HealthCost): when it began, and whether the button must be let go first.
+    // A hold without a gear (Ritual.NeedsGear off): when it began, and whether the button must be let go first.
     private long handSince = -1;
     private bool handSpent;
 
@@ -153,8 +153,14 @@ internal class RitualClient
         }
 
         string vanillaText = Lang.Get("heldhelp-useonground");
-        string text = h.State == RitualState.Offer ? Lang.Get("temporalrebirth:heldhelp-offer", h.Health)
+        string text = h.State == RitualState.Offer ? Lang.Get((OfferPlace)h.OfferAt switch
+            {
+                OfferPlace.Anywhere => "temporalrebirth:heldhelp-offer-choose",
+                OfferPlace.FixedPlace => "temporalrebirth:heldhelp-offer-place",
+                _ => "temporalrebirth:heldhelp-offer",
+            }, h.Health)
             : h.State == RitualState.Ready ? Lang.Get(h.LookAtGhost ? "temporalrebirth:heldhelp-ritual-aim" : "temporalrebirth:heldhelp-ritual", h.Count)
+                + (h.GearCost > 0 ? Lang.Get("temporalrebirth:heldhelp-ritual-cost", h.GearCost) : "")
             : h.AtSite ? Lang.Get("temporalrebirth:heldhelp-noritual", Reason(h))
             : Lang.Get("temporalrebirth:heldhelp-useonground-why", vanillaText, Reason(h));
 
@@ -197,7 +203,7 @@ internal class RitualClient
                 return false;
             }
 
-            if (hint is { State: RitualState.Offer } && AimedRift() is { } inAir)
+            if (hint is { State: RitualState.Offer, OfferAt: (int)OfferPlace.Rift } && AimedRift() is { } inAir)
             {
                 handling = EnumHandHandling.PreventDefault;
                 BeginHold(inAir, true);
@@ -211,6 +217,13 @@ internal class RitualClient
             || api.World.BlockAccessor.GetBlock(blockSel.Position) is BlockStaticTranslocator)
         {
             return true;
+        }
+
+        if (h.State == RitualState.Offer && h.OfferAt != (int)OfferPlace.Rift)
+        {
+            handling = EnumHandHandling.PreventDefault;
+            BeginHold(blockSel.Position.ToVec3d().Add(blockSel.HitPosition), false);
+            return false;
         }
 
         if (h.State == RitualState.Offer)
@@ -309,11 +322,11 @@ internal class RitualClient
         progress.Hide();
     }
 
-    // ---------- without a gear, at a rift ----------
+    // ---------- without a gear ----------
 
     /// <summary>
-    /// The bare hand at a rift (Ritual.HealthCost): the game has no item to hold, so the button is watched here. The server
-    /// is told when the hold begins, is let go and is complete, and decides again.
+    /// The bare hand where rituals need no gear (Ritual.NeedsGear off): the game has no item to hold, so the button is
+    /// watched here. The server is told when the hold begins, is let go and is complete, and decides again.
     /// </summary>
     private void HandTick()
     {
@@ -344,9 +357,9 @@ internal class RitualClient
                 StepHold(null, seconds);
             }
         }
-        else if (can && down && !handSpent && !Holding && Rifts.NearestActive(api.World, self!.Pos.XYZ, 64) is { } rift)
+        else if (can && down && !handSpent && !Holding)
         {
-            BeginHold(AimedGhost() ?? rift, false);
+            BeginHold(AimedGhost() ?? AimedRift() ?? RitualAim.Eyes(self!).Add(RitualAim.Look(self!).Mul(2)), false);
             handSince = api.World.ElapsedMilliseconds;
             Send(0);
         }
@@ -356,7 +369,7 @@ internal class RitualClient
             handSpent = false;
         }
 
-        handHint.Show(can && handSince < 0 ? Lang.Get("temporalrebirth:hand-hint", hint!.Health) : null);
+        handHint.Show(can && handSince < 0 ? Lang.Get(hint!.Health > 0 ? "temporalrebirth:hand-hint" : "temporalrebirth:hand-hint-free", hint.Health) : null);
     }
 
     private void Send(int step)
@@ -412,7 +425,7 @@ internal class RitualClient
     private void OnOpen(ChooserOpenPacket? packet)
     {
         chooser?.Dismiss();
-        if (packet == null || packet.Entries.Count == 0)
+        if (packet == null || (packet.Entries.Count == 0 && packet.OfferHealth <= 0))
         {
             return;
         }

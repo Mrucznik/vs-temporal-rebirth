@@ -20,7 +20,7 @@ public enum RitualState
     /// <summary>The caster is out of lives, downed, or in a game mode that cannot use a gear.</summary>
     CannotCast,
 
-    /// <summary>Nobody to bring back, but a rift is near and the caster gave it health: the gear buys it back.</summary>
+    /// <summary>Nobody to bring back, but the caster lost health and a gear buys it back here (Ritual.Offer).</summary>
     Offer,
 }
 
@@ -51,14 +51,20 @@ public sealed class RitualHintPacket
     /// <summary>Ready next to ghosts: the one looked at is brought back.</summary>
     [ProtoMember(5)] public bool LookAtGhost { get; set; }
 
-    /// <summary>Offer: how much health a gear gives back. Otherwise how much a revival without a gear costs, when one is possible.</summary>
+    /// <summary>Offer: how much health a gear gives back. Otherwise what a revival without a gear costs, 0 when free.</summary>
     [ProtoMember(6)] public int Health { get; set; }
 
-    /// <summary>A revival without a gear is possible here: holding the right button at the rift, the gear not in hand.</summary>
+    /// <summary>A revival without a gear is possible here: holding the right button, the gear not in hand.</summary>
     [ProtoMember(7)] public bool ByHand { get; set; }
 
+    /// <summary>Offer: an <see cref="OfferPlace"/>. At a rift the gear is offered looking at it, elsewhere on any block.</summary>
+    [ProtoMember(8)] public int OfferAt { get; set; }
+
+    /// <summary>Ready: what a revival with the gear costs the revived player (Ritual.GearPaysHealth), 0 when free.</summary>
+    [ProtoMember(9)] public int GearCost { get; set; }
+
     /// <summary>The seconds are compared by the sender, which knows how long ago the other one went out.</summary>
-    public bool SameAs(RitualHintPacket? other) => other != null && other.State == State && other.AtSite == AtSite && other.Count == Count && other.LookAtGhost == LookAtGhost && other.Health == Health && other.ByHand == ByHand;
+    public bool SameAs(RitualHintPacket? other) => other != null && other.State == State && other.AtSite == AtSite && other.Count == Count && other.LookAtGhost == LookAtGhost && other.Health == Health && other.ByHand == ByHand && other.OfferAt == OfferAt && other.GearCost == GearCost;
 }
 
 [ProtoContract]
@@ -82,6 +88,9 @@ public sealed class ChooserOpenPacket
     /// <summary>Ritual.Where Anywhere: the gear may still bind the caster to this place instead, as in vanilla.</summary>
     [ProtoMember(2)] public bool AllowBind { get; set; }
 
+    /// <summary>Ritual.Offer Anywhere: the gear may be given for this much health instead; 0 when not.</summary>
+    [ProtoMember(6)] public int OfferHealth { get; set; }
+
     /// <summary>Where the caster stood when the hold ended; stepping away closes the chooser.</summary>
     [ProtoMember(3)] public double X { get; set; }
     [ProtoMember(4)] public double Y { get; set; }
@@ -98,10 +107,11 @@ public sealed class ChooserClosePacket
 [ProtoContract]
 public sealed class ChooserPickPacket
 {
-    /// <summary>Whom to bring back; empty with <see cref="Bind"/> or <see cref="Cancel"/>.</summary>
+    /// <summary>Whom to bring back; empty with <see cref="Bind"/>, <see cref="Offer"/> or <see cref="Cancel"/>.</summary>
     [ProtoMember(1)] public string Uid { get; set; } = "";
     [ProtoMember(2)] public bool Bind { get; set; }
     [ProtoMember(3)] public bool Cancel { get; set; }
+    [ProtoMember(4)] public bool Offer { get; set; }
 }
 
 /// <summary>To a player just brought back by a ritual: turn to the one who did it.</summary>
@@ -113,7 +123,7 @@ public sealed class FacePacket
     [ProtoMember(3)] public double Z { get; set; }
 }
 
-/// <summary>A hold without a gear at a rift (Ritual.HealthCost): begun, let go, or held long enough.</summary>
+/// <summary>A hold without a gear (Ritual.NeedsGear off): begun, let go, or held long enough.</summary>
 [ProtoContract]
 public sealed class HandHoldPacket
 {

@@ -81,6 +81,13 @@ As of 2026-12-07, `main` has 1.0.0-dev.1. Released: 0.6.1. The next release is 1
 - **`Ritual.ByHand` (2026-12-07)**: the bare-hand revival at a rift is its own setting (on by default, off in DontStarve, whose
   ritual is a gear next to the ghost). Drifters and exiles coming back in survival no longer pass through spectator. The
   drifter's client gets its temporal stability back at once (no red fog after a rift).
+- **Coming back for health, everywhere (2026-12-08)**: the bare hand, coming back alone and buying health back were tied
+  to rifts. Now `Ritual.NeedsGear` (off: the bare hand works wherever `Ritual.Where` does), `Ritual.HealthCost` (what coming
+  back without a gear costs; `Ritual.GearPaysHealth` makes the gear cost it too), `Ritual.Self` (Disabled, Rift,
+  FixedPlace) and `Ritual.Offer` (Disabled, Rift, FixedPlace, Anywhere: a chooser between health and binding). Marked
+  places `ritual`, `self`, `offer`; one not marked uses another that is. `RiftBargain` is `HealthBargain`. Replaces
+  `Ritual.ByHand` and `Ritual.SelfAtRift` (never released, no migration). Scenarios in `riftbargain.py` (10). Not seen on
+  a client: the bare-hand hold away from rifts, the offer button in the chooser, the new hints.
 - **Configurator stats (2026-12-07)**: a Cloudflare Worker with D1 (`stats/`) counts presets and changed settings when a
   configuration is taken away; free text as `*`, IP hashed with salt and day. **Not deployed**: `STATS_URL` in
   `docs/configurator/index.html` is still the `REPLACE` placeholder, so the page sends nothing.
@@ -144,6 +151,11 @@ As of 2026-12-07, `main` has 1.0.0-dev.1. Released: 0.6.1. The next release is 1
   stones (1 damage, every 3 s, not configurable); temporal stability shown at zero without harm or drifters drawn closer;
   drifters do not attack it. A ritual with a gear next to it brings it back where it stands; standing in a rift brings it
   back alone for 2 bars of maximum health. The tinted zombie stays as `Drifter.Look` Zombie.
+- Rituals and health (2026-12-08): rituals offer every place that makes sense, not rifts only. With or without a gear
+  (`Ritual.NeedsGear`), a health cost for coming back without one, optionally with one too (`Ritual.GearPaysHealth`),
+  coming back alone at a rift or a marked place, buying health back at a rift, a marked place or anywhere. Each rite may
+  have its own marked place; one not marked takes another's. A banned player cannot pay health, so for bans the bare hand
+  works only when free and health settings are hidden. The Drifter preset no longer has the bare hand at rifts.
 - Zombies and normal players out of lives cannot be hurt for 5 s after they rise, in addition to the safe ground and the move to
   the spawn point after a second quick death.
 

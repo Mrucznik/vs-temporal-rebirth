@@ -86,7 +86,7 @@ public sealed class TemporalRebirthModSystem : ModSystem
         var bans = new Bans(api, config, afterlife, messages);
         var returns = new Returns(api, afterlife, control, places, leash, messages);
         var rebirth = new Rebirth(api, config, afterlife, control, places, leash, bans, returns, messages);
-        var bargain = new RiftBargain(api, config, afterlife, returns, messages);
+        var bargain = new HealthBargain(api, config, afterlife, returns, messages);
         var rituals = new Rituals(api, config, afterlife, returns, messages, bargain);
         var limits = new FormLimits(api, afterlife);
         var throws = new DrifterStones(api, afterlife);

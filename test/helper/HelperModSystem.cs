@@ -71,7 +71,7 @@ public sealed class HelperModSystem : ModSystem
         Add("gear", a => UseGear(Player(a)), parsers.Word("player"));
         Add("gearkeep", a => UseGear(Player(a), keep: true), parsers.Word("player"));
         Add("hint", a => Hint(Player(a)), parsers.Word("player"));
-        Add("choose", a => Choose(Player(a), (string)a[1]), parsers.Word("player"), parsers.Word("target, bind or cancel"));
+        Add("choose", a => Choose(Player(a), (string)a[1]), parsers.Word("player"), parsers.Word("target, bind, offer or cancel"));
         Add("handhold", a => HandHold(Player(a), (int)a[1]), parsers.Word("player"), parsers.Int("step: 0 begin, 1 let go, 2 done"));
         Add("throw", a => Throw(Player(a)), parsers.Word("player"));
         Add("stones", a => Stones(Player(a)), parsers.Word("player"));
@@ -197,10 +197,10 @@ public sealed class HelperModSystem : ModSystem
         object rituals = Part("Rituals");
         object hint = rituals.GetType().GetMethod("Hint")!.Invoke(rituals, [p])!;
         object Get(string name) => hint.GetType().GetProperty(name)!.GetValue(hint)!;
-        return new { state = Get("State").ToString(), atSite = Get("AtSite"), count = Get("Count"), secondsLeft = Get("SecondsLeft"), health = Get("Health"), byHand = Get("ByHand") };
+        return new { state = Get("State").ToString(), atSite = Get("AtSite"), count = Get("Count"), secondsLeft = Get("SecondsLeft"), health = Get("Health"), byHand = Get("ByHand"), offerAt = Get("OfferAt"), gearCost = Get("GearCost") };
     }
 
-    /// <summary>A hold without a gear at a rift, as the client reports it. Bots have no mouse.</summary>
+    /// <summary>A hold without a gear, as the client reports it. Bots have no mouse.</summary>
     private object HandHold(IServerPlayer p, int step)
     {
         object rituals = Part("Rituals");
@@ -300,7 +300,7 @@ public sealed class HelperModSystem : ModSystem
         }
     }
 
-    /// <summary>What a click in the chooser sends: a bot name, "bind" or "cancel". Bots cannot click.</summary>
+    /// <summary>What a click in the chooser sends: a bot name, "bind", "offer" or "cancel". Bots cannot click.</summary>
     private object Choose(IServerPlayer p, string target)
     {
         object rituals = Part("Rituals");
@@ -310,7 +310,7 @@ public sealed class HelperModSystem : ModSystem
             return new { used = false, gears = CountGears(p) };
         }
 
-        bool used = (bool)rituals.GetType().GetMethod("Pick")!.Invoke(rituals, [p, target == "bind" ? null : "bot-" + target])!;
+        bool used = (bool)rituals.GetType().GetMethod("Pick")!.Invoke(rituals, [p, target is "bind" or "offer" ? null : "bot-" + target, target == "offer"])!;
         // A real client keeps its chooser open after a pick made here: close it as the server does for a broken one.
         if (rituals.GetType().GetField("channel", BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(rituals) is IServerNetworkChannel channel
             && rituals.GetType().Assembly.GetType("TemporalRebirth.ChooserClosePacket") is { } closeType)

@@ -7,7 +7,7 @@ using Vintagestory.Client.NoObf;
 namespace TemporalRebirth;
 
 /// <summary>
-/// Health given to rifts for good (<see cref="RiftBargain"/>) shows as the end of the health bar in purple, instead of a
+/// Health given to rifts for good (<see cref="HealthBargain"/>) shows as the end of the health bar in purple, instead of a
 /// bar cut into fewer pieces: the bar keeps the length of the full health, the part that cannot be healed is marked.
 /// </summary>
 [HarmonyPatch(typeof(HudStatbar), "UpdateHealth")]

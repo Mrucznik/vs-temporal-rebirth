@@ -40,8 +40,8 @@ internal class Returns(ICoreServerAPI api, Afterlife afterlife, PlayerControl co
             ToSpawn = at == ReviveAt.Spawn || (at == ReviveAt.Body && lost.DeathPos == null),
         });
 
-    /// <summary>A ghost that hung in a rift comes back where it is.</summary>
-    public void AtRift(string uid, LostPlayer lost) => Begin(uid, lost, new Return { Reason = ReturnReason.Ritual });
+    /// <summary>A player who stayed in a rift or at the marked place (Ritual.Self) comes back where they are.</summary>
+    public void Alone(string uid, LostPlayer lost, bool atPlace) => Begin(uid, lost, new Return { Reason = ReturnReason.Ritual, AtPlace = atPlace });
 
     private void Begin(string uid, LostPlayer lost, Return how)
     {
@@ -130,7 +130,7 @@ internal class Returns(ICoreServerAPI api, Afterlife afterlife, PlayerControl co
         switch (how?.Reason)
         {
             case ReturnReason.Ritual when how.Helper == null:
-                messages.TellText(player, "rift-selfback");
+                messages.TellText(player, how.AtPlace ? "place-selfback" : "rift-selfback");
                 break;
             case ReturnReason.Ritual:
                 messages.Tell(player, "RevivedRitual", ("caster", how.Helper ?? ""), ("player", player.PlayerName));

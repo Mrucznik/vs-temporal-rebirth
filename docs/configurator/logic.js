@@ -417,7 +417,12 @@
     const points = [];
     if (state.OutOfLives !== "Ban" && ["Fixed", "Zone"].includes(state["Place.At"])) points.push("start");
     if (state["Return.At"] === "Fixed") points.push("return");
-    if (state["Ritual.Where"] === "FixedPlace") points.push("ritual");
+    // Rites share one marked place unless each has its own, so only the first of them is needed.
+    const ban = state.OutOfLives === "Ban";
+    const site = state["Ritual.Where"] === "FixedPlace" ? "ritual"
+      : !ban && state["Ritual.Self"] === "FixedPlace" ? "self"
+      : !ban && state["Ritual.HealthCost"] > 0 && state["Ritual.Offer"] === "FixedPlace" ? "offer" : null;
+    if (site) points.push(site);
     return points;
   }
 
@@ -447,8 +452,8 @@
     if (!state["Admin.AllowPoints"] && neededPoints(state).length) out.push({ level: "warn", code: "pointsOff" });
     if (!state["Admin.AllowRevive"] && state["Admin.AllowSetLives"]) out.push({ level: "note", code: "setLivesRevives" });
     if (state["Lives.Max"] !== -1 && state["Return.Lives"] > state["Lives.Max"]) out.push({ level: "note", code: "livesOverMax" });
-    // A ghost that can come back alone at a rift is not waiting for anyone.
-    const alone = state["Ritual.SelfAtRift"] && !ban;
+    // A ghost that can come back alone is not waiting for anyone.
+    const alone = state["Ritual.Self"] !== "Disabled" && !ban;
     if (forever && !alone) out.push(ritualHelps ? { level: "note", code: adminHelps ? "onlyRitual" : "onlyRitualNoAdmin" } : { level: "bad", code: adminHelps ? "never" : "neverNoAdmin" });
     if (form === "Exile" && free && at !== "Fixed") out.push({ level: "warn", code: "noPenalty" });
     if (!ban && at === "Zone") out.push({ level: "note", code: "zoneClaims" });

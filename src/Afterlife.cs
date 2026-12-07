@@ -28,8 +28,11 @@ internal sealed class Return
 {
     public ReturnReason Reason { get; set; }
 
-    /// <summary>Who helped, for the message; null when a ghost came back alone at a rift.</summary>
+    /// <summary>Who helped, for the message; null when a player came back alone (Ritual.Self).</summary>
     public string? Helper { get; set; }
+
+    /// <summary>Came back alone at the marked place, not at a rift.</summary>
+    public bool AtPlace { get; set; }
 
     /// <summary>Where a ritual brings them; null means wherever they are.</summary>
     public double[]? Destination { get; set; }
@@ -230,6 +233,12 @@ internal class Afterlife(ICoreServerAPI api, RebirthConfig config)
     }
 
     public Vec3d? Point(string name) => LostPlayer.Unpack(points.GetValueOrDefault(name));
+
+    /// <summary>The places marked for rites: where a ritual works, where one comes back alone, where a gear buys health back.</summary>
+    internal static readonly string[] SitePoints = ["ritual", "self", "offer"];
+
+    /// <summary>A rite's place; one not marked is the first of the others that is, so marking one is enough.</summary>
+    public Vec3d? SitePoint(string name) => Point(name) ?? SitePoints.Select(Point).FirstOrDefault(p => p != null);
 
     public void SetPoint(string name, Vec3d? pos)
     {

@@ -15,6 +15,12 @@ internal enum RitualPlace { Disabled, Rift, NearPlayer, FixedPlace, Anywhere }
 
 internal enum ReviveAt { Caster, InPlace, Body, Spawn }
 
+/// <summary>Where a player out of lives comes back alone (Ritual.Self).</summary>
+internal enum SelfPlace { Disabled, Rift, FixedPlace }
+
+/// <summary>Where a gear gives lost health back (Ritual.Offer).</summary>
+internal enum OfferPlace { Disabled, Rift, FixedPlace, Anywhere }
+
 /// <summary>Typed view of the settings. The meaning of every key is in docs/configurator/schema.js.</summary>
 internal class RebirthConfig(IReadOnlyDictionary<string, JToken> values)
 {
@@ -70,10 +76,15 @@ internal class RebirthConfig(IReadOnlyDictionary<string, JToken> values)
     public ReviveAt RitualReviveAt => Choice<ReviveAt>("Ritual.ReviveAt");
     public double RitualCooldownHours => (double)Values["Ritual.CooldownHours"];
     public bool RitualLiftsBan => Flag("Ritual.CanLiftBan");
+    public bool RitualNeedsGear => Flag("Ritual.NeedsGear");
     public int RitualHealthCost => Int("Ritual.HealthCost");
-    public bool RitualByHand => Flag("Ritual.ByHand");
+    public bool RitualGearPaysHealth => Flag("Ritual.GearPaysHealth");
     public int RitualHealthMin => Int("Ritual.HealthMin");
-    public bool RitualSelfAtRift => Flag("Ritual.SelfAtRift");
+    public SelfPlace RitualSelf => Choice<SelfPlace>("Ritual.Self");
+    public OfferPlace RitualOffer => Choice<OfferPlace>("Ritual.Offer");
+
+    /// <summary>A living player may bring someone back with the bare hand, wherever a ritual works.</summary>
+    public bool RitualByHand => RitualWhere != RitualPlace.Disabled && !RitualNeedsGear;
 
     /// <summary>The admin's own text for a message, or null to use the mod's.</summary>
     public string? Message(string key) => Text("Messages." + key) is { Length: > 0 } text ? text : null;

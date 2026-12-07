@@ -82,8 +82,15 @@ internal class Returns(ICoreServerAPI api, Afterlife afterlife, PlayerControl co
             control.StandUp(player);
         }
 
-        // Same order as vanilla respawn: wait for the chunks at the destination and only then become mortal.
-        control.MakeSpectator(player, afterlife.Rules(lost).Form == Form.Spectator);
+        // Same order as vanilla respawn: wait for the chunks at the destination and only then become mortal. Drifters and
+        // exiles already walk in survival and stay so: becoming a spectator would also throw their camera back to first
+        // person (the game does that on every switch to spectator).
+        RebirthConfig rules = afterlife.Rules(lost);
+        if (!(rules.Walks && player.WorldData.CurrentGameMode == EnumGameMode.Survival))
+        {
+            control.MakeSpectator(player, rules.Form == Form.Spectator);
+        }
+
         string uid = player.PlayerUID;
         control.GoTo(player, places.DestinationOf(player, lost), () => Arrive(uid));
     }

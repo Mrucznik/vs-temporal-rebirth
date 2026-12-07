@@ -35,8 +35,9 @@ internal class RitualHandHud(ICoreClientAPI api) : HudElement(api)
             return;
         }
 
-        ElementBounds line = ElementBounds.Fixed(0, 0, 500, 24);
-        ElementBounds dialog = ElementBounds.Fixed(EnumDialogArea.CenterMiddle, 0, 90, 500, 24);
+        // Wide, and room for a second line: a long hint (a translation, a health cost) wraps instead of being cut off.
+        ElementBounds line = ElementBounds.Fixed(0, 0, 900, 48);
+        ElementBounds dialog = ElementBounds.Fixed(EnumDialogArea.CenterMiddle, 0, 102, 900, 48);
         SingleComposer = capi.Gui.CreateCompo("temporalrebirth-handhint", dialog)
             .AddStaticText(text, CairoFont.WhiteSmallText().WithOrientation(EnumTextOrientation.Center), line)
             .Compose();

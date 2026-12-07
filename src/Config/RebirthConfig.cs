@@ -71,6 +71,7 @@ internal class RebirthConfig(IReadOnlyDictionary<string, JToken> values)
     public double RitualCooldownHours => (double)Values["Ritual.CooldownHours"];
     public bool RitualLiftsBan => Flag("Ritual.CanLiftBan");
     public int RitualHealthCost => Int("Ritual.HealthCost");
+    public bool RitualByHand => Flag("Ritual.ByHand");
     public int RitualHealthMin => Int("Ritual.HealthMin");
     public bool RitualSelfAtRift => Flag("Ritual.SelfAtRift");
 

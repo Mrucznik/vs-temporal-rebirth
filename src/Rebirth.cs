@@ -335,7 +335,7 @@ internal class Rebirth(ICoreServerAPI api, RebirthConfig config, Afterlife after
         if (ritual != null)
         {
             messages.TellHint(player, ritual, player.PlayerName);
-            if (rules.RitualHealthCost > 0)
+            if (rules.RitualHealthCost > 0 && rules.RitualByHand)
             {
                 messages.TellHint(player, "howback-byhand", rules.RitualHealthCost);
             }

@@ -107,6 +107,7 @@ public sealed class HelperModSystem : ModSystem
         Add("face", a => Face(Player(a), Find((string)a[1])), parsers.Word("player"), parsers.Word("towards player"));
         Add("meadow", a => Meadow(Player(a)), parsers.Word("player"));
         Add("glide", a => Glide(Player(a), (int)a[1], (int)a[2], (int)a[3], (int)a[4]), parsers.Word("player"), parsers.Int("dx"), parsers.Int("dy"), parsers.Int("dz"), parsers.Int("milliseconds"));
+        Add("stroll", a => Stroll(Player(a), (int)a[1], (int)a[2], (int)a[3]), parsers.Word("player"), parsers.Int("dx"), parsers.Int("dz"), parsers.Int("milliseconds"));
         Add("dress", a => Dress(Player(a), (int)a[1]), parsers.Word("player"), parsers.Int("look"));
         Add("wear", a => Wear(Player(a), (string)a[1]), parsers.Word("player"), parsers.Word("item"));
     }
@@ -309,6 +310,16 @@ public sealed class HelperModSystem : ModSystem
         }
 
         bool used = (bool)rituals.GetType().GetMethod("Pick")!.Invoke(rituals, [p, target == "bind" ? null : "bot-" + target])!;
+        // A real client keeps its chooser open after a pick made here: close it as the server does for a broken one.
+        if (rituals.GetType().GetField("channel", BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(rituals) is IServerNetworkChannel channel
+            && rituals.GetType().Assembly.GetType("TemporalRebirth.ChooserClosePacket") is { } closeType)
+        {
+            object close = Activator.CreateInstance(closeType)!;
+            closeType.GetProperty("Unused")?.SetValue(close, true);
+            typeof(IServerNetworkChannel).GetMethods().First(m => m.Name == "SendPacket" && m.IsGenericMethodDefinition && m.GetParameters().Length == 2
+                && m.GetParameters()[1].ParameterType == typeof(IServerPlayer[])).MakeGenericMethod(closeType).Invoke(channel, [close, new[] { p }]);
+        }
+
         return new { used, gears = CountGears(p) };
     }
 
@@ -548,6 +559,35 @@ public sealed class HelperModSystem : ModSystem
     /// Scenes: moves a player smoothly by an offset over a time, in steps of 50 ms with easing; "GLIDED name" in the log
     /// when done. A ghost (spectator) floats where it is put, no gravity.
     /// </summary>
+    /// <summary>
+    /// Scenes: a few steps on the ground. A bot moves nothing by itself, so it is turned that way, given the walk animation
+    /// and slid there by small teleports, as in <see cref="Glide"/>. Logs "STROLLED name" at the end.
+    /// </summary>
+    private object Stroll(IServerPlayer p, int dx, int dz, int ms)
+    {
+        EntityPlayer e = p.Entity;
+        float yaw = (float)Math.Atan2(-dx, -dz);
+        e.ServerPos.Yaw = e.Pos.Yaw = e.BodyYaw = yaw;
+        e.ServerPos.HeadYaw = e.Pos.HeadYaw = 0;
+        e.AnimManager.StartAnimation("walk");
+        Vec3d from = e.ServerPos.XYZ, to = from.AddCopy(dx, 0, dz);
+        string name = p.PlayerName;
+        long started = api.World.ElapsedMilliseconds, id = 0;
+        id = api.Event.RegisterGameTickListener(_ =>
+        {
+            double t = Math.Min(1.0, (api.World.ElapsedMilliseconds - started) / (double)Math.Max(1, ms));
+            e.TeleportToDouble(from.X + ((to.X - from.X) * t), from.Y, from.Z + ((to.Z - from.Z) * t));
+            e.ServerPos.Yaw = e.Pos.Yaw = e.BodyYaw = yaw;
+            if (t >= 1)
+            {
+                api.Event.UnregisterGameTickListener(id);
+                e.AnimManager.StopAnimation("walk");
+                api.Logger.Notification("STROLLED {0}", name);
+            }
+        }, 50);
+        return new { yaw };
+    }
+
     private object Glide(IServerPlayer p, int dx, int dy, int dz, int ms)
     {
         EntityPlayer e = p.Entity;

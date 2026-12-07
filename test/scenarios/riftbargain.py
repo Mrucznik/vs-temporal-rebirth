@@ -54,7 +54,7 @@ def a_gear_offered_to_a_rift_gives_health_back(w):
 
 
 def revival_without_a_gear_costs_health(w):
-    settings(w, "DontStarve", **{"Ritual.SelfAtRift": "false"})
+    settings(w, "DontStarve", **{"Ritual.SelfAtRift": "false", "Ritual.ByHand": "true"})
     ala, ola = w.join("Rwh", "RwhB")
     ghost(w, ala)
     w.trt("clearrifts")
@@ -72,8 +72,20 @@ def revival_without_a_gear_costs_health(w):
     ala.quit(), ola.quit()
 
 
+def dont_starve_has_no_revival_for_health(w):
+    settings(w, "DontStarve")
+    ala, ola = w.join("Nrh", "NrhB")
+    ghost(w, ala)
+    w.trt("clearrifts")
+    w.trt("riftnear NrhB 3 1 0 3")
+    ala.go_near(ola)
+    check(not w.trt("hint NrhB")["byHand"], "DontStarve: the bare hand offers nothing")
+    w.trt("clearrifts")
+    leave(w, [ala], [ola])
+
+
 def letting_go_too_soon_brings_nobody(w):
-    settings(w, "DontStarve", **{"Ritual.SelfAtRift": "false"})
+    settings(w, "DontStarve", **{"Ritual.SelfAtRift": "false", "Ritual.ByHand": "true"})
     ala, ola = w.join("Lgs", "LgsB")
     ghost(w, ala)
     w.trt("clearrifts")

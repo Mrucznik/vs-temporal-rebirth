@@ -163,9 +163,14 @@ class World:
             raise Failed("server did not take: " + text)
         return since
 
+    # One question at a time: the answer is the next "TRT" line of the log, so two threads asking at once (a scene's camera
+    # following a player) would read each other's answers.
+    _asking = threading.RLock()
+
     def trt(self, text):
-        since = self.console("/trt " + text)
-        m = self.server.wait(r"TRT (.*)$", since)
+        with self._asking:
+            since = self.console("/trt " + text)
+            m = self.server.wait(r"TRT (.*)$", since)
         if not m:
             raise Failed("no answer to /trt " + text)
         answer = json.loads(m.group(1))

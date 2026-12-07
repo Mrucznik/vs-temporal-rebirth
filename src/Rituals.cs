@@ -196,7 +196,7 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
         }
 
         bool asked = player.InventoryManager.ActiveHotbarSlot?.Itemstack?.Collectible is ItemTemporalGear
-            || (config.RitualHealthCost > 0 && Rifts.IsNearActiveRift(api.World, player.Entity.Pos.XYZ, config.RitualRange));
+            || (config.RitualHealthCost > 0 && config.RitualByHand && Rifts.IsNearActiveRift(api.World, player.Entity.Pos.XYZ, config.RitualRange));
         bool stale = hints.TryGetValue(player.PlayerUID, out var sent) && sent.Hint.ByHand;
         if (!asked && !stale)
         {
@@ -480,7 +480,7 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
     /// </summary>
     private List<Candidate> HandCandidates(IServerPlayer caster)
     {
-        if (config.RitualHealthCost <= 0 || Rifts.NearestActive(api.World, caster.Entity.Pos.XYZ, config.RitualRange) is not { } rift)
+        if (config.RitualHealthCost <= 0 || !config.RitualByHand || Rifts.NearestActive(api.World, caster.Entity.Pos.XYZ, config.RitualRange) is not { } rift)
         {
             return [];
         }

@@ -1197,6 +1197,7 @@ def main():
             log(f"=== {name}")
             c.relaunch = False
             try:
+                display.close_menu()
                 play(c)
             except Failed as e:
                 log(f"{name} FAILED: {e}")

@@ -119,7 +119,7 @@ def pilot_action(s, at_death=lambda: None):
     funia.until(mode="Spectator", alive=True, lives=0, timeout=10)
     if funia.state()["look"] != "WispAndEcho":
         raise Failed("no echo")
-    if s.check:
+    if s.stand_ins:
         time.sleep(1)
         if not cam.gear():
             raise Failed("the ritual did not work")
@@ -312,7 +312,7 @@ def t7(s):
     cam.kill()
     cam.until(alive=False, lives=1)
     s.do("Read the death screen (1 life), then press Respawn.", "click Respawn")
-    time.sleep(3 if s.check else 0)
+    time.sleep(3 if s.stand_ins else 0)
     cam.respawn()
     cam.until(alive=True, timeout=30)
     s.cue("dying on the last life: no death screen, a ghost after 1.5 s")
@@ -327,7 +327,7 @@ def t7(s):
     cam.until(downed=True, lives=0)
     cam.until(alive=False, timeout=30)
     s.do("The death screen at 0 lives must offer a respawn. Press it.", "click Respawn")
-    time.sleep(3 if s.check else 0)
+    time.sleep(3 if s.stand_ins else 0)
     cam.respawn()
     cam.until(alive=True, mode="Survival", lives=0, timeout=30)
     s.cue("a fatal hit at 0 lives: the last one")
@@ -368,7 +368,7 @@ def t9(s):
 
     def leave_and_join(text):
         s.do(text, relog)
-        if s.check:
+        if s.stand_ins:
             cam.relog()
         while cam.name not in s.w.trt("players"):
             time.sleep(0.5)
@@ -436,7 +436,7 @@ def t12(s):
     s.do("Come back, look at Funia's wisp (in the air, not at the ground) and hold right mouse until the ritual completes. Rising sound, rust motes gathering on her, a bar, an end sound, a flash.", "hold right mouse")
     s.stand_in(f"/rebirth revive {funia.name}")
     funia.until(mode="Survival", alive=True, timeout=60)
-    s.verify("the gear was taken", s.check or cam.state()["gears"] == 0, f"{cam.state()['gears']} gears")
+    s.verify("the gear was taken", s.stand_ins or cam.state()["gears"] == 0, f"{cam.state()['gears']} gears")
     s.do("Was the gear taken? Did Funia rise where her ghost was, turned towards you?")
     s.back(funia)
     funia = ghost_of(s, "Funia", dx=5, dz=-2, **here)
@@ -533,13 +533,13 @@ def t15(s):
     s.w.trt(f"riftnear {cam.name} 6 1 0 3")
     s.do("You are a ghost. A rift opened 6 blocks east. Fly into it and hang there: a bar fills, then you come back with "
          "2 health less (the health bar is shorter).", "fly east, stay in the rift")
-    if s.check:
+    if s.stand_ins:
         s.w.trt(f"move {cam.name} 6 0 0")
     cam.until(mode="Survival", alive=True, timeout=120)
     s.verify("max health 13 after coming back alone", cam.state()["maxHealth"] == 13, cam.state()["maxHealth"])
     s.w.trt(f"wear {cam.name} game:gear-temporal")
     s.do("You stand at the rift with a gear. Its hint offers it to the rift (+2 health). Hold it: the bar is full again.", "key 1, hold right mouse")
-    s.verify("max health 15 after the gear was offered", s.check or cam.state()["maxHealth"] == 15, cam.state()["maxHealth"])
+    s.verify("max health 15 after the gear was offered", s.stand_ins or cam.state()["maxHealth"] == 15, cam.state()["maxHealth"])
     # Not in the rift: in Don't Starve a ghost hanging in one comes back alone.
     s.put(funia, 4, -4)
     s.lose(funia)
@@ -548,7 +548,7 @@ def t15(s):
          "back. Hold the right button without a gear until she rises.", "key 2, hold right mouse")
     s.stand_in(f"/rebirth revive {funia.name}")
     funia.until(mode="Survival", alive=True, timeout=60)
-    s.verify("Funia came back with max health 13", s.check or funia.state()["maxHealth"] == 13, funia.state()["maxHealth"])
+    s.verify("Funia came back with max health 13", s.stand_ins or funia.state()["maxHealth"] == 13, funia.state()["maxHealth"])
     s.w.trt("clearrifts")
     use(s.w, "Drifter", **{"Time.Duration": "24h"})
     s.lose(cam, "Survival")
@@ -557,7 +557,7 @@ def t15(s):
     s.w.trt(f"riftnear {cam.name} 5 1 0 3")
     s.do("You are a drifter. A rift opened 5 blocks east. Walk into it and stand there: a bar fills, then you come back in "
          "your own body with 2 health less.", "walk east, stay in the rift")
-    if s.check:
+    if s.stand_ins:
         s.w.trt(f"move {cam.name} 5 0 0")
     cam.until(form=None, mode="Survival", alive=True, timeout=120)
     s.verify("back in your own body, 2 max health less", cam.state()["form"] is None and cam.state()["maxHealth"] == health - 2,
@@ -584,7 +584,7 @@ def t16(s):
     thrown = s.w.trt(f"stones {cam.name}")["total"]
     s.do("Finn stands 7 blocks east. Take the stones in your hotbar and throw at him the game's way (hold the right button, "
          "let go). Stones vanish after landing.", "the stones' key, hold right mouse")
-    if s.check:
+    if s.stand_ins:
         s.w.trt(f"throw {cam.name}")
     s.verify("stones were thrown", s.w.trt(f"stones {cam.name}")["total"] > thrown,
              s.w.trt(f"stones {cam.name}")["total"] - thrown)
@@ -622,7 +622,7 @@ def f1(s):
     s.lose(cam)
     s.w.trt(f"riftnear {cam.name} 6 1 0 3")
     s.do("You are a ghost. Fly into the rift 6 blocks east and hang there until you come back.", "fly east, stay in the rift")
-    if s.check:
+    if s.stand_ins:
         s.w.trt(f"move {cam.name} 6 0 0")
     cam.until(mode="Survival", alive=True, timeout=120)
     s.verify("max health 13 after coming back alone", cam.state()["maxHealth"] == 13, cam.state()["maxHealth"])
@@ -634,7 +634,7 @@ def f1(s):
          "key 1, hold right mouse at the ground")
     s.verify("the gear stays", cam.state()["gears"] == 1, f"{cam.state()['gears']} gears")
     s.do("Now look at the rift itself and hold: the gear goes, the bar is whole again (15) and the rift stays.", "hold right mouse at the rift")
-    if s.check:
+    if s.stand_ins:
         s.w.trt(f"facerift {cam.name}")
         s.w.trt(f"gear {cam.name}")
     s.verify("max health 15 after the gear was offered", cam.state()["maxHealth"] == 15, cam.state()["maxHealth"])
@@ -677,7 +677,7 @@ def f2(s):
     s.do("A hotbar slot has loose stones of the rock here (up to 5, one more every 3 s). Take them and throw at Finn (5 east) "
          "the game's way: hold the right button, aim with the crosshair, let go. Landed stones vanish; you cannot pick them up.",
          "the stones' key, hold and let go right mouse")
-    if s.check:
+    if s.stand_ins:
         s.w.trt(f"throw {cam.name}")
     s.verify("stones were thrown", s.w.trt(f"stones {cam.name}")["total"] > thrown, s.w.trt(f"stones {cam.name}")["total"] - thrown)
     s.do("Hit Finn bare-handed, clicking as fast as you can: about one swing in 0.7 s, each swing plays through, no restarts.",
@@ -750,7 +750,7 @@ def f5(s):
     become(s, "Ghost", **{"Time.Duration": "0.1h", "Time.Offline": "false"})
     s.do("A ghost for 6 minutes of time in the game. Note the timer, leave to the main menu, wait a minute, join the same "
          "server again (Multiplayer).", "Esc, Leave; Multiplayer, join")
-    if not s.check:
+    if not s.stand_ins:
         cam.until(alive=True, timeout=600)
     s.do("The timer shows about what it did when you left: the minute away did not count.")
     s.verify("still a ghost", cam.state()["mode"] == "Spectator", cam.state()["mode"])
@@ -773,7 +773,7 @@ def g1(s):
     s.w.trt(f"riftnear {cam.name} 4 1 0 3")
     s.do("Fly into the rift 4 blocks east and hang there: the bar fills with the ritual's rising sound; you come back.",
          "fly east, stay in the rift")
-    if s.check:
+    if s.stand_ins:
         s.w.trt(f"move {cam.name} 4 0 0")
     cam.until(mode="Survival", alive=True, timeout=120)
     s.do("The end of the health bar (2 of 15) is purple.", "look at the health bar")
@@ -814,7 +814,7 @@ def m1(s):
     funia.until(mode="Spectator", alive=True, timeout=10)
     s.do("Take the gear: the echo with the name Funia.", "key 1")
     s.do("The ritual, looking at the ground in front of the echo.", GEAR_USE)
-    if s.check and not s.camera.gear():
+    if s.stand_ins and not s.camera.gear():
         raise Failed("the ritual did not work")
     s.stand_in(f"/rebirth revive {funia.name}")
     funia.until(mode="Survival", alive=True, timeout=60)
@@ -847,7 +847,7 @@ def m2(s):
     s.shot("Ban, 2 s")
     s.w.console("/rebirth revive " + s.camera.name)
     s.do("Join again: the ban is lifted.", "join")
-    if s.check:
+    if s.stand_ins:
         s.camera.join()
 
 
@@ -860,14 +860,14 @@ def m3(s):
     s.do("Gear in hand, look at the ground.", "key 1")
     s.shot("using the gear")
     s.do("Use it.", GEAR_USE)
-    if s.check:
+    if s.stand_ins:
         s.camera.gear()
     s.camera.until(lives=3, timeout=30)
     s.cue("dying")
     s.camera.kill()
     s.camera.until(alive=False, lives=2)
     s.do("The death screen says 2 lives. Press Respawn after 2 s.", "click Respawn")
-    time.sleep(3 if s.check else 0)
+    time.sleep(3 if s.stand_ins else 0)
     s.camera.respawn()
     s.camera.until(alive=True, timeout=60)
 

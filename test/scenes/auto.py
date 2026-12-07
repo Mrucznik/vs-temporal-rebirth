@@ -87,6 +87,21 @@ class Display:
         got = self.area(600, 420, 60, 40)
         return got is not None and all(abs(a - b) <= 18 for a, b in zip(got, (78, 63, 47)))
 
+    def menu_open(self):
+        """The game's menu ("Game is still running"): its title strip and its "Back to Game" button, opaque on any scene."""
+        title, button = self.area(440, 230, 380, 40), self.area(460, 282, 360, 20)
+        return all(got is not None and all(abs(a - b) <= 10 for a, b in zip(got, rgb))
+                   for got, rgb in ((title, (71, 58, 43)), (button, (96, 79, 63))))
+
+    def close_menu(self):
+        """Escape closes the menu; a scene recorded behind it shows nothing else (D2 and D4 once, when run first)."""
+        for _ in range(3):
+            if not self.menu_open():
+                return
+            self.key("Escape")
+            time.sleep(1)
+        raise RuntimeError("the game's menu does not close")
+
     def minimap_visible(self):
         """The right edge of the minimap frame, top right."""
         return self.near(1268, 137, (67, 54, 44))

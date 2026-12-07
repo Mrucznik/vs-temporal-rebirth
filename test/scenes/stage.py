@@ -188,6 +188,8 @@ class Stage:
         self.scene, self.about, self.guide = "", "", None
         # Resuming (--from T16.3): steps of that scene before this number pass without waiting.
         self.resume_at = 0
+        # The last step was not played by a human (a check, or passed by --from): stand-ins do its part.
+        self.stand_ins = check
         # Steps per scene, counted in a check, for "step 5/14" in the game.
         self.counts = {}
         # "unstable" is no mod: the world gets temporal stability and hostile creatures (scenes of the drifter among drifters).
@@ -319,9 +321,10 @@ class Stage:
         self.number += 1
         self.counts[self.scene] = self.number
         print(f"  {self.number:2}.  {label}: {text}" + (f"\n       keys: {keys}" if keys else ""), flush=True)
+        self.stand_ins = self.check or self.number < self.resume_at
         if self.check:
             return
-        if self.number < self.resume_at:
+        if self.stand_ins:
             print("       (passed: resuming later)", flush=True)
             return
         if not self.guide:
@@ -341,8 +344,9 @@ class Stage:
                 self.guide.auto(f"{self.scene}.{self.number}", text + (f" (is: {have})" if have != "" else ""))
 
     def stand_in(self, command):
-        """In a check, a console command does what the human would (a ritual, say); with a human it does nothing."""
-        if self.check:
+        """In a check or a step passed by --from, a console command does what the human would (a ritual, say); with a human
+        it does nothing."""
+        if self.stand_ins:
             self.w.console(command)
 
     def do(self, text, keys=""):
@@ -365,7 +369,7 @@ class Stage:
     def cue(self, text, seconds=3):
         """A shot in which the server does something: start recording, then Enter, then it happens."""
         self._step("cue", text, "", "       [Enter or End starts the countdown] ", f"SHOT (it happens {seconds} s after Enter)")
-        if not self.check:
+        if not self.stand_ins:
             time.sleep(seconds)
 
     def stop(self):

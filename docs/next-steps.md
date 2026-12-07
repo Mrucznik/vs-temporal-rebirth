@@ -1,14 +1,15 @@
 # State and next steps
 
-As of 2026-12-06, `main` has 1.0.0-dev.1. Released: 0.6.1. The next release is 1.0.
+As of 2026-12-07, `main` has 1.0.0-dev.1. Released: 0.6.1. The next release is 1.0.
 
 ## Done
 
-- **Web configurator** (`docs/configurator`) in en, pl, de, ru, picked with flags. Not published. Polish texts are in `schema.js`,
+- **Web configurator** (`docs/configurator`) in en, pl, de, ru, picked with flags. Live on GitHub Pages
+  (https://mrucznik.github.io/vs-temporal-rebirth/configurator/). Polish texts are in `schema.js`,
   the other languages in `i18n/`. After changing a text run `node test/configurator/i18n.mjs --write`: it names what is missing
   and regenerates `i18n/comments.json`, the comments the mod writes into its config file (in the server's language).
 - **0.7.0 mechanics** (`0.7.0-dev.1`): config with migration, presets, commands, privileges, forms (Ghost, Spectator, Zombie,
-  Player, Ban), places, time, return, rituals, lives limit, custom messages (en, pl).
+  Player, Ban; Zombie and Player are Drifter and Exile since 2026-12-07), places, time, return, rituals, lives limit, custom messages (en, pl).
 - **0.8.0** (`0.8.0-dev.1`): zones, `Lives.Count` Downs and DownsFinalDeath, timer, wisp.
 - **0.9.0** (`0.9.0-dev.1`): protection after rising, leash on the client, echo.
 - **0.10.0** (`0.10.0-dev.1`): rituals you can see. The gear's held help says "Perform the ritual (N waiting)" or why not (too
@@ -74,6 +75,26 @@ As of 2026-12-06, `main` has 1.0.0-dev.1. Released: 0.6.1. The next release is 1
   - Preset `Drifter` replaces `Undead` (never released, so no migration).
   - Scenarios in `test/scenarios/drifter.py` (the stability one turns it on in the world and restarts); scenes Z1 (look,
     crawl) and Z2 (throw) for a client.
+- **Renames for 1.0 (2026-12-07, `b3f49e3`)**: forms Zombie → Drifter, Player → Exile (`Drifter.*`, `Exile.*`,
+  `Messages.Drifter/Exile`, lang keys); preset Exile → Afterlife (a place the admin builds for the dead). The 0.6.1 migration
+  is not affected. Below, older entries may still say zombie for the drifter form.
+- **`Ritual.ByHand` (2026-12-07)**: the bare-hand revival at a rift is its own setting (on by default, off in DontStarve, whose
+  ritual is a gear next to the ghost). Drifters and exiles coming back in survival no longer pass through spectator. The
+  drifter's client gets its temporal stability back at once (no red fog after a rift).
+- **Configurator stats (2026-12-07)**: a Cloudflare Worker with D1 (`stats/`) counts presets and changed settings when a
+  configuration is taken away; free text as `*`, IP hashed with salt and day. **Not deployed**: `STATS_URL` in
+  `docs/configurator/index.html` is still the `REPLACE` placeholder, so the page sends nothing.
+- **Test sessions 2026-12-06 and 2026-12-07** (`docs/sessions/`): scenes T3, T4, T12–T16, F1, F2, G1 on a client. Everything
+  changed after 2026-11-25 and the drifter were seen; all reports fixed (see Next for the one left to check).
+- **Mod page and media (2026-12-06/07)**: Polish page rebuilt for 1.0 (the English `en.js` was dropped in `b3f49e3`; the page is
+  Polish only for now). Videos re-recorded with sound and captions (M1–M6, D1, D2, D4, W-scenes, new W19 altar, M4/M5 in a
+  graveyard). ModDB gallery cuts under 2 MB in `~/Videos/temporal-rebirth/moddb/` (`docs/site/gallery.py`). New ModDB text
+  (`docs/moddb-description.html`), release notes (`docs/release-1.0.md`), README for 1.0.
+- **Configurator import (2026-12-07)**: every setting through every way in (chat, console, file with and without comments,
+  link). Codes are packed (deflate) and split under 1000 characters (chat cuts at 1024, the console drops longer lines).
+- **Code pass (2026-12-07)**: patches applied one by one and naming other mods on the same methods; client state sent only on
+  change; two client hot spots fixed. Left as is: a `/rebirth target` choice survives a relog; zone walls sort their boxes
+  every frame.
 - **Review of 0.7.0**: 11 faults, each with a test and fixed.
 - **Structure and performance**: `Rebirth.cs` split up, Harmony patches reach the server side through
   `TemporalRebirthModSystem.Server`, how a player comes back is one saved object, less work per frame and tick (not measured).
@@ -84,7 +105,7 @@ As of 2026-12-06, `main` has 1.0.0-dev.1. Released: 0.6.1. The next release is 1
 
 ## Decided by the user
 
-- Lives out: form, place and time are independent. Presets: Ghost (the default), Rift, Drifter, Exile, Timeout, DontStarve, Hardcore.
+- Lives out: form, place and time are independent. Presets: Ghost (the default), Rift, Drifter, Afterlife, Timeout, DontStarve, Hardcore.
 - Ghost (was Classic): rituals next to the ghost, who rises where the ghost is. Rift (was Rescue): no time limit, rituals at
   rifts, revived next to the caster. A migrated 0.6.x file gets rituals at rifts next to the caster written out, as 0.6 did.
   Test worlds without a config get the same (`harness.World`, `steps.settings`), since most scenarios assume it.
@@ -115,7 +136,8 @@ As of 2026-12-06, `main` has 1.0.0-dev.1. Released: 0.6.1. The next release is 1
   close; looks akin to a rift (own shader, not a copy); glows where it is hit. The client stops the player at the edge; the
   server only checks now and then for being far outside. Zones (boxes) stop smoothly too and are drawn the same way, visible
   from close (about 50 blocks).
-- The next release is 1.0, with the drifter, before the second test session (2026-12-06).
+- The next release is 1.0, with the drifter.
+- No YouTube trailer (2026-12-07): ModDB gets the gallery cuts and the page's videos.
 - Preset Drifter (2026-12-06): one life is the world's setting (`playerlives`), not the preset's. After it: a zombie that
   looks like a drifter for half an hour (`0.5h`), no items, building, blocks, creatures or pickup; hits bare-handed and throws
   stones (1 damage, every 3 s, not configurable); temporal stability shown at zero without harm or drifters drawn closer;
@@ -126,71 +148,20 @@ As of 2026-12-06, `main` has 1.0.0-dev.1. Released: 0.6.1. The next release is 1
 
 ## Next
 
-Done on 2026-12-06: the drifter is on `main`; the configurator is live on GitHub Pages
-(https://mrucznik.github.io/vs-temporal-rebirth/configurator/, linked from README and wiki); the wiki has no GIFs any more;
-ModDB gallery cuts under 2 MB (M1, M2-ghost, M2-exile, M2-ban, M3, M4, M5) are in `~/Videos/temporal-rebirth/moddb/`
-(made from the recordings, not in the repo; M3 only 360 px wide).
+Before the 1.0 release:
 
-1. A second test session on a client (plan as an artifact, agreed with the user): what changed on 2026-11-25 (T12 rituals
-   with aiming, motes and the end sound; the barrier at the top, in a cave, near the edge and under the player; zone walls;
-   T13 zombie swing; T14 Downed; T15 Don't Starve) and the drifter (see "Not verified"); then one with two real players.
-2. Fixes from those sessions. Session 2026-12-06 (`docs/sessions/2026-12-06/notes.md`) fixed: barrier bolts on the
-   wall's own grid (no sliding, no stretching over another wall), no time leap, thin rust strands instead of black
-   smears, contour lines faded at grazing angles; a gear offered only looking at the rift (test rifts survive the game's
-   cap); the revived body turns to the caster; a zombie swings once per 0.7 s; drifter stones in the inventory thrown
-   the game's way (`DrifterStones`, the empty-hand throw is gone); drifter eyes at 1.3 (lower crawling); a downed
-   drifter crawls; lost health marked in rust on a full-length bar; scenes level the ground. Not mod bugs: T12.7 (a
-   pick, not a close), wolves (test worlds have creatureHostility off), T15.3 (Funia stood in the rift).
-   Next session: only `play.py --session F1 F2 F3 F4 F5`, one scene per group of changes.
-3. Media (plan as an artifact, agreed with the user). M2-zombie (the Drifter preset's video on the site) and W8 still show
-   the tinted zombie; M6 (DontStarve: a ghost back alone at a rift) needs an open spot; re-record what changed (barrier,
-   rituals); then new ModDB gallery cuts. ModDB takes a YouTube trailer and YouTube embeds in the description; gallery
-   images at most 2 MB each (12).
-4. Done 2026-12-06: the mod's page in English (`docs/site/i18n/en.js`, the default for browsers not in Polish; preset tags
-   and texts come from the configurator's translations), the Polish page brought up to 1.0 (aiming, chooser, the gear's
-   hint, 7 presets, the drifter), new ModDB text (`docs/moddb-description.html`), GitHub release notes
-   (`docs/release-1.0.md`), README for 1.0. A scenario starts a server with the whole file 0.6.1 wrote (`old061`).
-   Recording scenes D1–D4 written in `shoot.py`, M2's drifter clip is now `M2-drifter`; not recorded yet.
-   Since then: the recording client draws no chat (except in clips about commands, `.recchat show`); scenes add short
-   timed captions (`c.caption`), laid over the page's videos per language and burnt into GIFs in English. The game's
-   sound goes to a sink of its own (`auto.Sink`) and is recorded; music is off. So every video on the page is recorded
-   again, not only M and D: W4–W7, W9–W11, W14–W16 too. After each clip the log says its sound peak (NO SOUND = the
-   flatpak did not take PULSE_SINK).
-   Recorded 2026-12-07 (night run): M1–M6, D1, D3, W1, W2, W4–W7, W9–W12, W14–W17, all in `~/Videos/temporal-rebirth/`.
-   D2 and D4 again at noon, after their scenes changed. Not recorded: W3A, W3B, W13, W18 (the page does not use them).
-   `shoot.py` closes the game's menu before each scene: a client starts with it open, and a scene run first (D2, D4)
-   recorded only the menu, while its keys went nowhere. A failed scene still writes its clip over the old one.
-   The night run had passed M1, M2 (ghost, drifter, exile), M2B, W2 and D3 with that menu over the whole clip: the report
-   only measured smoothness and size. Recorded again on 2026-12-07; `clip.py` now fails a clip that shows the menu.
-   D3 has no menu now but shows no drifters either (rust screen and arms only): not on the page until its scene is
-   redone (third person, drifters close).
-5. Done 2026-12-07: the page's videos (preset Drifter → D4, DontStarve → M6, the drifter form → D1 and D2; M2-zombie and
-   W8 are gone); `docs/site/media.py` writes `docs/media/captions.js`; sound stays in M1, W16, M6, D4, D2 (button on the
-   video). ModDB gallery: `docs/site/gallery.py` shrinks 11 clips under 2 MB into `~/Videos/temporal-rebirth/moddb/`
-   (some only 360–400 px wide at 8 frames a second; a YouTube trailer would look better).
-5a. Before the release (asked for on 2026-12-07; sessions of 2026-12-06/07 are done, notes in `docs/sessions/`):
-   - Drifter blows on very quick clicks: a blow can still land without its swing. Held button and normal clicking are
-     fine (one swing per blow, `DrifterSwing`). Fixed in `b6e7aa2` and probably seen working; check again at the next
-     session.
-   - Review of every text players read: lang files (4 languages), messages, hints, the mod page, wiki, ModDB text,
-     release notes. Then a review of the configurator (texts, layout, what each setting says).
-   - The configurator imports right (done 2026-12-07): `every_setting_through_every_way_in` changes every setting and
-     sends it by commands in chat and in the console, by the file with and without comments, and reads the server's file,
-     the link and the commands back in the configurator. It found that game chat cuts a line at 1024 characters and the
-     server console drops longer lines without a word, so a code with a few custom messages could not be imported. Now
-     codes are packed (deflate) and a configuration too long for one command is split into a settings code and messages
-     codes, each under 1000 characters, in any order. Not seen yet: a long command pasted into a real client's chat.
-     Left: a review of the configurator by eye (texts, layout).
-   - Done 2026-12-07: a pass through the code. Patches are applied one by one and name other mods on the same methods;
-     state for clients is written only on change; corner cases are covered by bot scenarios. Fixed: the lost-health
-     patch looked its field up by reflection every 20 ms; the drifter eyes patch wrote an attribute every frame for every
-     player (both client only, not seen in the game yet). Left as is: a `/rebirth target` choice survives a relog; zone
-     walls sort their boxes every frame.
-   - Done 2026-12-07: `play.py --from` runs the stand-ins of the steps it skips, as a check does (`Stage.stand_ins`).
-     Not tried in a session yet.
-   - Done 2026-12-07: the revived player's own view turns to the caster, seen in the game.
-6. Release 1.0 in place of 0.6.1 (GitHub, ModDB, mruserv). mruserv runs 0.6.1 with an old config: watch the migration
-   once on the real world.
+1. **Drifter blows on very quick clicks** (G1.6, session 2026-12-07): held button and normal clicking are fine; spamming
+   sometimes lands a blow without its swing. Fixed in `b6e7aa2`, not seen in the game yet. One scene next time.
+2. **Review of every text players read**: lang files (en, pl, de, ru), messages, hints, the mod page, wiki, ModDB text,
+   release notes. Then the configurator by eye (texts, layout, what each setting says).
+3. **Media left**: D3 shows no drifters (rust screen and arms only): redo the scene in third person with drifters close, until
+   then it stays off the page. W9 in a graveyard is written in `shoot.py` (uncommitted as of 2026-12-07): record it, then commit.
+   Not recorded and not used by the page: W3A, W3B, W13, W18.
+4. **A test with two real players**: not done yet as far as the notes say.
+5. **Release 1.0** in place of 0.6.1 (GitHub, ModDB, mruserv). mruserv runs 0.6.1 with an old config: watch the migration once
+   on the real world.
+
+Optional: deploy the stats Worker and set `STATS_URL`; an English mod page again.
 
 ## Ideas (not decided)
 
@@ -208,21 +179,18 @@ ModDB gallery cuts under 2 MB (M1, M2-ghost, M2-exile, M2-ban, M3, M4, M5) are i
 
 ## Not verified
 
-Seen on a client in the session of 2026-11-25 (and working): the gear's hint and its refresh, the hold's sound and bar, the
-chooser, the cooldown, the hint at and away from a rift; wisp and echo by day, night, dusk, fog, from 30 and 60 blocks,
-through glass, leaves, water and from under it; the barrier from inside and when hit, on a slope; a zone of claims holding the
-player; the timer with chat, dialogs, block names and interface scales; zombie item limits with real input; the death screen
-with Downed (respawn at 0 lives with downs); three ghosts at 30-35 frames a second on the laptop.
+Seen on a client in the sessions of 2026-11-25, 2026-12-06 and 2026-12-07: rituals (hint, aiming, chooser, cooldown, motes,
+end sound, turning to the caster), wisp and echo in many lights and through blocks, the barrier and zone walls, the timer,
+zombie item limits with real input, Downed with the timer, the Don't Starve rift bargains and lost health on the bar, the
+drifter (eyes and crawl, swing, stones, drifters ignoring it).
 
 Not yet seen on a client:
-- The drifter (seen in scene Z1 only: a bot from the front and side, the camera walking and crawling in third person): coming
-  back to the seraph after a revival, items in hand (attachment points may hold them crooked), the throw's arm and stone,
-  stability at zero on screen (scene worlds have temporal stability off), the camera 1.7 high over a body about 1.35 high,
-  a drifter look for other mods' clothes or armour (dropped).
-- Everything changed after the session (see Done): the new barrier and zone walls, aiming at ghosts, motes, the end sound,
-  turning to the caster, the gear's description, the zombie swing, the timer texts, the new death screen texts, the new echo.
-- A zombie in lava; a zombie in armour or with a torch; relogs (bots cover them on the server); creatures and zombies.
-- Loading of privileges after a restart (saving is verified). Client chat length for long `/rebirth import` codes.
+- Drifter blows on very quick clicks after `b6e7aa2`.
+- A drifter with other mods' clothes or armour; a drifter or exile in lava, in armour, with a torch; relogs (bots cover them on
+  the server).
+- Loading of privileges after a restart (saving is verified). A long `/rebirth import` code pasted into a real client's chat.
+- `play.py --from` in a real session.
+- Two real players at once.
 
 ## Level 3 tests and GIFs
 

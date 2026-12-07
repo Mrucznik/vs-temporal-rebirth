@@ -830,9 +830,9 @@ def w9(c):
     away(c, "Finn")
     graveyard(c, 0, 0, 9)
     s.lose(c.cam, "Survival")
-    # A death within a minute of rising by the body takes the place for deadly (Rebirth.QuickDeathSeconds) and sends
-    # the exile to the spawn point; this clip is about the ordinary death after that.
-    time.sleep(63)
+    # A death within 15 s of rising by the body takes the place for deadly (Rebirth.QuickDeathSeconds) and sends the
+    # exile to the spawn point; this clip is about the ordinary death after that. The wait is not filmed.
+    time.sleep(17)
     close_dialogs(d)
     aim(s, d, LEVEL)
     # The graveyard's brown ground fools the intro check (see Ctx.recording).

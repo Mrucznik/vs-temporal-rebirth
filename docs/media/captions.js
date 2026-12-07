@@ -316,7 +316,7 @@ window.TR_CAPTIONS = {
    "ru": "Смерть в изгнании не отнимает жизнь"
   },
   {
-   "at": 6.81,
+   "at": 6.67,
    "for": 3.5,
    "en": "Back on the spot, the time runs on",
    "pl": "Wstajesz na miejscu, czas biegnie dalej",
@@ -503,7 +503,7 @@ window.TR_VERSION = {
  "W5": "a9342b36",
  "W6": "1ed5ef6e",
  "W7": "63ad468c",
- "W9": "127febbe",
+ "W9": "b0024062",
  "W10": "173dce20",
  "W11": "bf5addfc",
  "W12": "33cb23ae",

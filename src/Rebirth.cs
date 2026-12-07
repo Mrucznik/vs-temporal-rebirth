@@ -18,7 +18,7 @@ internal class Rebirth(ICoreServerAPI api, RebirthConfig config, Afterlife after
     private const int SettleDelayMs = 1500;
 
     /// <summary>Dying again this soon after being let loose moves a player from where they died to their spawn point.</summary>
-    private const int QuickDeathSeconds = 60;
+    private const int QuickDeathSeconds = 15;
 
     /// <summary>How long nobody can hurt a walking player who was just let loose.</summary>
     private const int ProtectedSeconds = 5;

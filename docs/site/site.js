@@ -261,7 +261,7 @@
 
   function install() {
     $("install").replaceChildren(...L.install.list.flatMap((i) => [el("dt", { textContent: i.name }), el("dd", { html: i.text })]));
-    Object.assign($("installWiki"), { href: WIKI + "Installation", textContent: L.install.more + " ↗" });
+    Object.assign($("installWiki"), { href: "configurator/index.html", textContent: L.install.more, target: "" });
   }
 
   function cmd(text) {

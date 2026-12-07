@@ -58,13 +58,13 @@ window.TR_CAPTIONS = {
  ],
  "M4": [
   {
-   "at": 1.8,
-   "for": 3,
-   "en": "Exile: play far from your base",
-   "pl": "Wygnanie: grasz daleko od bazy"
+   "at": 1.4,
+   "for": 3.5,
+   "en": "The exile plays on, in the afterlife",
+   "pl": "Wygnaniec gra dalej, ale w zaświatach"
   },
   {
-   "at": 4.82,
+   "at": 4.0,
    "for": 4,
    "en": "The barrier: no way out until the time is up",
    "pl": "Bariera: nie wyjdziesz przed czasem"
@@ -148,7 +148,7 @@ window.TR_CAPTIONS = {
    "pl": "Do wyrwy"
   },
   {
-   "at": 7.45,
+   "at": 7.37,
    "for": 3,
    "en": "Back in your own body",
    "pl": "Z powrotem we własnym ciele"
@@ -254,10 +254,10 @@ window.TR_CAPTIONS = {
  ],
  "W10": [
   {
-   "at": 9.95,
-   "for": 3,
-   "en": "The time is up",
-   "pl": "Czas minął"
+   "at": 1.6,
+   "for": 3.5,
+   "en": "Back in the game",
+   "pl": "Z powrotem w grze"
   }
  ],
  "W11": [
@@ -282,10 +282,16 @@ window.TR_CAPTIONS = {
  ],
  "W14": [
   {
-   "at": 5.56,
+   "at": 0.8,
    "for": 3,
-   "en": "The time is up",
-   "pl": "Czas minął"
+   "en": "The timer counts down",
+   "pl": "Licznik odlicza do powrotu"
+  },
+  {
+   "at": 13.73,
+   "for": 3.5,
+   "en": "Time is up: back in the game, somewhere else",
+   "pl": "Czas minął: gracz wraca, już gdzie indziej"
   }
  ],
  "W15": [
@@ -362,7 +368,7 @@ window.TR_CAPTIONS = {
    "pl": "Rytuał przy ołtarzu"
   },
   {
-   "at": 4.06,
+   "at": 4.04,
    "for": 3.5,
    "en": "Back from far away, beside the caster",
    "pl": "Wraca z daleka, obok przyjaciela"
@@ -376,13 +382,13 @@ window.TR_VERSION = {
  "M2-exile": "0951cfdf",
  "M2-ban": "61f53e40",
  "M3": "3193c93a",
- "M4": "f38c736a",
- "M5": "e79b71e0",
+ "M4": "fc1455a5",
+ "M5": "6414fe85",
  "M6": "68b96810",
  "D1": "7b605313",
  "D2": "f192a1e9",
  "D3": "b00739a4",
- "D4": "0be45341",
+ "D4": "64acdb65",
  "W1": "68df9b19",
  "W2": "a91d31e7",
  "W4": "1d128e64",
@@ -390,12 +396,12 @@ window.TR_VERSION = {
  "W6": "1ed5ef6e",
  "W7": "63ad468c",
  "W9": "fae8cd2b",
- "W10": "2288c00d",
+ "W10": "173dce20",
  "W11": "bf5addfc",
  "W12": "33cb23ae",
- "W14": "0fe6139d",
+ "W14": "a98f6e0e",
  "W15": "bf0ada65",
  "W16": "6589e969",
  "W17": "5a028136",
- "W19": "fa33b7a1"
+ "W19": "26868c25"
 };

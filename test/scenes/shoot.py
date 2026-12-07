@@ -163,11 +163,13 @@ class Ctx:
         self.cam.until(alive=True, timeout=20)
 
     @contextlib.contextmanager
-    def recording(self, name, folder, trim=(0.4, 0.5)):
+    def recording(self, name, folder, trim=(0.4, 0.5), intro=True):
         RAW.mkdir(parents=True, exist_ok=True)
         file = RAW / f"{name}-{time.strftime('%H%M%S')}.mkv"
-        # The intro dialog can pop up after a death or a respawn; never film it.
-        dismiss_intro(self.d, 1)
+        # The intro dialog can pop up after a death or a respawn; never film it. intro=False where brown ground fills the
+        # middle of the screen: intro_open takes it for the dialog, and the click meant for its button lands in the world.
+        if intro:
+            dismiss_intro(self.d, 1)
         self.d.close_menu()
         recorder = self.film(file)
         time.sleep(0.8)
@@ -368,23 +370,74 @@ def m3(c):
     d.key("2")
 
 
+def graveyard(c, cx, cz, r, keep=()):
+    """A graveyard as the afterlife: square, `r` blocks from its middle (cx, cz blocks from the camera, the world's axes)
+    to the graves' edge. Leaf litter, a gravel path, rows of graves (bony soil, a headstone of skulls in cobble), bones
+    lying about, a drystone wall round it and lit pillars at its corners. Nothing is put on the line the camera looks
+    along nor near `keep` (offsets of people), so runs and the view stay free."""
+    s, cam = c.s, c.cam.name
+    (fx, fz), _ = getattr(c, "last_vectors", None) or c.vectors()
+    box = lambda code, x1, y1, z1, x2=None, y2=None, z2=None: s.w.trt(
+        f"box {cam} game:{code} {x1} {y1} {z1} {x1 if x2 is None else x2} {y1 if y2 is None else y2} {z1 if z2 is None else z2}")
+
+    def free(x, z):
+        t = max(0.0, x * fx + z * fz)
+        if math.hypot(x - fx * t, z - fz * t) < 2:
+            return False
+        return all(math.hypot(x - a, z - b) >= 2 for a, b in keep)
+
+    w = r + 2
+    box("forestfloor-1", cx - w - 2, -1, cz - w - 2, cx + w + 2, -1, cz + w + 2)
+    box("gravel-granite", cx - w, -1, cz, cx + w, -1, cz)
+    for row in (-1, 1):
+        for gx in range(cx - r + 1, cx + r, 3):
+            z0 = cz + row * 2
+            spots = [(gx, z0), (gx, z0 + row), (gx, z0 + 2 * row)]
+            if all(free(x, z) for x, z in spots):
+                box("bonysoil", gx, -1, z0, gx, -1, z0 + row)
+                box("cobbleskull-granite", gx, 0, z0 + 2 * row)
+    for i, (x, z) in enumerate([(cx - r + 2, cz + 1), (cx + r - 3, cz - 1), (cx + 2, cz + r - 1), (cx - 3, cz - r + 1)]):
+        if free(x, z):
+            box("bonyremains-cowskull-up" if i % 2 == 0 else "bonyremains-ribcage", x, 0, z)
+    # The wall: n is -z, e is +x; the corners turn, the rest runs straight.
+    for x in range(cx - w, cx + w + 1):
+        for z, side in ((cz - w, "n"), (cz + w, "s")):
+            kind = "ew" if cx - w < x < cx + w else ("es" if (x, side) == (cx - w, "n") else "sw" if side == "n" else "ne" if x == cx - w else "nw")
+            box(f"drystonefence-granite-{kind}-free", x, 0, z)
+    box("drystonefence-granite-ns-free", cx - w, 0, cz - w + 1, cx - w, 0, cz + w - 1)
+    box("drystonefence-granite-ns-free", cx + w, 0, cz - w + 1, cx + w, 0, cz + w - 1)
+    for x in (cx - w - 1, cx + w + 1):
+        for z in (cz - w - 1, cz + w + 1):
+            box("cobbleskull-granite", x, 0, z, x, 1, z)
+            box("torch-basic-lit-up", x, 2, z)
+    s.weather("mediumhaze")
+
+
 @scene("M4", "modpage")
 def m4(c):
     s, d = c.s, c.d
-    c.base("Afterlife", clock="17:30", mow=28, **{"Place.At": "Body", "Place.Radius": 24, "Return.DieAtEnd": "false"})
+    c.base("Afterlife", clock="17:30", mow=28, people=(), **{"Place.At": "Body", "Place.Radius": 10, "Return.DieAtEnd": "false"})
+    c.vectors()
+    away(c, "Finn")
+    graveyard(c, 0, 0, 9)
     s.lose(c.cam, "Survival")
     time.sleep(2)
-    with c.recording("M4", "modpage"):
-        time.sleep(1)
-        c.caption("Exile: play far from your base", "Wygnanie: grasz daleko od bazy", 3)
-        d.x("keydown", "w")
-        try:
-            time.sleep(3)
-            c.caption("The barrier: no way out until the time is up", "Bariera: nie wyjdziesz przed czasem", 4)
-            time.sleep(3)
-        finally:
-            d.x("keyup", "w")
-        time.sleep(3)
+    close_dialogs(d)
+    # An empty slot again after the death: the arm stays raised otherwise.
+    d.key("2")
+    time.sleep(0.5)
+    aim(s, d, LEVEL)
+    # As in M5: from behind, the exile among the graves.
+    third_person(d)
+    with c.recording("M4", "modpage", intro=False):
+        time.sleep(0.6)
+        c.caption("The exile plays on, in the afterlife", "Wygnaniec gra dalej, ale w zaświatach", 3.5)
+        time.sleep(2.6)
+        c.caption("The barrier: no way out until the time is up", "Bariera: nie wyjdziesz przed czasem", 4)
+        run_to_edge(d, 3.4)
+        log(f"M4: after the run {c.cam.state()}")
+        time.sleep(2)
+    first_person(d)
     s.back(c.cam)
 
 
@@ -436,11 +489,13 @@ def m5(c):
     people = {}
 
     def setup_sphere():
-        funia = c.base("Afterlife", people=("Funia", "Mira"), clock="13:00", mow=24,
+        funia = c.base("Afterlife", people=("Funia", "Mira"), clock="17:30", mow=24,
                        **{"Place.At": "Fixed", "Place.Radius": 7, "Return.DieAtEnd": "false"})
         mira = s.bots["Mira"]
         people.update(funia=funia, mira=mira)
         point(s, funia, "start")
+        middle, cam0 = funia.state(), c.cam.state()
+        mx, mz = round(middle["x"] - cam0["x"]), round(middle["z"] - cam0["z"])
         for bot in (funia, mira, c.cam):
             s.lose(bot, "Survival")
         time.sleep(1.5)
@@ -451,6 +506,8 @@ def m5(c):
         s.beside(mira, c.cam, round(fx * 2 - sx * 2), 0, round(fz * 2 - sz * 2))
         s.w.trt(f"face Funia {c.cam.name}")
         s.w.trt(f"face Mira {c.cam.name}")
+        here = c.cam.state()
+        graveyard(c, mx, mz, 6, keep=[(round(b.state()["x"] - here["x"]), round(b.state()["z"] - here["z"])) for b in (funia, mira)])
         aim(s, d, LEVEL)
         third_person(d)
 
@@ -785,36 +842,59 @@ def w9(c):
     s.back(c.cam)
 
 
-def timer_scene(c, name, config, wait_until):
-    """Exile with a timer of 36 s (0.01 h), recorded from `wait_until` seconds before the end."""
+def wait_and_return(c):
+    """W14 then W10, one ghost: it waits at its place (barrier, the timer's last seconds), the time runs out and it comes
+    back far off, at a marked place of return before Funia, who then waves to it."""
     s, d = c.s, c.d
-    c.base("Afterlife", clock="17:30", mow=28, **{**EXILE24, "Time.Duration": "0.01h", **config})
-    s.lose(c.cam, "Survival")
-    while 0 <= c.cam.state()["seconds"] > wait_until:
-        time.sleep(0.5)
-    with c.recording(name, "wiki"):
-        end = time.monotonic() + 45
-        while time.monotonic() < end and c.cam.state()["form"] is not None:
-            time.sleep(0.5)
-        c.caption("The time is up", "Czas minął", 3)
-        time.sleep(1)
-        if not c.cam.state()["alive"]:
-            time.sleep(3)
-            d.shot(name + "-dead")
-            c.respawn()
+    funia = c.base(clock="15:30", dist=30, mow=36, **{"Place.At": "Body", "Place.Radius": 10, "Time.Duration": "0.01h",
+                                                      "Return.At": "Fixed"})
+    # The place of return a few steps before Funia, on the line the camera looks along: it keeps its yaw when moved, so
+    # it comes back facing her.
+    c.vectors()
+    c.place(s.bots["Finn"], 26)
+    point(s, s.bots["Finn"], "return")
+    away(c, "Finn")
+    s.w.trt(f"face Funia {c.cam.name}")
+    s.w.console(f"/rebirth setlives {c.cam.name} 1")
+    c.cam.until(lives=1)
+    c.cam.kill()
+    c.cam.until(mode="Spectator", alive=True, lives=0, timeout=20)
+    time.sleep(2.5)
+    dismiss_intro(d, 4)
+    aim(s, d, LEVEL)
+    while 0 <= c.cam.state()["seconds"] > 12:
+        time.sleep(0.3)
+    with c.recording("W14", "wiki"):
+        c.caption("The timer counts down", "Licznik odlicza do powrotu", 3)
+        c.cam.until(form=None, mode="Survival", alive=True, timeout=30)
+        s.w.trt(f"face Funia {c.cam.name}")
+        # From here the camera only watches: a spectator has no arm to swing into the picture.
+        s.w.console(f"/gamemode {c.cam.name} spectator")
+        time.sleep(0.6)
+        c.caption("Time is up: back in the game, somewhere else", "Czas minął: gracz wraca, już gdzie indziej", 3.5)
         time.sleep(4)
+    # Off camera: the view after the move is not the one before; find it again and turn to Funia.
+    fwd, right = c.vectors()
+    away(c, "Finn")
+    with Follow(s, d, funia, fwd, right, share=0.5):
+        time.sleep(3)
+    s.w.trt(f"face Funia {c.cam.name}")
+    aim(s, d, LEVEL)
+    with c.recording("W10", "wiki"):
+        time.sleep(0.8)
+        c.caption("Back in the game", "Z powrotem w grze", 3.5)
+        for _ in range(2):
+            s.w.trt("emote Funia wave")
+            time.sleep(2.2)
+        time.sleep(1)
     st = c.cam.state()
-    log(f"{name}: form {st['form']} lives {st['lives']} alive {st['alive']}")
-
-
-@scene("W10", "wiki")
-def w10(c):
-    timer_scene(c, "W10", {"Return.DieAtEnd": "true"}, 8)
+    log(f"W14/W10: form {st['form']} lives {st['lives']} alive {st['alive']}")
+    s.w.console(f"/gamemode {c.cam.name} survival")
 
 
 @scene("W14", "wiki")
 def w14(c):
-    timer_scene(c, "W14", {"Return.DieAtEnd": "false"}, 12)
+    wait_and_return(c)
 
 
 def chooser_row(row, rows):
@@ -1264,7 +1344,10 @@ def w19(c):
     s.beside(finn, c.cam, round(fx * 8 + sx * 0), 1, round(fz * 8 + sz * 0))
     time.sleep(1)
     point(s, finn, "ritual")
-    s.w.trt(f"face {finn.name} {c.cam.name}")
+    facing = s.w.trt(f"face {finn.name} {c.cam.name}")["yaw"]
+    # The ritual raises Funia two blocks before the caster, by his yaw as a real client's is meant; this bot's yaw (set
+    # by face, so his body looks at the camera) would put her right behind him. A quarter turn: she stands beside him.
+    s.w.trt(f"turn {finn.name} {round(math.degrees(facing)) + 90}")
     s.wear(finn, "game:gear-temporal")
     s.weather("clearsky")
     aim(s, d, LEVEL)

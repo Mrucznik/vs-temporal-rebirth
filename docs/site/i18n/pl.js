@@ -14,9 +14,9 @@
   const blocks = (n) => n + (n === 1 ? " bloku" : " bloków");
   // The place of an afterlife or a return, in the forms the sentences below need.
   const places = {
-    Body: { from: "miejsca śmierci", at: "w miejscu śmierci" },
-    Spawn: { from: "punktu odrodzenia", at: "w punkcie odrodzenia" },
-    Fixed: { from: "miejsca wyznaczonego przez admina", at: "w miejscu wyznaczonym przez admina" },
+    Body: { with: "z miejscem śmierci", at: "w miejscu śmierci" },
+    Spawn: { with: "z punktem odrodzenia", at: "w punkcie odrodzenia" },
+    Fixed: { with: "z miejscem wyznaczonym przez admina", at: "w miejscu wyznaczonym przez admina" },
   };
 
   (window.TR_SITE ??= {}).pl = {
@@ -44,9 +44,9 @@
       lead: "Mod to kilka wyborów. Każdy ustawiasz osobno albo bierzesz gotowy preset.",
       list: [
         { icon: "gear", name: "Życia", text: "Ile żyć gracz ma na start i ile daje mu każda zębatka temporalna." },
-        { icon: "i-Ghost", name: "Kim jest po ostatniej śmierci", text: "Duchem, dryfterem, wygnańcem albo obserwatorem. Na serwerze może też dostać bana na jakiś czas." },
+        { icon: "i-Ghost", name: "Kim jest po ostatniej śmierci", text: "Może być duchem, dryfterem, wygnańcem, obserwatorem lub zostać wyłączony z serwera na jakiś czas." },
         { icon: "i-Exile", name: "Gdzie czeka", text: "Przy miejscu śmierci, w punkcie odrodzenia albo w miejscu, które zbudujesz, np. na cmentarzu." },
-        { icon: "i-Timeout", name: "Jak długo", text: "Godzinę, do rana, kilka dni albo bez limitu." },
+        { icon: "i-Timeout", name: "Jak długo", text: "Godzinę, do rana, kilka dni albo bez limitu. Czas może płynąć także wtedy, gdy gracz jest offline, albo tylko wtedy, gdy gra." },
         { icon: "i-Rift", name: "Jak wraca", text: "Sam, gdy minie czas, dzięki rytuałowi przyjaciela albo przez wyrwę temporalną." },
       ],
       config: "Otwórz konfigurator",
@@ -71,7 +71,7 @@
           text: "Duch lata i się rozgląda, ale niczego nie dotknie. Daleko od miejsca śmierci nie odejdzie, bo zatrzyma go <b>bariera</b>.",
           more: "Zamiast ducha możesz wybrać inną formę. Wszystkie są niżej, w części <a href=\"#formy\">Formy</a>." },
         { short: "Czekanie", title: "Czekanie", video: "W14",
-          caption: "Ostatnie sekundy licznika.",
+          caption: "Ostatnie sekundy licznika. Gdy minie czas, gracz wraca w innym miejscu.",
           text: "Licznik na ekranie pokazuje, ile zostało do powrotu. Domyślnie gracz wraca następnego dnia rano.",
           more: "Czas płynie też wtedy, gdy gracz nie gra. Możesz to wyłączyć." },
         { short: "Rytuał", title: "Rytuał przyjaciela", video: "W16", alt: true,
@@ -79,7 +79,7 @@
           text: "Przyjaciel może sprowadzić go wcześniej. Staje przy duchu z zębatką temporalną w ręce i jej używa.",
           more: "Więcej w części <a href=\"#rytualy\">Rytuał</a>." },
         { short: "Powrót", title: "Powrót", video: "W10",
-          caption: "Licznik dochodzi do zera i gracz wraca.",
+          caption: "Gracz wrócił, a przyjaciółka macha mu na powitanie.",
           text: "Gracz wraca z jednym życiem i znowu może zbierać zębatki.",
           more: "Jako admin możesz przywrócić gracza wcześniej. Komendy są w " + wiki("Commands-and-Permissions", "wiki") + "." },
       ],
@@ -88,7 +88,7 @@
     presets: {
       title: "Presety",
       lead: "Nie musisz ustawiać wszystkiego po kolei. Weź preset i zmień w nim, co chcesz. Kliknij preset, żeby zobaczyć, co czeka gracza po ostatniej śmierci.",
-      rows: { form: "Forma", where: "Miejsce", time: "Czas", back: "Powrót", ritual: "Rytuał" },
+      rows: { form: "Forma", where: "Związanie", time: "Czas", back: "Powrót", ritual: "Rytuał" },
       configure: "Otwórz ten preset w konfiguratorze",
       // Presets that work well in single player get a ribbon.
       single: { ids: ["DontStarve"], label: "#single", title: "Dobry na grę jednoosobową" },
@@ -112,12 +112,12 @@
         Ban: "Ban. Nie wejdzie na serwer.",
       })[s.OutOfLives],
       where: (s) => {
-        if (s.OutOfLives === "Ban") return "Poza serwerem.";
-        if (s["Place.At"] === "Zone") return "W strefie z zajętych terenów.";
+        if (s.OutOfLives === "Ban") return "Brak, jest poza serwerem.";
+        if (s["Place.At"] === "Zone") return "Ze strefą z zajętych terenów. Nie wyjdzie poza nią.";
         const p = places[s["Place.At"]];
         return s["Place.Radius"] === 0
-          ? "Zaczyna " + p.at + " i może odejść dowolnie daleko."
-          : "W promieniu " + blocks(s["Place.Radius"]) + " od " + p.from + ".";
+          ? "Brak. Zaczyna " + p.at + " i może odejść dowolnie daleko."
+          : "Związany " + p.with + ". Nie odejdzie dalej niż na " + count(s["Place.Radius"], "blok", "bloki", "bloków", "bloku") + ".";
       },
       time: (d, s) => d.kind === "forever" ? (s && s["Ritual.SelfAtRift"] ? "Bez limitu. Czeka na pomoc albo sam szuka wyrwy." : "Bez limitu. Czeka, aż ktoś go wskrzesi.")
         : d.kind === "next" ? "Do " + d.time + " następnego dnia, według czasu serwera."
@@ -188,15 +188,14 @@
 
     install: {
       title: "Instalacja",
-      lead: "Wymaga Vintage Story 1.22.7.",
+      lead: "Wymaga Vintage Story 1.22.7. Trzy kroki:",
       list: [
-        { name: "Jednym kliknięciem", text: 'Na <a href="https://mods.vintagestory.at/show/mod/73648" target="_blank" rel="noopener">stronie moda w ModDB</a> kliknij <b>1-click install</b>: gra sama pobierze mod i doda go do folderu <b>Mods</b>.' },
-        { name: "Serwer", text: "Wgraj mod do folderu <b>Mods</b> na serwerze. Gracze nic nie instalują: gra przy wejściu sama pobiera mody serwera." },
-        { name: "Gra jednoosobowa", text: "Zainstaluj go jednym kliknięciem albo wgraj do swojego folderu <b>Mods</b>. Działa wszystko oprócz bana. Rytuał wymaga drugiego gracza, ale preset DontStarve pozwala wrócić samemu przez wyrwę." },
-        { name: "Limit żyć", text: "Mod działa tylko w świecie z ograniczoną liczbą żyć. Ustawisz ją przy tworzeniu świata albo komendą z " + wiki("Installation", "instrukcji instalacji") + "." },
-        { name: "Bez Temporal Lives", text: "Nie instaluj go razem z modem Temporal Lives. Oba zmieniają życia graczy i nie działają razem." },
+        { name: "1. Zainstaluj", text: 'Na <a href="https://mods.vintagestory.at/show/mod/73648" target="_blank" rel="noopener">stronie moda w ModDB</a> kliknij <b>1-click install</b> albo pobierz plik do folderu <b>Mods</b>. Na serwerze wystarczy wgrać go do folderu <b>Mods</b> serwera: gracze dostaną mod sami przy wejściu.' },
+        { name: "2. Włącz limit żyć", text: "Mod działa tylko w świecie z ograniczoną liczbą żyć. Ustaw ją przy tworzeniu świata albo wpisz <code>/worldconfig playerlives 3</code> i uruchom świat ponownie." },
+        { name: "3. Ustaw w konfiguratorze", text: 'Wybierz preset i zmień w nim, co chcesz. <a href="configurator/index.html">Konfigurator</a> da ci komendę do wklejenia w grze albo plik ustawień. Bez tego działa preset Ghost.' },
+        { name: "Warto wiedzieć", text: "W grze jednoosobowej działa wszystko oprócz bana, a wrócić samemu pozwala preset DontStarve. Nie instaluj moda razem z Temporal Lives: oba zmieniają życia graczy." },
       ],
-      more: "Instalacja krok po kroku w wiki",
+      more: "Otwórz konfigurator",
     },
 
     footer: {

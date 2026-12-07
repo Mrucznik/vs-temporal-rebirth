@@ -84,6 +84,7 @@ public sealed class HelperModSystem : ModSystem
         Add("move", a => Move(Player(a), (int)a[1], (int)a[2], (int)a[3]), parsers.Word("player"), parsers.Int("dx"), parsers.Int("dy"), parsers.Int("dz"));
         Add("near", a => MoveNear(Player(a), Find((string)a[1])), parsers.Word("player"), parsers.Word("other"));
         Add("farspawn", a => FarSpawn(Player(a), (int)a[1]), parsers.Word("player"), parsers.Int("distance"));
+        Add("emote", a => Emote(Player(a), (string)a[1]), parsers.Word("player"), parsers.Word("emote, e.g. wave"));
         Add("registry", _ => Registry());
         Add("hurt", a => Hurt(Player(a), (int)a[1]), parsers.Word("player"), parsers.Int("damage"));
         Add("age", a => Age((string)a[0], (int)a[1]), parsers.Word("player"), parsers.Int("hours"));
@@ -452,6 +453,8 @@ public sealed class HelperModSystem : ModSystem
         EntityPlayer e = p.Entity;
         float yaw = (float)Math.Atan2(-(other.Entity.Pos.X - e.Pos.X), -(other.Entity.Pos.Z - e.Pos.Z));
         e.ServerPos.Yaw = e.Pos.Yaw = e.BodyYaw = yaw;
+        // The head too, or a bot keeps looking aside with its body turned.
+        e.ServerPos.HeadYaw = e.Pos.HeadYaw = 0;
         e.ServerPos.Pitch = e.Pos.Pitch = 0;
         return new { yaw };
     }
@@ -656,6 +659,13 @@ public sealed class HelperModSystem : ModSystem
     private static object FarSpawn(IServerPlayer p, int distance)
     {
         p.SetSpawnPosition(new PlayerSpawnPos((int)p.Entity.Pos.X + distance, 160, (int)p.Entity.Pos.Z));
+        return new { ok = true };
+    }
+
+    /// <summary>Scenes: an emote played by a bot, as the game's /emote does it (VSEssentials: entity packet 197).</summary>
+    private object Emote(IServerPlayer p, string emote)
+    {
+        api.Network.BroadcastEntityPacket(p.Entity.EntityId, 197, SerializerUtil.Serialize(emote));
         return new { ok = true };
     }
 

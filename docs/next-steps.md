@@ -168,13 +168,15 @@ Before the 1.0 release:
 2. **Review of every text players read**: lang files (en, pl, de, ru), messages, hints, the mod page, wiki, ModDB text,
    release notes. Then the configurator by eye (texts, layout, what each setting says).
 3. **Media left**: D3 shows no drifters (rust screen and arms only): redo the scene in third person with drifters close, until
-   then it stays off the page. W9 in a graveyard is written in `shoot.py` (uncommitted as of 2026-12-07): record it, then commit.
+   then it stays off the page. W9 in a graveyard committed in `2838e52`: check it is recorded and on the page.
    Not recorded and not used by the page: W3A, W3B, W13, W18.
 4. **A test with two real players**: not done yet as far as the notes say.
-5. **Release 1.0** in place of 0.6.1 (GitHub, ModDB, mruserv). mruserv runs 0.6.1 with an old config: watch the migration once
+5. **Put the configurator stats on Cloudflare** (`stats/`): the Worker with D1 is written but not deployed, so the page
+   sends nothing. Steps in `stats/README.md` (login, D1 create + schema, `SALT` secret, deploy), then put the Worker URL
+   into `STATS_URL` in `docs/configurator/index.html` in place of `REPLACE`. Reading is SQL through wrangler; there is no
+   page to view the numbers yet.
+6. **Release 1.0** in place of 0.6.1 (GitHub, ModDB, mruserv). mruserv runs 0.6.1 with an old config: watch the migration once
    on the real world.
-
-Optional: deploy the stats Worker and set `STATS_URL`.
 
 ## Ideas (not decided)
 

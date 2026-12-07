@@ -86,8 +86,9 @@ As of 2026-12-07, `main` has 1.0.0-dev.1. Released: 0.6.1. The next release is 1
   `docs/configurator/index.html` is still the `REPLACE` placeholder, so the page sends nothing.
 - **Test sessions 2026-12-06 and 2026-12-07** (`docs/sessions/`): scenes T3, T4, T12–T16, F1, F2, G1 on a client. Everything
   changed after 2026-11-25 and the drifter were seen; all reports fixed (see Next for the one left to check).
-- **Mod page and media (2026-12-06/07)**: Polish page rebuilt for 1.0 (the English `en.js` was dropped in `b3f49e3`; the page is
-  Polish only for now). Videos re-recorded with sound and captions (M1–M6, D1, D2, D4, W-scenes, new W19 altar, M4/M5 in a
+- **Mod page and media (2026-12-06/07)**: Polish page rebuilt for 1.0; en, de and ru brought back as translations of it
+  (2026-12-07, `docs/site/i18n/`; video captions: en and pl from `shoot.py`, de and ru from `docs/site/captions-i18n.json`,
+  `docs/site/media.py --captions` rewrites `captions.js` without re-encoding). Videos re-recorded with sound and captions (M1–M6, D1, D2, D4, W-scenes, new W19 altar, M4/M5 in a
   graveyard). ModDB gallery cuts under 2 MB in `~/Videos/temporal-rebirth/moddb/` (`docs/site/gallery.py`). New ModDB text
   (`docs/moddb-description.html`), release notes (`docs/release-1.0.md`), README for 1.0.
 - **Configurator import (2026-12-07)**: every setting through every way in (chat, console, file with and without comments,
@@ -161,7 +162,7 @@ Before the 1.0 release:
 5. **Release 1.0** in place of 0.6.1 (GitHub, ModDB, mruserv). mruserv runs 0.6.1 with an old config: watch the migration once
    on the real world.
 
-Optional: deploy the stats Worker and set `STATS_URL`; an English mod page again.
+Optional: deploy the stats Worker and set `STATS_URL`.
 
 ## Ideas (not decided)
 

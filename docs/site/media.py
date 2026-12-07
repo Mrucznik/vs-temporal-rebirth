@@ -4,12 +4,16 @@
 Each clip becomes docs/media/<name>.mp4 (H.264, 960x540, no audio, faststart) and <name>.jpg (its poster).
 The recordings are the .mkv files of test/scenes, by default in ~/Videos/temporal-rebirth/{modpage,wiki}.
 Their captions (<name>.captions.json, written by shoot.py) go to docs/media/captions.js; the page puts them on the video
-in the reader's language.
+in the reader's language. shoot.py writes en and pl; de and ru come from captions-i18n.json, keyed by the English
+line (a missing one is named, and the page shows English for it).
+
+docs/site/media.py --captions only rewrites captions.js from the one there, after a change to captions-i18n.json.
 """
-import hashlib, json, subprocess, sys
+import hashlib, json, re, subprocess, sys
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "media"
+LANGS = json.loads((Path(__file__).resolve().parent / "captions-i18n.json").read_text(encoding="utf8"))
 # name: (start second, longest length in seconds or None, second of the poster)
 CLIPS = {
     "M1": (0, None, 9.5), "M2-drifter": (0, None, 1.5), "M2-exile": (0, None, 1.5),
@@ -35,6 +39,10 @@ def find(root, name):
 
 
 def main():
+    if sys.argv[1:] == ["--captions"]:
+        text = (OUT / "captions.js").read_text(encoding="utf8")
+        write_captions(json.loads(re.search(r"TR_CAPTIONS = (\{.*?\});\n", text, re.S).group(1)))
+        return
     root = Path(sys.argv[1] if len(sys.argv) > 1 else Path.home() / "Videos/temporal-rebirth")
     OUT.mkdir(exist_ok=True)
     captions = {}
@@ -56,7 +64,19 @@ def main():
     print("total", sum(p.stat().st_size for p in OUT.iterdir()) // 1024, "KB")
 
 
+def translate(captions):
+    """Adds de and ru to each caption from captions-i18n.json."""
+    for lines in captions.values():
+        for c in lines:
+            if (more := LANGS.get(c["en"])) is None:
+                print("no de/ru caption for:", c["en"])
+            else:
+                c.update(more)
+    return captions
+
+
 def write_captions(captions):
+    translate(captions)
     # TR_VERSION: a short hash of each clip, added to its address, so a browser holding an older clip fetches the new one
     # instead of playing it under the new captions.
     version = {n: hashlib.sha1((OUT / (n + ".mp4")).read_bytes()).hexdigest()[:8] for n in CLIPS}

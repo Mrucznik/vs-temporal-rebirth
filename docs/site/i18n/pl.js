@@ -31,8 +31,8 @@
     },
     hero: {
       kicker: "Mod do Vintage Story 1.22.7",
-      pitch: "Zębatki temporalne dają dodatkowe życia.<br>Po ostatnim gracz na jakiś czas wypada z gry, a potem <em>wraca</em>.",
-      lead: "Domyślnie zostaje duchem w miejscu śmierci i wraca następnego ranka. Przyjaciel może go sprowadzić wcześniej rytuałem z zębatką. Wszystko to da się zmienić: kim gracz jest po ostatniej śmierci, gdzie i jak długo czeka, jak wraca.",
+      pitch: "Śmierć nie musi być końcem.<br>Powstań z żywych lub <em>nawiedzaj śmiertelników</em>.",
+      lead: "Szeroko konfigurowalna modyfikacja zmieniająca to, co dzieje się po ostatniej śmierci, gdy grasz z limitem żyć. Wracasz jako duch, dryfter, trafiasz do zaświatów lub zostajesz wyłączony z serwera. Możesz powrócić z pomocą przyjaciela, który odprawi rytuał. To tylko jedne z wielu opcji!",
       download: "Pobierz z Mod DB", github: "Wydania na GitHubie", config: "Konfigurator", how: "Co możesz ustawić",
       video: "Przyjaciel widzi ognik, bierze zębatkę do ręki i widzi echo. Odprawia rytuał, a gracz wraca do gry.",
       facts: ["Serwer i gra jednoosobowa", "7 gotowych presetów", 'Obsługuje mod <a href="https://mods.vintagestory.at/downed" target="_blank" rel="noopener">Downed</a>'],
@@ -44,7 +44,7 @@
       lead: "Mod to kilka wyborów. Każdy ustawiasz osobno albo bierzesz gotowy preset.",
       list: [
         { icon: "gear", name: "Życia", text: "Ile żyć gracz ma na start i ile daje mu każda zębatka temporalna." },
-        { icon: "i-Ghost", name: "Kim jest po ostatniej śmierci", text: "Może być duchem, dryfterem, wygnańcem, obserwatorem lub zostać wyłączony z serwera na jakiś czas." },
+        { icon: "i-Ghost", name: "Kim jest po ostatniej śmierci", text: "Może być duchem, dryfterem, obserwatorem, trafić do zaświatów lub zostać wyłączony z serwera na jakiś czas." },
         { icon: "i-Exile", name: "Gdzie czeka", text: "Przy miejscu śmierci, w punkcie odrodzenia albo w miejscu, które zbudujesz, np. na cmentarzu." },
         { icon: "i-Timeout", name: "Jak długo", text: "Godzinę, do rana, kilka dni albo bez limitu. Czas może płynąć także wtedy, gdy gracz jest offline, albo tylko wtedy, gdy gra." },
         { icon: "i-Rift", name: "Jak wraca", text: "Sam, gdy minie czas, dzięki rytuałowi przyjaciela albo przez wyrwę temporalną." },

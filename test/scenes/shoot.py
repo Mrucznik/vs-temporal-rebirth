@@ -896,21 +896,30 @@ def d1(c):
 
 @scene("D2", "modpage", trim=(0.0, 0.0))
 def d2(c):
-    """The drifter throws a stone at a living player: the arm, the hit, the stone gone a moment after it lands."""
+    """The drifter throws its stones at a living player the game's way: stones of the rock here in the hotbar, a hold of
+    the right button, the throw; landed stones vanish."""
     s, d = c.s, c.d
     c.base("Drifter", clock="17:30", dist=7)
     s.lose(c.cam, "Survival")
     s.age_revive()
+    end = time.monotonic() + 15
+    while s.w.trt(f"stones {c.cam.name}")["held"] < 3 and time.monotonic() < end:
+        time.sleep(0.5)
+    # The stones go to the first free hotbar slot; the camera's hotbar is empty.
+    d.key("1")
+    time.sleep(0.8)
     aim(s, d, LEVEL)
     third_person(d)
     try:
         with c.recording("D2", "modpage", (0, 0)):
             time.sleep(0.8)
-            c.caption("Empty hand, right button: a stone", "Pusta ręka, prawy przycisk: kamień", 3.5)
-            d.x("keydown", "Scroll_Lock")
-            time.sleep(1.2)
-            d.x("keyup", "Scroll_Lock")
-            time.sleep(3.5)
+            c.caption("Its own stones, thrown like any stone", "Własne kamienie, rzucane jak każdy kamień", 3.5)
+            for _ in range(2):
+                d.x("keydown", "Scroll_Lock")
+                time.sleep(0.9)
+                d.x("keyup", "Scroll_Lock")
+                time.sleep(1.4)
+            time.sleep(1.5)
     finally:
         first_person(d)
     s.back(c.cam)
@@ -962,12 +971,13 @@ def d4(c):
         with c.recording("D4", "modpage"):
             time.sleep(1)
             c.caption("Into a rift", "Do wyrwy", 2)
+            # About 4 blocks at a walk: stop inside the rift (it takes a ghost or a drifter within 2.5 of its middle).
             d.x("keydown", "w")
             try:
-                time.sleep(1.6)
+                time.sleep(0.95)
             finally:
                 d.x("keyup", "w")
-            c.cam.until(form=None, mode="Survival", alive=True, timeout=20)
+            c.cam.until(form=None, mode="Survival", alive=True, timeout=25)
             c.caption("Back in your own body", "Z powrotem we własnym ciele", 2.5)
             time.sleep(2.5)
     finally:

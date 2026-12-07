@@ -206,6 +206,15 @@
     return toBase64Url(JSON.stringify({ v: schema.version, p: presetId, s: set }));
   }
 
+  /**
+   * What the usage stats get when someone takes a configuration away (file, link or command): the preset, what differs
+   * from it, and how they took it. Free text (messages, group names) goes as "*": it may name a server or a person.
+   */
+  function statsPayload(presetId, state, lang, action) {
+    const set = Object.fromEntries(changedKeys(presetId, state).map((k) => [k, byKey[k].type === "text" ? "*" : state[k]]));
+    return { v: schema.version, p: presetId, near: nearestPreset(state), lang, a: action, s: set };
+  }
+
   const isMessage = (f) => f.section === "messages";
   const bytesToBase64Url = (bytes) => {
     let bin = "";
@@ -471,6 +480,6 @@
     rightsCommands,
     claimCommands,
     schema, fields, byKey, presetById, defaults, applyPreset, presetValue, parseDuration, formatDuration, validate, validateCustom,
-    isVisible, isKept, isFileOnly, nearestPreset, changedKeys, encode, commands, importAny, importText, toFile, neededPoints, needsMod, ritualWorks, warnings,
+    isVisible, isKept, isFileOnly, nearestPreset, changedKeys, encode, statsPayload, commands, importAny, importText, toFile, neededPoints, needsMod, ritualWorks, warnings,
   };
 })(typeof window !== "undefined" ? window : globalThis);

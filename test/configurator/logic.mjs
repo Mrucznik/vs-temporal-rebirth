@@ -284,3 +284,17 @@ for (const [d, ok] of [
 ])
   assert.equal(!!T.parseDuration(d), !!ok, d);
 console.log("LOGIC OK");
+
+// Usage stats: what differs from the preset, free text hidden.
+{
+  const s = T.applyPreset("Ghost");
+  const text = T.fields.find((f) => f.type === "text" && s[f.key] === T.presetValue("Ghost", f.key));
+  const num = T.fields.find((f) => f.type === "int" && f.special);
+  s[text.key] = "Serwer Kowalskiego";
+  s[num.key] = num.special.start;
+  const p = T.statsPayload("Ghost", s, "pl", "file");
+  eq([p.p, p.lang, p.a, p.v], ["Ghost", "pl", "file", T.schema.version]);
+  eq(p.s[text.key], "*");
+  if (num.special.start !== T.presetValue("Ghost", num.key)) eq(p.s[num.key], num.special.start);
+  eq(Object.keys(T.statsPayload("Ghost", T.applyPreset("Ghost"), "en", "link").s), []);
+}

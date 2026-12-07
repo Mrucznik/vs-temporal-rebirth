@@ -1,0 +1,8 @@
+name = "tr-stats"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tr-stats"
+database_id = "REPLACE_AFTER_d1_create"

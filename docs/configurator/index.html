@@ -610,9 +610,17 @@ function choosePreset(id) {
   refresh();
 }
 
-const cmd = (text) => el("div", { class: "cmd" }, el("code", { textContent: text, tabIndex: 0 }), el("button", { type: "button", textContent: T.copy, onclick: (e) => copy(text, e.target.previousSibling) }));
+const cmd = (text, onCopy) => el("div", { class: "cmd" }, el("code", { textContent: text, tabIndex: 0 }), el("button", { type: "button", textContent: T.copy, onclick: (e) => { copy(text, e.target.previousSibling); onCopy?.(); } }));
 
-const line = (text, note) => el("div", { class: "line" }, cmd(text), el("p", { class: "hint", textContent: note }));
+// Anonymous usage stats: which configurations people take away. Only on the published page, never from a local copy.
+const STATS_URL = "https://tr-stats.REPLACE.workers.dev/v1/config";
+function report(action) {
+  if (location.hostname !== "mrucznik.github.io" || STATS_URL.includes("REPLACE")) return;
+  // text/plain keeps sendBeacon free of a CORS preflight.
+  try { navigator.sendBeacon(STATS_URL, new Blob([JSON.stringify(TR.statsPayload(preset, state, lang, action))], { type: "text/plain" })); } catch { /* stats never break the page */ }
+}
+
+const line = (text, note, onCopy) => el("div", { class: "line" }, cmd(text, onCopy), el("p", { class: "hint", textContent: note }));
 
 // Commands are packed asynchronously: only the newest request may fill the box.
 let commandsAsked = 0;
@@ -621,11 +629,11 @@ function importCommands() {
   const box = el("div", { class: "cmds importCmds" }), asked = ++commandsAsked;
   TR.commands(preset, state).then((list) => {
     if (asked !== commandsAsked) return;
-    if (list.length === 1) return box.replaceChildren(cmd(list[0].command));
+    if (list.length === 1) return box.replaceChildren(cmd(list[0].command, () => report("command")));
     const messages = list.filter((c) => c.part === "messages");
     box.replaceChildren(el("p", { class: "hint", textContent: T.s2parts(list.length) }),
       ...list.map((c) => line(c.command, c.part === "settings" ? T.partSettings
-        : T.partMessages(messages.indexOf(c) + 1, messages.length, c.keys.map((k) => k.slice("Messages.".length)).join(", ")))));
+        : T.partMessages(messages.indexOf(c) + 1, messages.length, c.keys.map((k) => k.slice("Messages.".length)).join(", ")), () => report("command"))));
   });
   return box;
 }
@@ -642,7 +650,7 @@ function buildSteps() {
     el("li", {}, el("div", {}, s2,
       el("div", { class: "row" },
         el("button", { type: "button", class: "btn primary", id: "download", textContent: T.download, onclick: download }),
-        el("button", { type: "button", class: "btn", id: "copyLink", textContent: T.copyLink, onclick: () => copy(location.href.split("#")[0] + "#c=" + code) })),
+        el("button", { type: "button", class: "btn", id: "copyLink", textContent: T.copyLink, onclick: () => { copy(location.href.split("#")[0] + "#c=" + code); report("link"); } })),
       el("div", { class: "or" }, el("p", { textContent: T.s2or }), importCommands(),
         TR.changedKeys(preset, state).some((k) => TR.isFileOnly(byKey[k])) ? el("p", { class: "hint", textContent: T.s2admin + (state["Admin.AllowEdit"] ? "" : " " + T.s2blocked) }) : ""))),
   ];
@@ -753,6 +761,7 @@ function download() {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   toast(T.downloaded);
+  report("file");
 }
 
 let toastTimer;

@@ -240,13 +240,13 @@ window.TR_CAPTIONS = {
  ],
  "W9": [
   {
-   "at": 2.37,
+   "at": 2.31,
    "for": 3.5,
    "en": "A death in exile costs no life",
    "pl": "Śmierć na wygnaniu nie zabiera życia"
   },
   {
-   "at": 6.91,
+   "at": 6.81,
    "for": 3.5,
    "en": "Back on the spot, the time runs on",
    "pl": "Wstajesz na miejscu, czas biegnie dalej"
@@ -395,7 +395,7 @@ window.TR_VERSION = {
  "W5": "a9342b36",
  "W6": "1ed5ef6e",
  "W7": "63ad468c",
- "W9": "fae8cd2b",
+ "W9": "127febbe",
  "W10": "173dce20",
  "W11": "bf5addfc",
  "W12": "33cb23ae",

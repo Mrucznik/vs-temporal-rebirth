@@ -825,12 +825,21 @@ EXILE24 = {"Place.At": "Body", "Place.Radius": 24, "Return.DieAtEnd": "false"}
 @scene("W9", "wiki")
 def w9(c):
     s, d = c.s, c.d
-    c.base("Afterlife", clock="17:30", mow=28, **EXILE24)
+    c.base("Afterlife", clock="17:30", mow=28, people=(), **EXILE24)
+    c.vectors()
+    away(c, "Finn")
+    graveyard(c, 0, 0, 9)
     s.lose(c.cam, "Survival")
-    time.sleep(2)
-    with c.recording("W9", "wiki"):
+    # A death within a minute of rising by the body takes the place for deadly (Rebirth.QuickDeathSeconds) and sends
+    # the exile to the spawn point; this clip is about the ordinary death after that.
+    time.sleep(63)
+    close_dialogs(d)
+    aim(s, d, LEVEL)
+    # The graveyard's brown ground fools the intro check (see Ctx.recording).
+    with c.recording("W9", "wiki", intro=False):
         time.sleep(1.5)
-        s.w.trt(f"hurt {c.cam.name} 500")
+        # Killed outright: a big hit throws the body, and the exile would get up wherever it landed.
+        c.cam.kill()
         c.cam.until(alive=False, timeout=10)
         c.caption("A death in exile costs no life", "Śmierć na wygnaniu nie zabiera życia", 3.5)
         time.sleep(4)
@@ -838,7 +847,7 @@ def w9(c):
         c.respawn()
         c.caption("Back on the spot, the time runs on", "Wstajesz na miejscu, czas biegnie dalej", 3.5)
         time.sleep(4)
-    log(f"W9: {c.cam.state()['form']} {c.cam.state()['seconds']}")
+    log(f"W9: {c.cam.state()['form']} {c.cam.state()['seconds']} at {c.cam.state()['leash']}")
     s.back(c.cam)
 
 

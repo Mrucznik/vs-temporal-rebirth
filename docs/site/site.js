@@ -143,7 +143,7 @@
     for (const n of document.querySelectorAll("[data-t]")) n.textContent = get(n.dataset.t);
     for (const n of document.querySelectorAll("[data-h]")) n.innerHTML = get(n.dataset.h);
     $("toc").setAttribute("aria-label", L.nav.menu);
-    const ids = { how: "jak-to-dziala", presets: "presety", forms: "formy", rituals: "rytualy", faq: "faq" };
+    const ids = { rules: "zasady", presets: "presety", how: "jak-to-dziala", forms: "formy", rituals: "rytualy", install: "instalacja" };
     $("toc").replaceChildren(...Object.entries(L.nav.sections).map(([k, label]) => el("a", { href: "#" + ids[k], textContent: label })));
     $("facts").replaceChildren(...L.hero.facts.map((f) => el("li", { textContent: f })));
     $("heroMedia").replaceChildren(clip("M1", L.hero.video, "hero-clip"));
@@ -189,6 +189,9 @@
     const said = (p) => window.TR_I18N?.[lang]?.schema?.presets?.[p.id] || [p.tag, p.text];
     const buttons = list.map((p) => el("button", { type: "button", id: "preset-" + p.id, class: "preset", "aria-controls": "presetView" },
       el("svg", { "aria-hidden": "true" }), el("b", { textContent: p.id }), el("span", { class: "tag", textContent: said(p)[0] })));
+    buttons.forEach((b, i) => {
+      if (P.single?.ids.includes(list[i].id)) b.append(el("span", { class: "ribbon", title: P.single.title, textContent: P.single.label }));
+    });
     buttons.forEach((b, i) => { b.querySelector("svg").outerHTML = `<svg aria-hidden="true" viewBox="0 0 130 130"><use href="#i-${list[i].icon}" width="130" height="130"/></svg>`; });
     const pick = (i) => {
       const p = list[i], s = window.TR.applyPreset(p.id), d = window.TR.parseDuration(s["Time.Duration"]);
@@ -224,14 +227,24 @@
     }));
   }
 
+  /** The choices the mod is made of, each with one sentence. */
+  function rules() {
+    $("rules").replaceChildren(...L.rules.list.map((r) => {
+      const view = r.icon === "gear" ? "-50 -50 100 100" : "0 0 130 130";
+      const size = r.icon === "gear" ? 'x="-50" y="-50" width="100" height="100"' : 'width="130" height="130"';
+      return el("li", { class: "rule" },
+        el("span", { class: "rule-icon", html: `<svg aria-hidden="true" viewBox="${view}"><use href="#${r.icon}" ${size}/></svg>` }),
+        el("b", { textContent: r.name }), el("p", { textContent: r.text }));
+    }));
+  }
+
   function rituals() {
     const R = L.rituals;
-    $("ritualSteps").replaceChildren(...R.steps.map((s) => el("li", { html: s })));
-    const first = R.places[0];
+    const first = R.places.find((p) => p.video);
     const fig = clip(first.video, first.name + ": " + first.text);
     $("ritualMedia").replaceChildren(fig);
-    $("places").replaceChildren(...R.places.map((p, i) => {
-      const b = el("button", { type: "button", class: "place", "aria-pressed": String(i === 0), disabled: !p.video },
+    $("places").replaceChildren(...R.places.map((p) => {
+      const b = el("button", { type: "button", class: "place", "aria-pressed": String(p === first), disabled: !p.video },
         el("b", { textContent: p.name }), el("span", { html: p.text }));
       if (p.video) b.addEventListener("click", () => {
         fig.set(p.video, p.name + ": " + p.text);
@@ -241,6 +254,12 @@
       if (p.video) b.append(el("span", { class: "watch", "aria-hidden": "true", textContent: "▶" }));
       return b;
     }));
+    Object.assign($("ritualWiki"), { href: WIKI + "Rituals", textContent: R.more + " ↗" });
+  }
+
+  function install() {
+    $("install").replaceChildren(...L.install.list.flatMap((i) => [el("dt", { textContent: i.name }), el("dd", { html: i.text })]));
+    Object.assign($("installWiki"), { href: WIKI + "Installation", textContent: L.install.more + " ↗" });
   }
 
   function cmd(text) {
@@ -250,12 +269,6 @@
       setTimeout(() => { b.textContent = "⧉"; }, 1400);
     });
     return el("span", { class: "cmd" }, el("code", { textContent: text }), b);
-  }
-
-  function faq() {
-    const item = (f) => el("details", { class: "qa" }, el("summary", { textContent: f.q }), el("p", { html: f.a }));
-    $("faqPlayers").replaceChildren(...L.faq.list.filter((f) => f.who === "players").map(item));
-    $("faqOwners").replaceChildren(...L.faq.list.filter((f) => f.who === "owners").map(item));
   }
 
   function footer() {
@@ -278,7 +291,7 @@
   function render(code) {
     lang = code;
     L = window.TR_SITE[lang];
-    texts(); journey(); presets(); forms(); rituals(); faq(); footer(); languages();
+    texts(); rules(); journey(); presets(); forms(); rituals(); install(); footer(); languages();
     document.dispatchEvent(new CustomEvent("tr:lang", { detail: L }));
   }
 

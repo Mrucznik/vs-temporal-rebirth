@@ -107,7 +107,7 @@ def timer_counts_down(w):
 
 
 def timer_after_a_restart(w):
-    settings(w, OutOfLives="Zombie", **{"Time.Duration": "2h", "Messages.Timer": "Jeszcze {time}"})
+    settings(w, OutOfLives="Drifter", **{"Time.Duration": "2h", "Messages.Timer": "Jeszcze {time}"})
     ala, = w.join("Tar")
     serve(w, ala)
     check(ala.state()["timerText"] == "Jeszcze {time}", "the admin's own text")

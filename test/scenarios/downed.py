@@ -200,7 +200,7 @@ def last_hit_cannot_be_dodged_by_relogging(w):
 @slow(30)
 def downed_while_out_of_lives(w):
     ala, = w.join("Dwo")
-    settings(w, OutOfLives="Zombie", **{"Lives.Count": "Downs"})
+    settings(w, OutOfLives="Drifter", **{"Lives.Count": "Downs"})
     w.console("/rebirth setlives Dwo 0")
     ala.until(lives=0)
     w.trt("hurt Dwo 500")

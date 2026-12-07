@@ -11,9 +11,9 @@ back at the spawn point the next day at 06:00, rituals at rifts next to the cast
 ## What is new since 0.6.1
 
 **What a player becomes after the last life** (`OutOfLives`)
-- Ghost (the default), drifter (a plain zombie look also exists), an exile who keeps playing, spectator, or a ban for a time.
+- Ghost (the default), drifter (a plain zombie look also exists), an exile who keeps playing in a place the admin set up (a graveyard, an underworld), spectator, or a ban for a time.
 - The drifter wears the game's drifter body, crawls when sneaking, throws stones (it gets its own, of the rock where it
-  died), sees temporal stability at zero without harm, and drifters leave it alone. Zombie and exile limits (items,
+  died), sees temporal stability at zero without harm, and drifters leave it alone. Drifter and exile limits (items,
   building, blocks, creatures, picking up, hitting) can each be switched.
 - Others see a ghost as a wisp; a player holding a temporal gear sees its echo, a silhouette with the name.
 
@@ -31,7 +31,7 @@ back at the spawn point the next day at 06:00, rituals at rifts next to the cast
 - Optional: a revival without a gear at a rift for health (`Ritual.HealthCost`), a gear offered to the rift to win it
   back, and ghosts coming back alone at a rift (`Ritual.SelfAtRift`). A cooldown per player.
 
-**Presets**: Ghost, Rift, Drifter, Exile, Timeout, DontStarve, Hardcore (`/rebirth preset <name>`).
+**Presets**: Ghost, Rift, Drifter, Afterlife, DontStarve, Timeout, Hardcore (`/rebirth preset <name>`).
 
 **Lives**: a cap on lives from gears; with the Downed mod, being downed can cost a life (`Lives.Count`).
 

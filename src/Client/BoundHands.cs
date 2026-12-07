@@ -26,7 +26,7 @@ internal class BoundHands(ICoreClientAPI api)
     {
         // Both the press (it starts the swing's animation) and the in-world action (the blow itself, also repeated while held).
         if (action is EnumEntityAction.InWorldLeftMouseDown or EnumEntityAction.LeftMouseDown && on && api.World.Player?.Entity is { } swinger
-            && swinger.WatchedAttributes.GetString(ClientState.Kind) == nameof(Form.Zombie))
+            && swinger.WatchedAttributes.GetString(ClientState.Kind) == nameof(Form.Drifter))
         {
             long at = api.World.ElapsedMilliseconds;
             // Held, the game tries a blow every 250 ms; a gate a little under the swing lets every 4th through, so the blows
@@ -56,7 +56,7 @@ internal class BoundHands(ICoreClientAPI api)
 
         bool noItems = self.WatchedAttributes.GetString(ClientState.NoItems) != null;
         bool noHit = self.WatchedAttributes.GetString(ClientState.NoHit) != null;
-        string who = self.WatchedAttributes.GetString(ClientState.Kind) == nameof(Form.Zombie) ? "zombie" : "exile";
+        string who = self.WatchedAttributes.GetString(ClientState.Kind) == nameof(Form.Drifter) ? "drifter" : "exile";
         string? message =
             noItems && player.InventoryManager.ActiveHotbarSlot is { Empty: false } held && !DrifterStones.IsOurs(held.Itemstack) ? (noHit ? who + "-noitems" : who + "-barehands")
             : noHit && player.CurrentEntitySelection != null ? who + "-nohit"

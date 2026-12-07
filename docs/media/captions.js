@@ -112,6 +112,14 @@ window.TR_CAPTIONS = {
    "pl": "Własne kamienie, rzucane jak każdy kamień"
   }
  ],
+ "D3": [
+  {
+   "at": 0.8,
+   "for": 4,
+   "en": "Drifters take her for one of their own",
+   "pl": "Dryftery biorą ją za swoją"
+  }
+ ],
  "D4": [
   {
    "at": 1.8,

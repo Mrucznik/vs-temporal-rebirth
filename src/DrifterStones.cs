@@ -8,7 +8,7 @@ using Vintagestory.GameContent;
 namespace TemporalRebirth;
 
 /// <summary>
-/// Zombies with <c>Zombie.CanThrow</c> get loose stones of the rock where they died and throw them as anyone throws a
+/// Zombies with <c>Drifter.CanThrow</c> get loose stones of the rock where they died and throw them as anyone throws a
 /// stone (hold the right button: the aim, the windup, the game's projectile). The stack is topped up one stone every few
 /// seconds, up to a handful; it is theirs only: thrown, it never stays on the ground, dropped it is gone, and it leaves
 /// the inventory once they are no zombie any more. Other items stay forbidden; these stones count as an empty hand.
@@ -57,7 +57,7 @@ internal class DrifterStones(ICoreServerAPI api, Afterlife afterlife)
                 continue;
             }
 
-            if (afterlife.Get(player.PlayerUID) is { Phase: Phase.Serving } lost && afterlife.Rules(lost) is { Form: Form.Zombie, ZombieCanThrow: true }
+            if (afterlife.Get(player.PlayerUID) is { Phase: Phase.Serving } lost && afterlife.Rules(lost) is { Form: Form.Drifter, DrifterCanThrow: true }
                 && player.Entity.Alive && player.WorldData.CurrentGameMode == EnumGameMode.Survival)
             {
                 TopUp(player, lost);

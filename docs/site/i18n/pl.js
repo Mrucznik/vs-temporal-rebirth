@@ -23,197 +23,179 @@
     name: "Polski",
     meta: {
       title: "Temporal Rebirth – mod do Vintage Story",
-      description: "Mod do Vintage Story. Zębatki temporalne dają dodatkowe życia, a po stracie ostatniego możesz wrócić do gry.",
+      description: "Mod do Vintage Story. Zębatki temporalne dają dodatkowe życia. Po ostatnim gracz na jakiś czas wypada z gry, a potem wraca. Formę, czas i sposób powrotu ustawiasz sam.",
     },
     nav: {
       skip: "Przejdź do treści", home: "Strona główna", config: "Konfigurator", wiki: "Wiki", menu: "Spis treści", language: "Język",
-      sections: { how: "Jak to działa", presets: "Presety", forms: "Formy", rituals: "Rytuały", faq: "Pytania" },
+      sections: { rules: "Co ustawiasz", presets: "Presety", how: "Krok po kroku", forms: "Formy", rituals: "Rytuał", install: "Instalacja" },
     },
     hero: {
       kicker: "Mod do Vintage Story 1.22.7",
-      pitch: "Zębatka temporalna to dodatkowe życie.<br>Po ostatniej śmierci możesz <em>wrócić</em>.",
-      lead: "W Vintage Story można ustawić limit żyć. Kto straci ostatnie życie, zwykle nie gra już w tym świecie. Z tym modem zębatki temporalne dają dodatkowe życia. Po ostatniej śmierci przez jakiś czas jesteś duchem, dryfterem albo wygnańcem, zależnie od serwera. Wracasz, gdy minie czas albo gdy przyjaciel odprawi rytuał.",
-      download: "Pobierz z Mod DB", github: "Wydania na GitHubie", config: "Konfigurator", how: "Jak to działa",
+      pitch: "Zębatki temporalne dają dodatkowe życia.<br>Po ostatnim gracz na jakiś czas wypada z gry, a potem <em>wraca</em>.",
+      lead: "Domyślnie zostaje duchem w miejscu śmierci i wraca następnego ranka. Przyjaciel może go sprowadzić wcześniej rytuałem z zębatką. Wszystko to da się zmienić: kim gracz jest po ostatniej śmierci, gdzie i jak długo czeka, jak wraca.",
+      download: "Pobierz z Mod DB", github: "Wydania na GitHubie", config: "Konfigurator", how: "Co możesz ustawić",
       video: "Przyjaciel widzi ognik, bierze zębatkę do ręki i widzi echo. Odprawia rytuał, a gracz wraca do gry.",
-      facts: ["7 gotowych presetów", "Obsługuje mod Downed"],
+      facts: ["Serwer i gra jednoosobowa", "7 gotowych presetów", "Obsługuje mod Downed"],
     },
     video: { enlarge: "Powiększ film", close: "Zamknij", play: "Odtwórz", soundOn: "Włącz dźwięk", soundOff: "Wyłącz dźwięk", unsupported: "Twoja przeglądarka nie odtworzy tego filmu." },
 
+    rules: {
+      title: "Co ustawiasz",
+      lead: "Mod to kilka wyborów. Każdy ustawiasz osobno albo bierzesz gotowy preset.",
+      list: [
+        { icon: "gear", name: "Życia", text: "Ile żyć gracz ma na start i ile daje mu każda zębatka temporalna." },
+        { icon: "i-Ghost", name: "Kim jest po ostatniej śmierci", text: "Duchem, dryfterem, wygnańcem albo obserwatorem. Na serwerze może też dostać bana na jakiś czas." },
+        { icon: "i-Exile", name: "Gdzie czeka", text: "Przy miejscu śmierci, w punkcie odrodzenia albo w miejscu, które zbudujesz, np. na cmentarzu." },
+        { icon: "i-Timeout", name: "Jak długo", text: "Godzinę, do rana, kilka dni albo bez limitu." },
+        { icon: "i-Rift", name: "Jak wraca", text: "Sam, gdy minie czas, dzięki rytuałowi przyjaciela albo przez wyrwę temporalną." },
+      ],
+      config: "Otwórz konfigurator",
+      configNote: "Konfigurator działa w przeglądarce. Daje gotowy plik ustawień albo komendę do wklejenia w grze.",
+    },
+
     how: {
-      title: "Jak to działa",
-      lead: "Kliknij krok, żeby zobaczyć film. Opis dotyczy domyślnych ustawień. Na twoim serwerze szczegóły mogą być inne.",
+      title: "Krok po kroku",
+      lead: "Co widzi gracz przy domyślnych ustawieniach. Kliknij krok, żeby zobaczyć film.",
       or: "albo",
       steps: [
         { short: "Życia z zębatek", title: "Zębatki dają życia", video: "M3",
           caption: "Gracz używa zębatki i dostaje życie. Ekran śmierci pokazuje, ile mu zostało.",
-          text: "Na start masz tyle żyć, ile ustawił serwer. Każda <b>zębatka temporalna</b> daje kolejne. Weź ją do ręki i przytrzymaj prawy przycisk myszy na bloku przez 3,5 sekundy. Zębatka znika, twój punkt odrodzenia przenosi się w to miejsce, a ty dostajesz życie.",
-          more: "Liczbę żyć pokazuje ekran śmierci i komenda <code>/rebirth lives</code>. Serwer ustala, ile żyć daje jedna zębatka. Może też ustawić limit żyć z zębatek." },
-        { short: "Ostatnia śmierć", title: "Tracisz ostatnie życie", video: "W4",
+          text: "Gracz zaczyna z kilkoma życiami. Każda <b>zębatka temporalna</b>, której użyje, daje następne.",
+          more: "Ile żyć na start i ile daje zębatka, ustalasz w konfiguratorze." },
+        { short: "Ostatnia śmierć", title: "Ostatnie życie", video: "W4",
           caption: "Ognik ducha oczami innego gracza.",
-          text: "Dopóki masz życia, odradzasz się jak zwykle. Po stracie ostatniego już się nie odradzasz, tylko domyślnie zostajesz <b>duchem</b>. Inni widzą w miejscu twojej śmierci unoszący się ognik.",
-          more: "Wszyscy na serwerze dostają wiadomość, że straciłeś ostatnie życie. Co się dzieje z ekwipunkiem, zależy od zwykłych zasad świata." },
-        { short: "Duch, dryfter…", title: "Zostajesz duchem", video: "W6",
+          text: "Dopóki gracz ma życia, odradza się jak zwykle. Po stracie ostatniego zostaje <b>duchem</b> w miejscu śmierci. Inni widzą tam unoszący się ognik.",
+          more: "Wszyscy dostają wiadomość, że stracił ostatnie życie. Ekwipunek zostaje na zwykłych zasadach świata." },
+        { short: "Duch", title: "Duch", video: "W6",
           caption: "Duch lata, nie przejdzie przez ścianę i zatrzymuje się na barierze.",
-          text: "Jako duch latasz i patrzysz, ale niczego nie dotkniesz i nie przejdziesz przez ścianę. Domyślnie możesz odejść najwyżej 24 bloki od miejsca śmierci. Dalej nie puści cię <b>bariera</b>. Z daleka prawie jej nie widać, a z bliska wygląda jak rdzawa ściana z obracającymi się zębatkami.",
-          more: "Serwer może zamiast ducha ustawić dryftera, wygnanie, obserwatora albo bana na jakiś czas. Opis wszystkich form jest niżej, w części <a href=\"#formy\">Formy</a>." },
-        { short: "Czekasz", title: "Czekasz, aż minie czas", video: "W14",
+          text: "Duch lata i się rozgląda, ale niczego nie dotknie. Daleko od miejsca śmierci nie odejdzie, bo zatrzyma go <b>bariera</b>.",
+          more: "Zamiast ducha możesz wybrać inną formę. Wszystkie są niżej, w części <a href=\"#formy\">Formy</a>." },
+        { short: "Czekanie", title: "Czekanie", video: "W14",
           caption: "Ostatnie sekundy licznika.",
-          text: "Licznik u góry ekranu pokazuje, ile zostało. Domyślnie wracasz następnego dnia o 06:00 czasu serwera. Liczy się czas rzeczywisty, więc płynie też wtedy, gdy nie grasz.",
-          more: "Jeśli w tym czasie znowu zginiesz, nic się nie zmienia. Nie tracisz życia, a czekanie nie skraca się ani nie wydłuża." },
-        { short: "Rytuał", title: "Przyjaciel odprawia rytuał", video: "W16", alt: true,
+          text: "Licznik na ekranie pokazuje, ile zostało do powrotu. Domyślnie gracz wraca następnego dnia rano.",
+          more: "Czas płynie też wtedy, gdy gracz nie gra. Możesz to wyłączyć." },
+        { short: "Rytuał", title: "Rytuał przyjaciela", video: "W16", alt: true,
           caption: "Rytuał obok ducha. Wraca ten, na którego patrzy przyjaciel.",
-          text: "Żywy przyjaciel może sprowadzić cię wcześniej. Staje obok twojego ducha, bierze zębatkę temporalną do ręki, patrzy na ciebie i przytrzymuje prawy przycisk myszy przez 3,5 sekundy. Zębatka znika, a ty wstajesz tam, gdzie jest twój duch.",
-          more: "Gdy przyjaciel trzyma zębatkę, zamiast ognika widzi twoje <b>echo</b>, czyli falującą sylwetkę z twoim nickiem. Dzięki temu wie, kogo wskrzesza. Więcej w części <a href=\"#rytualy\">Rytuały</a>." },
-        { short: "Powrót", title: "Wracasz do gry", video: "W10",
+          text: "Przyjaciel może sprowadzić go wcześniej. Staje przy duchu z zębatką temporalną w ręce i jej używa.",
+          more: "Więcej w części <a href=\"#rytualy\">Rytuał</a>." },
+        { short: "Powrót", title: "Powrót", video: "W10",
           caption: "Licznik dochodzi do zera i gracz wraca.",
-          text: "Wracasz z jednym życiem, domyślnie w swoim punkcie odrodzenia. Wszyscy na serwerze dostają wiadomość, że wróciłeś. Znowu możesz zbierać życia z zębatek.",
-          more: "Jeśli czas minął, gdy byłeś offline, wracasz zaraz po wejściu na serwer. Admin może przywrócić cię wcześniej komendą <code>/rebirth revive</code>." },
+          text: "Gracz wraca z jednym życiem i znowu może zbierać zębatki.",
+          more: "Jako admin możesz przywrócić gracza wcześniej. Komendy są w " + wiki("Commands-and-Permissions", "wiki") + "." },
       ],
     },
 
     presets: {
       title: "Presety",
-      lead: "Właściciel serwera wybiera jeden z gotowych presetów albo ustawia wszystko sam w konfiguratorze. Kliknij preset, żeby zobaczyć, co czeka gracza po ostatniej śmierci.",
+      lead: "Nie musisz ustawiać wszystkiego po kolei. Weź preset i zmień w nim, co chcesz. Kliknij preset, żeby zobaczyć, co czeka gracza po ostatniej śmierci.",
       rows: { form: "Forma", where: "Miejsce", time: "Czas", back: "Powrót", ritual: "Rytuał" },
       configure: "Otwórz ten preset w konfiguratorze",
-      videos: { Ghost: "W4", Rift: "W15", Drifter: "D4", Exile: "M2-exile", Timeout: "W11", DontStarve: "M6", Hardcore: "M2-ban" },
+      // Presets that work well in single player get a ribbon.
+      single: { ids: ["DontStarve"], label: "#single", title: "Dobry na grę jednoosobową" },
+      videos: { Ghost: "W4", Rift: "W15", Drifter: "D4", Afterlife: "M2-exile", Timeout: "W11", DontStarve: "M6", Hardcore: "M2-ban" },
       captions: {
         Ghost: "Gracz ginie, a w miejscu śmierci zostaje ognik.", Rift: "Przyjaciel odprawia rytuał przy wyrwie temporalnej.",
-        Drifter: "Dryfter wchodzi w wyrwę i wraca do własnego ciała, słabszy o 2 zdrowia.", Exile: "Na wygnaniu grasz normalnie, ale daleko od bazy i przez określony czas.",
+        Drifter: "Dryfter wchodzi w wyrwę i wraca do własnego ciała, słabszy o 2 zdrowia.", Afterlife: "Wygnaniec gra normalnie w wyznaczonym miejscu, dopóki nie minie czas.",
         Timeout: "Rytuał przy wyrwie zdejmuje bana.", DontStarve: "Duch zawisa w wyrwie i wraca sam, trochę słabszy.", Hardcore: "Po ostatniej śmierci serwer rozłącza gracza.",
       },
       // Sentences from the preset's values (schema.js). s = all settings after the preset.
       form: (s) => ({
         Ghost: {
-          Nobody: "Duch. Nikt cię nie widzi.",
+          Nobody: "Duch. Nikt go nie widzi.",
           Wisp: "Duch. Inni widzą ognik.",
-          WispAndEcho: "Duch. Inni widzą ognik, a gracz z zębatką w ręce widzi twoje echo.",
+          WispAndEcho: "Duch. Inni widzą ognik, a przyjaciel z zębatką w ręce widzi jego sylwetkę.",
         }[s["Ghost.Visible"]],
-        Spectator: "Obserwator. Przelatujesz przez ściany i nikt cię nie widzi.",
-        Zombie: (s["Zombie.Look"] === "Drifter" ? "Dryfter. " : "Zombie. ")
-          + (s["Zombie.CanUseItems"] ? "Możesz używać przedmiotów." : s["Zombie.CanThrow"] ? "Walczysz gołymi rękami i rzucasz kamieniami." : "Walczysz gołymi rękami i nie otworzysz skrzyni."),
-        Player: s["Exile.CanUseItems"] ? "Wygnaniec. Grasz normalnie." : "Wygnaniec. Masz związane ręce.",
-        Ban: "Ban. Nie wejdziesz na serwer.",
+        Spectator: "Obserwator. Przelatuje przez ściany i nikt go nie widzi.",
+        Drifter: (s["Drifter.Look"] === "Drifter" ? "Dryfter. " : "Zombie. ")
+          + (s["Drifter.CanUseItems"] ? "Może używać przedmiotów." : s["Drifter.CanThrow"] ? "Walczy gołymi rękami i rzuca kamieniami." : "Walczy gołymi rękami i nie otworzy skrzyni."),
+        Exile: s["Exile.CanUseItems"] ? "Wygnaniec. Gra normalnie." : "Wygnaniec. Ma związane ręce.",
+        Ban: "Ban. Nie wejdzie na serwer.",
       })[s.OutOfLives],
       where: (s) => {
         if (s.OutOfLives === "Ban") return "Poza serwerem.";
         if (s["Place.At"] === "Zone") return "W strefie z zajętych terenów.";
         const p = places[s["Place.At"]];
         return s["Place.Radius"] === 0
-          ? "Zaczynasz " + p.at + ". Możesz odejść dowolnie daleko."
+          ? "Zaczyna " + p.at + " i może odejść dowolnie daleko."
           : "W promieniu " + blocks(s["Place.Radius"]) + " od " + p.from + ".";
       },
-      time: (d, s) => d.kind === "forever" ? (s && s["Ritual.SelfAtRift"] ? "Bez limitu. Czekasz na pomoc albo sam szukasz wyrwy." : "Bez limitu. Czekasz, aż ktoś cię wskrzesi.")
+      time: (d, s) => d.kind === "forever" ? (s && s["Ritual.SelfAtRift"] ? "Bez limitu. Czeka na pomoc albo sam szuka wyrwy." : "Bez limitu. Czeka, aż ktoś go wskrzesi.")
         : d.kind === "next" ? "Do " + d.time + " następnego dnia, według czasu serwera."
         : (d.kind === "h" ? count(d.n, "godzina", "godziny", "godzin", "godziny") : count(d.n, "dzień", "dni", "dni", "dnia")) + " czasu rzeczywistego.",
       back: (s, forever) => {
         const lives = s["Return.Lives"] === -1 ? "z pełną pulą żyć" : s["Return.Lives"] === 1 ? "z jednym życiem" : "z " + s["Return.Lives"] + " życiami";
-        if (forever) return (s["Ritual.SelfAtRift"] ? "Przez rytuał, admina albo sam przy wyrwie." : "Tylko przez rytuał albo admina.") + " Wracasz " + lives + ".";
+        if (forever) return (s["Ritual.SelfAtRift"] ? "Przez rytuał albo sam przez wyrwę." : "Tylko przez rytuał albo admina.") + " Wraca " + lives + ".";
         const at = places[s["Return.At"]].at;
         return s["Return.DieAtEnd"]
-          ? "Gdy minie czas, giniesz, ale ta śmierć nie zabiera życia. Potem pojawiasz się " + at + " " + lives + "."
-          : "Gdy minie czas, pojawiasz się " + at + " " + lives + ".";
+          ? "Gdy minie czas, ginie bez utraty życia i pojawia się " + at + " " + lives + "."
+          : "Gdy minie czas, pojawia się " + at + " " + lives + ".";
       },
       ritual: (s) => {
         const w = s["Ritual.Where"];
-        if (w === "Disabled") return "Wyłączony. Nikt cię nie wskrzesi.";
-        const ban = s.OutOfLives === "Ban";
-        if (ban && (w === "NearPlayer" || !s["Ritual.CanLiftBan"])) return "Nie zdejmuje bana.";
+        if (w === "Disabled") return "Wyłączony.";
+        if (s.OutOfLives === "Ban" && (w === "NearPlayer" || !s["Ritual.CanLiftBan"])) return "Nie zdejmuje bana.";
         const where = {
-          Rift: "Działa przy aktywnej wyrwie temporalnej.",
-          NearPlayer: "Przyjaciel musi stanąć obok ciebie, a ty musisz być online.",
-          FixedPlace: "Działa w miejscu wyznaczonym przez admina.",
-          Anywhere: "Działa wszędzie, gdy przyjaciel wybierze cię komendą <code>/rebirth target</code>.",
+          Rift: "Przy wyrwie temporalnej.",
+          NearPlayer: "Przy duchu gracza.",
+          FixedPlace: "W miejscu, które wskażesz.",
+          Anywhere: "Wszędzie.",
         }[w];
-        const at = ban ? "Ban znika, a ty wracasz przy następnym wejściu na serwer." : {
-          Caster: "Pojawiasz się obok przyjaciela, który odprawił rytuał.",
-          InPlace: "Wstajesz tam, gdzie jesteś.",
-          Body: "Pojawiasz się w miejscu śmierci.",
-          Spawn: "Pojawiasz się w punkcie odrodzenia.",
-        }[s["Ritual.ReviveAt"]];
-        const cost = s["Ritual.HealthCost"];
-        const hand = cost > 0 ? " Przy wyrwie żywy może cię przywołać bez zębatki, ale tracisz wtedy na stałe " + cost + " kreski zdrowia; zębatka ofiarowana wyrwie je oddaje." : "";
-        const alone = s["Ritual.SelfAtRift"] ? (cost > 0 ? " Możesz też sam wlecieć w wyrwę i wrócić, płacąc tak samo." : " Możesz też sam wlecieć w wyrwę i wrócić.") : "";
-        return where + " " + at + hand + alone;
+        return s.OutOfLives === "Ban" ? where + " Zdejmuje bana." : where;
       },
     },
 
     forms: {
       title: "Formy",
-      lead: "Formę wybiera serwer. We wszystkich oprócz bana zostajesz w wyznaczonym obszarze, a kolejna śmierć nie zabiera życia.",
+      lead: "Forma to to, kim gracz jest po ostatniej śmierci. W każdej oprócz bana zostaje w wyznaczonym obszarze, a kolejna śmierć nie zabiera mu życia.",
       more: "Więcej w wiki",
       list: [
         { id: "Ghost", name: "Duch", tag: "domyślna", wiki: "Ghost",
-          text: ["Latasz i się rozglądasz, ale niczego nie dotkniesz i nie przejdziesz przez ścianę. Inni widzą <b>ognik</b>; przyjaciel z zębatką temporalną w ręce widzi twoje <b>echo</b>, sylwetkę z nickiem."],
+          text: ["Lata i się rozgląda, ale niczego nie dotknie i nie przejdzie przez ścianę. Inni widzą <b>ognik</b>. Przyjaciel z zębatką temporalną w ręce widzi <b>echo</b>, czyli sylwetkę z nickiem."],
           media: [{ v: "W5", label: "Oczami innych", caption: "Gracz bierze zębatkę do ręki i ognik zmienia się w echo." },
             { v: "W6", label: "Oczami ducha", caption: "Duch lata, nie przejdzie przez ścianę i zatrzymuje się na barierze." }] },
-        { id: "Zombie", name: "Dryfter", wiki: "Drifter",
-          text: ["Chodzisz po świecie w ciele dryftera, a dryftery biorą cię za swojego. Walczysz gołymi rękami i rzucasz kamieniami, ale nie użyjesz przedmiotów, niczego nie zbudujesz i nie otworzysz skrzyni."],
+        { id: "Drifter", name: "Dryfter", wiki: "Drifter",
+          text: ["Chodzi po świecie w ciele dryftera, a dryftery biorą go za swojego. Walczy gołymi rękami i rzuca kamieniami, ale nie użyje przedmiotów i nie otworzy skrzyni."],
           media: [{ v: "D1", caption: "Dryfter chodzi, a skradając się, czołga się." },
-            { v: "D2", label: "Kamienie", caption: "Rzuca własnymi kamieniami; znikają tam, gdzie spadną." }] },
+            { v: "D2", label: "Kamienie", caption: "Rzuca własnymi kamieniami; znikają tam, gdzie spadną." },
+            { v: "D3", label: "Wśród dryfterów", caption: "Funia jest dryfterem. Prawdziwe dryftery chodzą obok niej i jej nie atakują." }] },
         { id: "Exile", name: "Wygnaniec", wiki: "Exile",
-          text: ["Grasz normalnie, ale w miejscu wybranym przez admina, zwykle daleko od bazy, dopóki nie minie czas."],
+          text: ["Gra normalnie, ale nie wyjdzie ze swojego miejsca, dopóki nie minie czas. Takie miejsce możesz zbudować sam: cmentarz, piekło albo nawiedzoną część świata."],
           media: [{ v: "M4", caption: "Bariera na granicy wygnania i licznik u góry ekranu." },
-            { v: "W9", label: "Śmierć na wygnaniu", caption: "Po śmierci na wygnaniu wstajesz na miejscu, a licznik odlicza dalej." }] },
+            { v: "W9", label: "Śmierć na wygnaniu", caption: "Po śmierci na wygnaniu wstaje na miejscu, a licznik odlicza dalej." }] },
         { id: "Spectator", name: "Obserwator", wiki: "Spectator",
-          text: ["Jak duch, tylko przelatujesz przez ściany i nikt cię nie widzi."],
+          text: ["Jak duch, tylko przelatuje przez ściany i nikt go nie widzi."],
           media: [{ v: "W7", caption: "Obserwator przelatuje przez ściany." }] },
         { id: "Ban", name: "Ban", wiki: "Ban",
-          text: ["Serwer cię rozłącza i mówi, kiedy możesz wrócić. Na niektórych serwerach rytuał przyjaciela zdejmuje bana."],
+          text: ["Serwer go rozłącza i mówi, kiedy może wrócić. Rytuał przyjaciela może zdjąć bana. Tylko na serwerze."],
           media: [{ v: "M2-ban", caption: "Serwer rozłącza gracza i podaje czas powrotu." },
             { v: "W11", label: "Rytuał zdejmuje bana", caption: "Przyjaciel zdejmuje bana rytuałem przy wyrwie." }] },
       ],
     },
 
     rituals: {
-      title: "Jak sprowadzić przyjaciela",
-      lead: "Rytuałem możesz wskrzesić gracza, któremu skończyły się życia, zanim minie jego czas. Potrzebujesz jednej zębatki temporalnej i musisz żyć. Duch, dryfter ani wygnaniec rytuału nie odprawi.",
-      steps: [
-        "Weź zębatkę temporalną do ręki. Zamiast ognika zobaczysz echo z nickiem przyjaciela. Podpowiedź przy zębatce mówi, czy rytuał się uda i ile osób czeka.",
-        "Idź tam, gdzie na twoim serwerze działa rytuał. Domyślnie stajesz najwyżej 8 bloków od ducha przyjaciela i patrzysz na niego.",
-        "Przytrzymaj prawy przycisk myszy przez 3,5 sekundy. Słychać narastający dźwięk, a pod celownikiem wypełnia się pasek. Jeśli czeka kilka osób, a nie patrzysz na żadną z nich, wybierasz jedną z listy.",
-        "Zębatka znika, przyjaciel wraca do gry, a wszyscy dostają wiadomość.",
-      ],
-      fail: "Jeśli nic się nie dzieje, podpowiedź przy zębatce mówi dlaczego: jesteś za daleko, za wcześnie na kolejny rytuał albo nikt nie czeka. Gdy nikt nie czeka, zębatka działa jak zwykle i ustawia punkt odrodzenia.",
+      title: "Rytuał",
+      lead: "Żywy gracz może sprowadzić przyjaciela przed czasem. Bierze zębatkę temporalną do ręki, patrzy na ducha i przytrzymuje prawy przycisk myszy. Zębatka znika, a przyjaciel wraca do gry.",
       whereTitle: "Gdzie działa rytuał",
-      whereLead: "To ustawia serwer. Domyślnie trzeba stać najwyżej 8 bloków od wyrwy, gracza albo wyznaczonego miejsca.",
+      whereLead: "To wybierasz w ustawieniach. Kliknij, żeby zobaczyć film.",
       places: [
-        { id: "Rift", name: "Przy wyrwie", text: "Stań przy aktywnej wyrwie temporalnej.", video: "W15" },
-        { id: "NearPlayer", name: "Przy graczu", text: "Stań obok przyjaciela, który czeka na powrót. Musi być online. Tak jest domyślnie. Bana tak nie zdejmiesz.", video: "W16" },
-        { id: "FixedPlace", name: "W wyznaczonym miejscu", text: "Stań przy miejscu, które zaznaczył admin, na przykład przy ołtarzu w osadzie." },
-        { id: "Anywhere", name: "Wszędzie", text: "Wybierz gracza komendą <code>/rebirth target &lt;gracz&gt;</code> albo z listy, którą otwiera zębatka. Potem użyj zębatki, gdziekolwiek jesteś.", video: "W17" },
+        { id: "NearPlayer", name: "Przy duchu", text: "Przyjaciel staje obok ducha. Tak jest domyślnie.", video: "W16" },
+        { id: "Rift", name: "Przy wyrwie", text: "Przyjaciel idzie do aktywnej wyrwy temporalnej.", video: "W15" },
+        { id: "FixedPlace", name: "W wyznaczonym miejscu", text: "Na przykład przy ołtarzu w osadzie." },
+        { id: "Anywhere", name: "Wszędzie", text: "Przyjaciel wybiera gracza z listy i używa zębatki, gdziekolwiek jest.", video: "W17" },
       ],
-      appearTitle: "Gdzie pojawia się wskrzeszony gracz",
-      appear: "Domyślnie przyjaciel wstaje tam, gdzie jest jego duch, zwrócony w twoją stronę. Serwer może to zmienić. Wtedy przyjaciel pojawia się dwa bloki od ciebie, w miejscu śmierci albo w punkcie odrodzenia. Serwer może też ustawić przerwę, zanim tę samą osobę da się znowu wskrzesić.",
+      more: "Wszystko o rytuale w wiki",
     },
 
-    faq: {
-      title: "Częste pytania",
-      players: "Gracze", owners: "Właściciele serwerów",
+    install: {
+      title: "Instalacja",
+      lead: "Wymaga Vintage Story 1.22.7.",
       list: [
-        { who: "players", q: "Wylogowałem się jako duch. Czy czas stoi?",
-          a: "Domyślnie nie: liczy się czas rzeczywisty, nawet gdy serwer jest wyłączony. Jeśli czas minął, wracasz zaraz po wejściu na serwer. Serwer może ustawić, że liczy się tylko czas w grze." },
-        { who: "players", q: "Co się dzieje z ekwipunkiem po ostatniej śmierci?",
-          a: "Mod go nie rusza. Obowiązują zwykłe zasady świata. Tak samo jest przy śmierci na koniec wygnania." },
-        { who: "players", q: "Rytuał nie zadziałał.",
-          a: "Weź zębatkę do ręki i przeczytaj podpowiedź: mówi, czego brakuje. Sprawdź też, czy:<br>– żyjesz, nie jesteś powalony i masz życia,<br>– trzymasz przycisk pełne 3,5 sekundy,<br>– stoisz tam, gdzie na serwerze działa rytuał,<br>– ktoś czeka na powrót (<code>/rebirth ghosts</code>),<br>– minęła przerwa przed kolejnym rytuałem dla tej osoby." },
-        { who: "players", q: "Nie widzę ducha przyjaciela.",
-          a: "Domyślnie duch wygląda jak ognik. Echo z nickiem widzi tylko gracz z zębatką temporalną w ręce. Serwer może też ukryć duchy, a obserwatora nie widzi nikt." },
-        { who: "players", q: "Nie widzę licznika.",
-          a: "Licznika nie ma, gdy serwer go wyłączył, gdy czas nie ma limitu i przy banie. Przy banie czas powrotu podaje wiadomość, którą dostajesz przy rozłączeniu." },
-        { who: "players", q: "Czy powalenie z moda Downed zabiera życie?",
-          a: "Zależy od serwera. Domyślnie życie zabiera tylko śmierć. Serwer z modem Downed może liczyć każde powalenie jako utratę życia. Może też ustawić, że śmierć zabiera wtedy od razu wszystkie życia." },
-        { who: "owners", q: "Mod nic nie robi.",
-          a: "Prawie na pewno świat ma nieograniczoną liczbę żyć. Wpisz <code>/worldconfig playerlives 3</code> i zrestartuj serwer. Jeśli w logu jest „Lives, ghosts and rituals are DISABLED”, mod nie obsługuje jeszcze twojej wersji gry. Trzeba poczekać na aktualizację." },
-        { who: "owners", q: "Zmieniłem preset, a gracz dalej jest duchem.",
-          a: "Forma, miejsce, czas i powrót zapisują się w chwili śmierci. Nowe ustawienia dotyczą dopiero kolejnych śmierci. Żeby skończyć czyjąś karę, użyj <code>/rebirth revive &lt;gracz&gt;</code>." },
-        { who: "owners", q: "Czy rytuału da się użyć jako teleportu do znajomego?",
-          a: "Tylko wtedy, gdy wskrzeszony pojawia się obok gracza, który odprawił rytuał, jak w presecie Rift. Jeśli tego nie chcesz, zmień w konfiguratorze miejsce, w którym się pojawia, albo ustaw przerwę między rytuałami." },
-        { who: "owners", q: "Gracze wylogowują się i tak przeczekują karę.",
-          a: "Wyłącz <code>Time.Offline</code>: wtedy liczy się tylko czas spędzony w grze. Wyjątkiem jest ban, jego czas płynie zawsze." },
-        { who: "owners", q: "Czy gracze muszą coś instalować?",
-          a: "Nie. Mod musi być i na serwerze, i u gracza, ale gra przy wejściu sama proponuje pobranie modów serwera z Mod DB. Wersję spoza Mod DB, na przykład testową, trzeba dać graczom ręcznie." },
+        { name: "Serwer", text: "Wgraj mod do folderu <b>Mods</b> na serwerze. Gracze nic nie instalują: gra przy wejściu sama pobiera mody serwera." },
+        { name: "Gra jednoosobowa", text: "Wgraj mod do swojego folderu <b>Mods</b>. Działa wszystko oprócz bana. Rytuał wymaga drugiego gracza, ale preset DontStarve pozwala wrócić samemu przez wyrwę." },
+        { name: "Limit żyć", text: "Mod działa tylko w świecie z ograniczoną liczbą żyć. Ustawisz ją przy tworzeniu świata albo komendą z " + wiki("Installation", "instrukcji instalacji") + "." },
+        { name: "Bez Temporal Lives", text: "Nie instaluj go razem z modem Temporal Lives. Oba zmieniają życia graczy i nie działają razem." },
       ],
+      more: "Instalacja krok po kroku w wiki",
     },
 
     footer: {

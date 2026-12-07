@@ -14,7 +14,7 @@ def drifter(w, bot, **values):
 def drifter_looks_as_chosen(w):
     ala, = w.join("Dlk")
     for look, form in (("Drifter", "Drifter"), ("Zombie", "Zombie"), ("Normal", "Player")):
-        drifter(w, ala, **{"Zombie.Look": look})
+        drifter(w, ala, **{"Drifter.Look": look})
         check(ala.state()["form"] == form, f"{look}: {ala.state()['form']}")
         w.console("/rebirth revive Dlk")
         consistent(w, ala)
@@ -51,9 +51,9 @@ def drifter_throws_stones_that_do_not_stay(w):
     consistent(w, ala)
     time.sleep(1.5)
     check(w.trt("stones Dts")["held"] == 0, "the stones leave with the drifter")
-    drifter(w, ala, **{"Zombie.CanThrow": "false"})
+    drifter(w, ala, **{"Drifter.CanThrow": "false"})
     time.sleep(4)
-    check(w.trt("stones Dts")["held"] == 0, "Zombie.CanThrow false: no stones")
+    check(w.trt("stones Dts")["held"] == 0, "Drifter.CanThrow false: no stones")
     ala.quit(), ola.quit()
 
 
@@ -73,10 +73,10 @@ def drifter_is_unstable_without_harm(w):
     check(living["stability"] < 0.5, f"the living keep their own: {living}")
     w.console("/rebirth revive Dus")
     consistent(w, ala)
-    drifter(w, ala, **{"Zombie.Unstable": "false"})
+    drifter(w, ala, **{"Drifter.Unstable": "false"})
     w.trt("stability Dus 5")
     time.sleep(2)
-    check(w.trt("stability Dus -1")["stability"] < 0.5, "Zombie.Unstable false")
+    check(w.trt("stability Dus -1")["stability"] < 0.5, "Drifter.Unstable false")
     w.trt("stability DusB 100")
     ala.quit(), ola.quit()
 
@@ -91,8 +91,8 @@ def drifters_leave_drifter_players_alone(w):
     check(w.trt("drifterwants DlaB")["wants"] == living, "the living still")
     w.console("/rebirth revive Dla")
     consistent(w, ala)
-    drifter(w, ala, **{"Zombie.DriftersIgnore": "false"})
-    check(w.trt("drifterwants Dla")["wants"], "Zombie.DriftersIgnore false")
+    drifter(w, ala, **{"Drifter.DriftersIgnore": "false"})
+    check(w.trt("drifterwants Dla")["wants"], "Drifter.DriftersIgnore false")
     ala.quit(), ola.quit()
 
 

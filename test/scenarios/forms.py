@@ -117,7 +117,7 @@ def zombie_does_not_rise_in_lava(w):
 
 @slow(25)
 def second_quick_death_moves_to_the_spawn_point(w):
-    settings(w, "Exile", **{"Place.At": "Body"})
+    settings(w, "Afterlife", **{"Place.At": "Body"})
     ala, = w.join("Sqd")
     w.trt("farspawn Sqd 250")
     last_life(w, ala)
@@ -152,7 +152,7 @@ def zombie_without_items_fights_bare_handed(w):
     check(w.trt("limits Zwf") == nothing, f"no blocks, items or pickup: {w.trt('limits Zwf')}")
     w.console("/rebirth revive Zwf")
     consistent(w, ala)
-    settings(w, "Drifter", **{"Zombie.CanUseItems": "true"})
+    settings(w, "Drifter", **{"Drifter.CanUseItems": "true"})
     last_life(w, ala)
     ala.kill()
     walks(w, ala)
@@ -161,7 +161,7 @@ def zombie_without_items_fights_bare_handed(w):
 
 
 def exile_limits_are_chosen(w):
-    settings(w, "Exile", **{"Place.At": "Body"})
+    settings(w, "Afterlife", **{"Place.At": "Body"})
     ala, ola = w.join("Exl", "ExlB")
     serve(w, ala)
     ola.go_near(ala)
@@ -170,7 +170,7 @@ def exile_limits_are_chosen(w):
     check(w.trt("interact Exl ExlB game:blade-falx-copper 0")["allowed"], "and fights with weapons")
     w.console("/rebirth revive Exl")
     consistent(w, ala, 15)
-    settings(w, "Exile", **{"Place.At": "Body", "Exile.CanBuild": "false", "Exile.CanPickUp": "false", "Exile.CanHit": "false"})
+    settings(w, "Afterlife", **{"Place.At": "Body", "Exile.CanBuild": "false", "Exile.CanPickUp": "false", "Exile.CanHit": "false"})
     serve(w, ala)
     ola.go_near(ala)
     got = w.trt("limits Exl")

@@ -41,7 +41,7 @@ internal class FormLimits(ICoreServerAPI api, Afterlife afterlife)
         bool forbidden = (mode == (int)EnumInteractMode.Attack ? limits.Hit : limits.Creatures) || (holds && limits.Items);
         // A zombie's blows land at the pace of its swing (BoundHands.SwingMs), whatever the client sends.
         if (!forbidden && mode == (int)EnumInteractMode.Attack && afterlife.Get(player.PlayerUID) is { Phase: Phase.Serving } lost
-            && afterlife.Rules(lost).Form == Form.Zombie)
+            && afterlife.Rules(lost).Form == Form.Drifter)
         {
             long now = api.World.ElapsedMilliseconds;
             forbidden = now - lastBlow.GetValueOrDefault(player.PlayerUID, long.MinValue / 2) < BoundHands.SwingMs - 100;

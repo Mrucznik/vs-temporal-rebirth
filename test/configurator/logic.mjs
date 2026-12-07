@@ -83,27 +83,27 @@ r = T.importText('{"OutOfLives":"Wampir","Foo":1,"Return":{"Lives":0},"Time":{"D
 console.log(JSON.stringify(r.problems));
 assert.equal(r.problems.length, 4);
 {
-  const x = T.applyPreset("Exile");
+  const x = T.applyPreset("Afterlife");
   x["Place.At"] = "Zone";
   x["Place.Group"] = "wygnańcy";
   const r2 = T.importText(T.toFile(x, true));
   eq(r2.state, x);
-  assert.equal(r2.preset, "Exile");
-  eq(T.importText(T.encode("Exile", x)).state, x);
+  assert.equal(r2.preset, "Afterlife");
+  eq(T.importText(T.encode("Afterlife", x)).state, x);
   for (const b of ["", "a b", "x".repeat(41)]) assert(!T.validate("Place.Group", b).ok);
   assert(!T.validate("Place.Radius", -1).ok);
   console.log(
     T.warnings(x)
       .map((w) => w.code)
       .join(),
-    T.encode("Exile", x).length,
+    T.encode("Afterlife", x).length,
   );
 }
 r = T.importText('{"GhostNoClip":true,"GhostTetherRadius":10}');
 assert.equal(r.state.OutOfLives, "Spectator");
 assert.equal(r.state["Place.Radius"], 10);
 let n = 0;
-for (const form of ["Ghost", "Spectator", "Zombie", "Player", "Ban"])
+for (const form of ["Ghost", "Spectator", "Drifter", "Exile", "Ban"])
   for (const at of ["Body", "Spawn", "Fixed", "Zone"])
     for (const dur of ["12h", "7d", "next day 06:00", "forever"])
       for (const w of ["Disabled", "Rift", "NearPlayer", "FixedPlace", "Anywhere"]) {
@@ -138,15 +138,15 @@ console.log("mixes", n);
 {
   const f = T.byKey["Place.Access"];
   for (const [o, at, v] of [
-    ["Player", "Zone", true],
-    ["Zombie", "Zone", true],
+    ["Exile", "Zone", true],
+    ["Drifter", "Zone", true],
     ["Ghost", "Zone", false],
-    ["Player", "Fixed", false],
+    ["Exile", "Fixed", false],
     ["Ban", "Zone", false],
   ])
     assert.equal(T.isVisible(f, { ...T.defaults(), OutOfLives: o, "Place.At": at }), v);
   for (const a of ["Traverse", "Use", "All"]) {
-    const x = { ...T.defaults(), OutOfLives: "Player", "Place.At": "Zone", "Place.Access": a };
+    const x = { ...T.defaults(), OutOfLives: "Exile", "Place.At": "Zone", "Place.Access": a };
     eq(T.importText(T.toFile(x, true)).state, x);
   }
   assert(T.claimCommands("g").includes("/land claim grantgroup g traverse"));
@@ -205,7 +205,7 @@ console.log("mixes", n);
   const u = T.applyPreset("Drifter");
   assert.deepEqual(
     [u.OutOfLives, u["Ritual.Where"], u["Ritual.ReviveAt"], u["Return.At"]],
-    ["Zombie", "NearPlayer", "InPlace", "Spawn"],
+    ["Drifter", "NearPlayer", "InPlace", "Spawn"],
   );
   assert(T.ritualWorks(u));
   console.log("undead ok");
@@ -225,7 +225,7 @@ console.log("mixes", n);
       !T.validateCustom("Return.HealthPercent", 0).ok &&
       T.validateCustom("Lives.PerGear", 0).ok,
   );
-  const F = { ...T.defaults(), "Time.Duration": "forever", OutOfLives: "Zombie" };
+  const F = { ...T.defaults(), "Time.Duration": "forever", OutOfLives: "Drifter" };
   assert(
     !T.isVisible(T.byKey["Time.ShowTimer"], F) &&
       !T.isVisible(T.byKey["Return.DieAtEnd"], F) &&
@@ -244,7 +244,7 @@ console.log("mixes", n);
 {
   const f = T.byKey["Ghost.Visible"];
   assert(f.default === "WispAndEcho");
-  for (const o of ["Spectator", "Zombie", "Player", "Ban"]) assert(!T.isVisible(f, { ...T.defaults(), OutOfLives: o }));
+  for (const o of ["Spectator", "Drifter", "Exile", "Ban"]) assert(!T.isVisible(f, { ...T.defaults(), OutOfLives: o }));
   for (const v of ["Nobody", "Wisp", "WispAndEcho"]) {
     const x = { ...T.defaults(), "Ghost.Visible": v };
     eq(T.importText(T.toFile(x, true)).state, x);

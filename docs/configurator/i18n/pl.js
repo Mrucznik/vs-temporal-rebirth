@@ -24,7 +24,7 @@
       died: "Koniec żyć", back: "Powrót", never: "Bez powrotu",
       copy: "Kopiuj", copied: "Skopiowano", copyFail: "Zaznacz tekst i skopiuj ręcznie", downloaded: "Pobrano plik", loaded: "Wczytano ustawienia",
       download: "Pobierz temporalrebirth.json", copyLink: "Kopiuj link do ustawień",
-      s1: "Włącz limit żyć w świecie i zrestartuj serwer. Bez limitu mod nic nie robi.", startLives: "Życia na start", startLivesHelp: "To ustawienie świata, nie trafia do pliku. Komenda jest niżej, w „Wgraj na serwer”.", startLivesError: "Dozwolone: 1 … 1000",
+      s1: "Włącz limit żyć w świecie i zrestartuj serwer. Bez limitu mod nic nie robi.", startLives: "Życia na start", startLivesHelp: "To ustawienie świata, nie trafia do pliku. Komenda jest niżej, w „Wgraj na serwer”.", startLivesError: "Dozwolone: 1 … 1000", less: "Mniej", more: "Więcej",
       s2: "Wgraj plik do folderu <code>ModConfig</code> i zrestartuj serwer.", s2or: "Albo wklej w grze jako admin, bez restartu:",
       s2parts: (n) => "Za długie na jedną komendę: czat w grze i konsola serwera przyjmują około 1000 znaków. Wklej wszystkie " + n + ", w dowolnej kolejności:",
       partSettings: "Ustawienia (bez komunikatów)", partMessages: (i, n, names) => "Komunikaty " + i + "/" + n + ": " + names,

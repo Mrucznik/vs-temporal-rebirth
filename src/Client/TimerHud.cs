@@ -131,11 +131,11 @@ internal class TimerHud : HudElement
     /// <summary>The timer says what is waited for: the same countdown means something else to a ghost and to an exile.</summary>
     private static string KeyFor(string? kind, string? look) => kind switch
     {
-        nameof(Form.Zombie) when look == "Drifter" => "temporalrebirth:timer-drifter",
+        nameof(Form.Drifter) when look == "Drifter" => "temporalrebirth:timer-drifter",
         nameof(Form.Ghost) => "temporalrebirth:timer-ghost",
         nameof(Form.Spectator) => "temporalrebirth:timer-spectator",
-        nameof(Form.Zombie) => "temporalrebirth:timer-zombie",
-        nameof(Form.Player) => "temporalrebirth:timer-player",
+        nameof(Form.Drifter) => "temporalrebirth:timer-zombie",
+        nameof(Form.Exile) => "temporalrebirth:timer-player",
         _ => "temporalrebirth:msg-timer",
     };
 }

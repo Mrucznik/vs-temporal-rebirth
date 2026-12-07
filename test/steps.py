@@ -119,7 +119,7 @@ def node(code):
 
 
 def exile(w, bot, **extra):
-    settings(w, "Exile", **extra)
+    settings(w, "Afterlife", **extra)
     last_life(w, bot)
 
 
@@ -133,7 +133,7 @@ def zone(w, admin, dx, size=10, group="afterlife", everyone="false"):
     return admin.state()
 
 
-def serve(w, bot, form="Player"):
+def serve(w, bot, form="Exile"):
     last_life(w, bot)
     bot.kill()
     bot.until(mode="Spectator" if form in ("Ghost", "Spectator") else "Survival", alive=True, lives=0, timeout=15)

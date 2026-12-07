@@ -129,7 +129,7 @@ main { position: relative; overflow-x: clip; }
 /* Seven in a row; on narrower screens rows of four or two, the last row centred. */
 .presets { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 22px; }
 .presets > .preset { flex: 1 1 0; min-width: 0; }
-.preset { display: grid; justify-items: center; gap: 4px; padding: 16px 8px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; text-align: center; }
+.preset { position: relative; overflow: hidden; display: grid; justify-items: center; gap: 4px; padding: 16px 8px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; text-align: center; }
 .preset svg { width: 56px; height: 56px; margin-bottom: 4px; }
 .preset b { font: 700 18px var(--display); overflow-wrap: anywhere; }
 .preset .tag { color: var(--muted); font-size: 14.5px; line-height: 1.25; }
@@ -172,15 +172,19 @@ main { position: relative; overflow-x: clip; }
 .place[aria-pressed="true"] .watch { color: var(--rust); }
 .place:disabled { cursor: default; opacity: 1; }
 
-/* ---------- faq ---------- */
-.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 40px; }
-.faq h3 { margin-top: 0; margin-bottom: 14px; color: var(--rust); font-size: 22px; }
-.qa { border-bottom: 1px solid var(--line-soft); }
-.qa summary { cursor: pointer; list-style: none; padding: 14px 32px 14px 0; position: relative; font-weight: 500; }
-.qa summary::-webkit-details-marker { display: none; }
-.qa summary::after { content: "+"; position: absolute; right: 4px; top: 12px; color: var(--teal); font-size: 22px; line-height: 1; transition: transform .2s; }
-.qa[open] summary::after { transform: rotate(45deg); }
-.qa p { color: var(--muted); padding: 0 0 16px; font-size: 17px; }
+/* ---------- what you set, install ---------- */
+.rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.rule { display: grid; gap: 8px; align-content: start; padding: 18px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.rule b { font: 700 19px var(--display); color: var(--text); }
+.rule p { margin: 0; color: var(--muted); font-size: 16px; }
+.rule-icon svg { width: 46px; height: 46px; fill: var(--rust); }
+.rules-cta { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.rules-cta .sub { margin: 0; }
+.ritual .places { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+.install { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 24px; font-size: 17px; max-width: 900px; }
+.install dt { font: 700 19px var(--display); color: var(--text); }
+.install dd { margin: 0; color: var(--muted); }
+.install + p, .ritual + p { margin-top: 22px; }
 
 /* ---------- footer ---------- */
 .foot { border-top: 1px solid var(--line); padding: 48px var(--gutter) 56px; text-align: center; color: var(--faint); font-size: 15px; display: grid; gap: 10px; justify-items: center; position: relative; overflow: hidden; }
@@ -193,10 +197,11 @@ main { position: relative; overflow-x: clip; }
   .form, .form:nth-child(n+4) { grid-column: auto; }
   .presets > .preset { flex: 0 1 calc(25% - 7.5px); }
   .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 40px; gap: 32px; }
-  .stage, .preset-view, .ritual, .config-block, .cmd-grid, .two, .faq { grid-template-columns: minmax(0, 1fr); }
+  .stage, .preset-view, .ritual, .config-block, .cmd-grid, .two { grid-template-columns: minmax(0, 1fr); }
   .install { grid-template-columns: minmax(0, 1fr); }
   .path { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
   .preset-view .clip { order: -1; }
@@ -207,7 +212,7 @@ main { position: relative; overflow-x: clip; }
   body { font-size: 17px; }
   .presets > .preset { flex: 0 1 calc(50% - 5px); }
   .forms { grid-template-columns: minmax(0, 1fr); }
-  .places { grid-template-columns: minmax(0, 1fr); }
+  .places, .ritual .places, .rules, .install { grid-template-columns: minmax(0, 1fr); }
   .stage, .preset-view, .config-block, .form { padding: 14px; }
   .path .dot { width: 54px; height: 54px; }
   .path .label { font-size: 14.5px; }
@@ -221,3 +226,5 @@ main { position: relative; overflow-x: clip; }
   .hero-gear { animation: none; }
   *, *::before, *::after { transition: none !important; }
 }
+.ribbon { position: absolute; top: 15px; right: -34px; width: 124px; transform: rotate(45deg); background: var(--ember); color: var(--deep);
+  font: 700 11.5px/1.7 var(--body); letter-spacing: .04em; text-align: center; box-shadow: 0 1px 4px rgba(0, 0, 0, .5); pointer-events: none; }

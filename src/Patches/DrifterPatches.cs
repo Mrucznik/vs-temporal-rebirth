@@ -7,7 +7,7 @@ using Vintagestory.GameContent;
 namespace TemporalRebirth.Patches;
 
 /// <summary>
-/// A zombie with <c>Zombie.Unstable</c>: its own client shows temporal stability at zero, with the game's glitches, fog and
+/// A zombie with <c>Drifter.Unstable</c>: its own client shows temporal stability at zero, with the game's glitches, fog and
 /// sounds, while the server keeps it at full. So it loses no health to instability and creatures that come closer to
 /// unstable players (drifters) do not, because the server decides both from its own value.
 /// </summary>
@@ -38,7 +38,7 @@ internal static class InstabilityPatch
     }
 }
 
-/// <summary>A zombie with <c>Zombie.DriftersIgnore</c> is no target for drifters: they neither seek, hit, throw at nor flee it.</summary>
+/// <summary>A zombie with <c>Drifter.DriftersIgnore</c> is no target for drifters: they neither seek, hit, throw at nor flee it.</summary>
 [HarmonyPatch]
 internal static class DrifterKinPatch
 {

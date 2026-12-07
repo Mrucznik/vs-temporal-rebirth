@@ -83,13 +83,13 @@ const full = async (n, w) => {
 };
 await full("ghost", 1280);
 {
-  for (const p of ["Ghost", "Rift", "Drifter", "Exile", "Timeout", "Hardcore"]) {
+  for (const p of ["Ghost", "Rift", "Drifter", "Afterlife", "DontStarve", "Timeout", "Hardcore"]) {
     await ev(`document.getElementById("preset-${p}").click()`);
     console.log(p, "\n  ", await sent());
   }
 }
 await ev(
-  'document.getElementById("preset-Exile").click();document.querySelectorAll("details.section").forEach(d=>d.open=true)',
+  'document.getElementById("preset-Afterlife").click();document.querySelectorAll("details.section").forEach(d=>d.open=true)',
 );
 // typing keeps focus; bad value is rejected then restored
 await ev('document.getElementById("f-Place-At-Zone").click()');
@@ -170,7 +170,7 @@ console.log(
         " " +
         i.getAttribute("aria-invalid") +
         " | " +
-        document.querySelector("#preset-Exile .changes").textContent
+        document.querySelector("#preset-Afterlife .changes").textContent
       );
     }),
   ),
@@ -439,7 +439,7 @@ console.log(
       document.getElementById("preset-Ghost").click();
       document.getElementById("f-Time-Duration-forever").click();
       const a = document.querySelector('[data-key="Time.Duration"] .reset').textContent;
-      document.getElementById("preset-Exile").click();
+      document.getElementById("preset-Afterlife").click();
       document.getElementById("f-Return-Lives-custom").click();
       return a + " | " + document.querySelector('[data-key="Return.Lives"] .reset').textContent;
     }),
@@ -517,7 +517,7 @@ console.log(
     page(() => {
       const bad = [];
       {
-        for (const f of ["Ghost", "Spectator", "Zombie", "Player", "Ban"])
+        for (const f of ["Ghost", "Spectator", "Drifter", "Exile", "Ban"])
           for (const a of ["Body", "Spawn", "Fixed", "Zone"])
             for (const d of ["1h", "2d", "next", "forever"])
               for (const w of ["Disabled", "Rift", "NearPlayer", "FixedPlace", "Anywhere"]) {
@@ -546,7 +546,7 @@ console.log(
   ),
 );
 await ev(
-  'document.getElementById("preset-Exile").click();document.querySelectorAll("details").forEach(d=>d.open=true)',
+  'document.getElementById("preset-Afterlife").click();document.querySelectorAll("details").forEach(d=>d.open=true)',
 );
 for (const k of ["AllowEdit", "AllowPoints", "AllowRevive", "AllowSetLives", "AllowPoints"]) {
   await ev(`(()=>{const c=document.getElementById('f-Admin-${k}');if(!c.checked)c.click()})()`);

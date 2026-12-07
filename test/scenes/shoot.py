@@ -306,7 +306,7 @@ def m2(c):
     s.back(funia)
     # Exile: the camera at the edge of its place.
     # Open, flat ground well past the edge, so nothing hides the barrier; the camera walks the 16 blocks to it and stays.
-    c.base("Exile", clock="17:30", mow=44, **{"Place.At": "Body", "Place.Radius": 16, "Return.DieAtEnd": "false"})
+    c.base("Afterlife", clock="17:30", mow=44, **{"Place.At": "Body", "Place.Radius": 16, "Return.DieAtEnd": "false"})
     s.lose(c.cam, "Survival")
     time.sleep(2)
     d.x("keydown", "w")
@@ -370,7 +370,7 @@ def m3(c):
 @scene("M4", "modpage")
 def m4(c):
     s, d = c.s, c.d
-    c.base("Exile", clock="17:30", mow=28, **{"Place.At": "Body", "Place.Radius": 24, "Return.DieAtEnd": "false"})
+    c.base("Afterlife", clock="17:30", mow=28, **{"Place.At": "Body", "Place.Radius": 24, "Return.DieAtEnd": "false"})
     s.lose(c.cam, "Survival")
     time.sleep(2)
     with c.recording("M4", "modpage"):
@@ -604,7 +604,7 @@ EXILE24 = {"Place.At": "Body", "Place.Radius": 24, "Return.DieAtEnd": "false"}
 @scene("W9", "wiki")
 def w9(c):
     s, d = c.s, c.d
-    c.base("Exile", clock="17:30", mow=28, **EXILE24)
+    c.base("Afterlife", clock="17:30", mow=28, **EXILE24)
     s.lose(c.cam, "Survival")
     time.sleep(2)
     with c.recording("W9", "wiki"):
@@ -624,7 +624,7 @@ def w9(c):
 def timer_scene(c, name, config, wait_until):
     """Exile with a timer of 36 s (0.01 h), recorded from `wait_until` seconds before the end."""
     s, d = c.s, c.d
-    c.base("Exile", clock="17:30", mow=28, **{**EXILE24, "Time.Duration": "0.01h", **config})
+    c.base("Afterlife", clock="17:30", mow=28, **{**EXILE24, "Time.Duration": "0.01h", **config})
     s.lose(c.cam, "Survival")
     while 0 <= c.cam.state()["seconds"] > wait_until:
         time.sleep(0.5)
@@ -681,7 +681,7 @@ def w11(c):
 @scene("W12", "wiki")
 def w12(c):
     s, d = c.s, c.d
-    c.base("Exile", people=(), clock="12:00", **{"Place.Radius": 24})
+    c.base("Afterlife", people=(), clock="12:00", **{"Place.Radius": 24})
     time.sleep(1)
     c.chat(True)
     with c.recording("W12", "wiki"):
@@ -694,7 +694,7 @@ def w12(c):
 @scene("W13", "wiki")
 def w13(c):
     s, d = c.s, c.d
-    finn = c.base("Exile", people=("Finn",), clock="12:00", dist=2, **{"Place.At": "Zone", "Return.DieAtEnd": "false"})
+    finn = c.base("Afterlife", people=("Finn",), clock="12:00", dist=2, **{"Place.At": "Zone", "Return.DieAtEnd": "false"})
     for dx, dz in ((0, 0), (16, 0), (-16, 16)):
         if (dx, dz) != (0, 0):
             s.put(finn, dx, dz, of=finn)
@@ -927,30 +927,28 @@ def d2(c):
 
 @scene("D3", "modpage", mods=("unstable",))
 def d3(c):
-    """Night among real drifters, which leave the camera alone; the screen as at zero temporal stability. First person, so
-    the rust of the screen is seen; the world has temporal stability and hostile creatures."""
+    """Funia, out of lives, is a drifter among real drifters, which leave her alone. Seen by the camera, a living player
+    in creative mode (drifters do not go for it), so the picture has no zero-stability rust and her name shows who is the
+    player. The world has temporal stability and hostile creatures."""
     s, d = c.s, c.d
-    c.base("Drifter", clock="12:00", people=(), mow=20)
-    s.lose(c.cam, "Survival")
-    s.age_revive()
-    s.time("22:30")
+    funia = c.base("Drifter", clock="12:00", people=("Funia",), dist=7, mow=20)
+    s.lose(funia, "Survival")
     (fx, fz), (sx, sz) = c.vectors()
     away(c, "Finn")
-    for ahead, side in ((7, -2), (9, 2), (12, 0)):
+    s.w.console(f"/gamemode {c.cam.name} creative")
+    s.time("18:30")
+    for ahead, side in ((6, -3), (8, 2), (9, -1), (6, 3)):
         s.w.trt(f"spawn {c.cam.name} drifter-normal {round(fx * ahead + sx * side)} {round(fz * ahead + sz * side)}")
     time.sleep(3)
     aim(s, d, LEVEL)
-    with c.recording("D3", "modpage"):
-        c.caption("Drifters take you for one of their own", "Dryftery biorą cię za swojego", 4)
-        time.sleep(1.5)
-        d.x("keydown", "w")
-        try:
-            time.sleep(5)
-        finally:
-            d.x("keyup", "w")
-        time.sleep(3)
-    s.time("12:00")
-    s.back(c.cam)
+    try:
+        with c.recording("D3", "modpage"):
+            c.caption("Drifters take her for one of their own", "Dryftery biorą ją za swoją", 4)
+            time.sleep(8)
+    finally:
+        s.w.console(f"/gamemode {c.cam.name} survival")
+        s.time("12:00")
+    s.back(funia)
 
 
 @scene("D4", "modpage")
@@ -983,6 +981,53 @@ def d4(c):
     finally:
         first_person(d)
         s.w.trt("clearrifts")
+
+
+def altar(c, ahead):
+    """A small shrine `ahead` blocks in front of the camera, from the game's own blocks: a white marble floor, a dais, the
+    game's altar block in the middle, red marble pillars at the corners with torches. Returns the altar's offset."""
+    s = c.s
+    (fx, fz), _ = c.last_vectors
+    x, z = round(fx * ahead), round(fz * ahead)
+    box = lambda code, x1, y1, z1, x2, y2, z2: s.w.trt(f"box {c.cam.name} game:{code} {x + x1} {y1} {z + z1} {x + x2} {y2} {z + z2}")
+    box("polishedrockold-cobbled-whitemarble", -3, -1, -3, 3, -1, 3)
+    box("rockpolished-whitemarble", -1, 0, -1, 1, 0, 1)
+    box("altar-north", 0, 1, 0, 0, 1, 0)
+    for dx in (-3, 3):
+        for dz in (-3, 3):
+            box("polishedrockold-full-redmarble", dx, 0, dz, dx, 2, dz)
+            box("torch-basic-lit-up", dx, 3, dz, dx, 3, dz)
+    return x, z
+
+
+@scene("W19", "wiki")
+def w19(c):
+    """A ritual at a marked place: an altar. Funia is a ghost far away; Finn, at the altar with a gear, brings her back
+    and she appears beside him (Ritual.ReviveAt Caster)."""
+    s, d = c.s, c.d
+    funia = c.base("Ghost", clock="16:30", people=("Funia",), mow=16, **{"Ritual.Where": "FixedPlace", "Ritual.ReviveAt": "Caster", "Time.Duration": "forever"})
+    (fx, fz), (sx, sz) = c.vectors()
+    finn = s.bots["Finn"]
+    # Funia dies far from here: the altar works wherever the ghost is.
+    s.beside(funia, c.cam, 70, 0, 70)
+    time.sleep(1)
+    c.make_ghost(funia)
+    ax, az = altar(c, 10)
+    # Finn stands on the dais beside the altar, between the front pillars and in sight, and marks the place.
+    s.beside(finn, c.cam, round(fx * 9 + sx * 1), 1, round(fz * 9 + sz * 1))
+    time.sleep(1)
+    point(s, finn, "ritual")
+    s.w.trt(f"face {finn.name} {c.cam.name}")
+    s.wear(finn, "game:gear-temporal")
+    s.weather("clearsky")
+    aim(s, d, LEVEL)
+    with c.recording("W19", "wiki"):
+        c.caption("A ritual at the altar", "Rytuał przy ołtarzu", 2.5)
+        time.sleep(3)
+        s.w.trt(f"gear {finn.name}")
+        funia.until(mode="Survival", alive=True, timeout=30)
+        c.caption("Back from far away, beside the caster", "Wraca z daleka, obok przyjaciela", 3)
+        time.sleep(4)
 
 
 @scene("W18", "wiki")

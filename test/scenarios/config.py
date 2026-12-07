@@ -11,9 +11,9 @@ def fresh_install_is_the_ghost_preset(w):
 
 
 def new_file_matches_the_configurator(w):
-    w.console("/rebirth preset Exile")
+    w.console("/rebirth preset Afterlife")
     time.sleep(0.5)
-    check(w.config_path.read_text(encoding="utf8") == node("process.stdout.write(T.toFile(T.applyPreset('Exile'),true))"), "the mod and the page write the same file")
+    check(w.config_path.read_text(encoding="utf8") == node("process.stdout.write(T.toFile(T.applyPreset('Afterlife'),true))"), "the mod and the page write the same file")
 
 
 def configurator_code_is_imported(w):
@@ -30,7 +30,7 @@ def configurator_code_is_imported(w):
 
 
 def every_preset_imports_like_it_applies(w):
-    for preset in ("Ghost", "Rift", "Drifter", "Exile", "Timeout", "Hardcore"):
+    for preset in ("Ghost", "Rift", "Drifter", "Afterlife", "Timeout", "Hardcore"):
         w.console("/rebirth import " + node(f"process.stdout.write(T.encode('{preset}',T.applyPreset('{preset}')))"))
         time.sleep(0.4)
         check(w.config_path.read_text(encoding="utf8") == node(f"process.stdout.write(T.toFile(T.applyPreset('{preset}'),true))"), preset)
@@ -170,7 +170,7 @@ def config_commands(w):
     check(w.server.wait("only be changed in the config file", since, 5), "administration is file only")
     since = w.console("/rebirth config time.duration next day 07:30")
     check(w.server.wait(r'Time.Duration is now "next day 07:30"', since, 5), "values with spaces, keys in any case")
-    since = w.console("/rebirth preset Exile")
+    since = w.console("/rebirth preset Afterlife")
     check(w.server.wait("need a marked place", since, 5), "a preset reminds of the place it needs")
     settings(w)
 

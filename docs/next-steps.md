@@ -65,11 +65,11 @@ As of 2026-12-06, `main` has 1.0.0-dev.1. Released: 0.6.1. The next release is 1
     player and swaps the shape in `OnTesselation`. Without the shape or texture: the old tint. Nothing from rpdrifters is
     used (no license); it does the same by hand through Player Model Library, which has no API to set a model from the
     server.
-  - `Zombie.Look` (Drifter, Zombie = tint and glow, Normal) replaces `Zombie.Glow`. `Zombie.CanThrow`: the right button
+  - `Drifter.Look` (Drifter, Zombie = tint and glow, Normal) replaces `Zombie.Glow`. `Drifter.CanThrow`: the right button
     held 0.7 s with an empty hand throws the game's drifter stone (`thrownstone-<rock under the feet>`, non-collectible: gone a
     second after it lands), 1 damage, once in 3 s; the server checks form, hand and pause (`StoneThrow.cs`).
-    `Zombie.Unstable`: its client shows temporal stability at zero, the server keeps it at 1, so no harm and no drifters
-    drawn closer (`InstabilityPatch`). `Zombie.DriftersIgnore`: drifters' AI tasks do not take it for a target, nor flee it
+    `Drifter.Unstable`: its client shows temporal stability at zero, the server keeps it at 1, so no harm and no drifters
+    drawn closer (`InstabilityPatch`). `Drifter.DriftersIgnore`: drifters' AI tasks do not take it for a target, nor flee it
     (`DrifterKinPatch`, old and new AI tasks).
   - Preset `Drifter` replaces `Undead` (never released, so no migration).
   - Scenarios in `test/scenarios/drifter.py` (the stability one turns it on in the world and restarts); scenes Z1 (look,
@@ -102,7 +102,7 @@ As of 2026-12-06, `main` has 1.0.0-dev.1. Released: 0.6.1. The next release is 1
 - Zones: land claims shared with the group `Place.Group`. The mod grants `Place.Access` itself; claims only give the shape.
   Others may enter. No claims = nobody is held, and the log says so.
 - Languages at the end: en, pl, ru, de. German and Russian are a nice-to-have, nobody will proofread them. Custom messages replace the text for everyone.
-- Limits of walking forms (2026-11-26): six switches each for the zombie (`Zombie.Can...`) and the exile (`Exile.Can...`):
+- Limits of walking forms (2026-11-26): six switches each for the zombie (`Drifter.Can...`) and the exile (`Exile.Can...`):
   items in hand, building, using blocks, creatures, picking up, hitting. A zombie has all but hitting off (fights
   bare-handed), an exile has none. Who may not use items does not even swing them, who may not hit does not swing at
   creatures, both with a message. Dropping items stays allowed. What is lost at death follows the world's own setting. Wiki: Settings-Guide `#zombie` and `#normal-player-exile`.
@@ -120,7 +120,7 @@ As of 2026-12-06, `main` has 1.0.0-dev.1. Released: 0.6.1. The next release is 1
   looks like a drifter for half an hour (`0.5h`), no items, building, blocks, creatures or pickup; hits bare-handed and throws
   stones (1 damage, every 3 s, not configurable); temporal stability shown at zero without harm or drifters drawn closer;
   drifters do not attack it. A ritual with a gear next to it brings it back where it stands; standing in a rift brings it
-  back alone for 2 bars of maximum health. The tinted zombie stays as `Zombie.Look` Zombie.
+  back alone for 2 bars of maximum health. The tinted zombie stays as `Drifter.Look` Zombie.
 - Zombies and normal players out of lives cannot be hurt for 5 s after they rise, in addition to the safe ground and the move to
   the spawn point after a second quick death.
 

@@ -441,7 +441,7 @@
     // A ghost that can come back alone at a rift is not waiting for anyone.
     const alone = state["Ritual.SelfAtRift"] && !ban;
     if (forever && !alone) out.push(ritualHelps ? { level: "note", code: adminHelps ? "onlyRitual" : "onlyRitualNoAdmin" } : { level: "bad", code: adminHelps ? "never" : "neverNoAdmin" });
-    if (form === "Player" && free && at !== "Fixed") out.push({ level: "warn", code: "noPenalty" });
+    if (form === "Exile" && free && at !== "Fixed") out.push({ level: "warn", code: "noPenalty" });
     if (!ban && at === "Zone") out.push({ level: "note", code: "zoneClaims" });
     if (free && at === "Fixed") out.push({ level: "note", code: "walkAway" });
     const banText = state["Messages.Ban"];

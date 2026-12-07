@@ -217,7 +217,7 @@ def t3(s):
     s.back(s.camera)
     for step in range(6):
         s.box(s.camera, GRASS, 2 + step * 2, 0, -3, 14, step, 3)
-    become(s, "Player", "Exile", **{"Place.At": "Body", "Place.Radius": 8, "Return.DieAtEnd": "false"})
+    become(s, "Exile", "Afterlife", **{"Place.At": "Body", "Place.Radius": 8, "Return.DieAtEnd": "false"})
     s.do("You are a normal player with a leash of 8 blocks. Walk east up the slope into the wall.", "hold W, jump when needed")
     s.shot("hitting it on a slope")
     s.back(s.camera)
@@ -232,7 +232,7 @@ def t4(s):
     s.weather("clearsky")
     finn = s.bot("Finn")
     s.put(finn, 0, 0)
-    use(s.w, "Exile", **{"Place.At": "Zone", "Time.Duration": "24h", "Return.DieAtEnd": "false"})
+    use(s.w, "Afterlife", **{"Place.At": "Zone", "Time.Duration": "24h", "Return.DieAtEnd": "false"})
     # An L: the middle, one to the east, one to the south of it.
     for dx, dz in ((0, 0), (16, 0), (-16, 16)):
         if (dx, dz) != (0, 0):
@@ -240,7 +240,7 @@ def t4(s):
         s.w.trt("claim Finn afterlife 8 false")
     s.put(finn, 0, -16, of=finn)
     point(s, finn, "start")
-    become(s, "Player", "Exile", **{"Place.At": "Zone", "Return.DieAtEnd": "false"})
+    become(s, "Exile", "Afterlife", **{"Place.At": "Zone", "Return.DieAtEnd": "false"})
     s.do("You are held in an L-shaped zone: 8 blocks around you, more to the east (+x) and south (+z). Show the claims.", "/land claim list, or the claim overlay if there is one")
     s.shot("walk west into the wall")
     s.shot("walk into the inner corner, south-east of the middle")
@@ -387,7 +387,7 @@ def t9(s):
     s.note("Alive, no timer, no leash.")
     exile(s, radius=24)
     leave_and_join("In exile: leave the world and join again.")
-    cam.until(mode="Survival", form="Player", lives=0, timeout=20)
+    cam.until(mode="Survival", form="Exile", lives=0, timeout=20)
     s.shot("still in exile: timer and leash")
 
 
@@ -694,13 +694,13 @@ def f3(s):
     cam = s.camera
     level(s, 12)
     s.weather("clearsky")
-    become(s, "Player", "Exile", **{"Place.At": "Body", "Place.Radius": 8, "Return.DieAtEnd": "false"})
+    become(s, "Exile", "Afterlife", **{"Place.At": "Body", "Place.Radius": 8, "Return.DieAtEnd": "false"})
     s.do("A leash of 8 blocks. Walk into the wall, then along it: each bolt strikes in one place of the wall and stays there "
          "while you move; nothing slides along with you.", "W, then A or D")
     s.do("Stand at the wall for half a minute: it changes smoothly, no sudden jumps; no big black smears, no dotted haze.", "look at the wall")
     s.back(cam)
     level(s, 12)
-    become(s, "Player", "Exile", **{"Place.At": "Body", "Place.Radius": 6, "Return.DieAtEnd": "false"})
+    become(s, "Exile", "Afterlife", **{"Place.At": "Body", "Place.Radius": 6, "Return.DieAtEnd": "false"})
     floor = cam.state()["y"]
     s.cue("the ground under you goes: you fall onto the bottom of the barrier")
     s.box(cam, AIR, -9, -12, -9, 9, -1, 9)
@@ -712,14 +712,14 @@ def f3(s):
     level(s, 12)
     finn = s.bot("Finn")
     s.put(finn, 0, 0)
-    use(s.w, "Exile", **{"Place.At": "Zone", "Time.Duration": "24h", "Return.DieAtEnd": "false"})
+    use(s.w, "Afterlife", **{"Place.At": "Zone", "Time.Duration": "24h", "Return.DieAtEnd": "false"})
     for dx, dz in ((0, 0), (16, 0), (-16, 16)):
         if (dx, dz) != (0, 0):
             s.put(finn, dx, dz, of=finn)
         s.w.trt("claim Finn afterlife 8 false")
     s.put(finn, 0, -16, of=finn)
     point(s, finn, "start")
-    become(s, "Player", "Exile", **{"Place.At": "Zone", "Return.DieAtEnd": "false"})
+    become(s, "Exile", "Afterlife", **{"Place.At": "Zone", "Return.DieAtEnd": "false"})
     s.do("An L-shaped zone (east and south of you). Walk into the inner corner, south-east of the middle, and look at both "
          "walls: bolts stay on their own wall; none run long and level across the other.", "W, D")
     s.w.console(f"/rebirth revive {cam.name}")
@@ -894,9 +894,9 @@ def exile(s, radius):
     time.sleep(2)
     s.put(finn, 0, 0, of=finn)
     point(s, finn, "start")
-    become(s, "Player", "Exile", **{"Place.Radius": radius, "Return.DieAtEnd": "false"})
+    become(s, "Exile", "Afterlife", **{"Place.Radius": radius, "Return.DieAtEnd": "false"})
     state = s.camera.state()
-    if state["form"] != "Player" or state["leash"] is None or state["seconds"] < 0:
+    if state["form"] != "Exile" or state["leash"] is None or state["seconds"] < 0:
         raise Failed(f"not in exile: {state['form']} {state['leash']} {state['seconds']}")
 
 

@@ -3,11 +3,11 @@ using Newtonsoft.Json.Linq;
 
 namespace TemporalRebirth;
 
-internal enum Form { Ghost, Spectator, Zombie, Player, Ban }
+internal enum Form { Ghost, Spectator, Drifter, Exile, Ban }
 
 internal enum GhostVisible { Nobody, Wisp, WispAndEcho }
 
-internal enum ZombieAppearance { Drifter, Zombie, Normal }
+internal enum DrifterAppearance { Drifter, Zombie, Normal }
 
 internal enum Place { Body, Spawn, Fixed, Zone }
 
@@ -31,22 +31,22 @@ internal class RebirthConfig(IReadOnlyDictionary<string, JToken> values)
 
     public Form Form => Choice<Form>("OutOfLives");
 
-    /// <summary>Zombies and normal players; ghosts and spectators fly.</summary>
-    public bool Walks => Form is Form.Zombie or Form.Player;
+    /// <summary>Drifters and exiles; ghosts and spectators fly.</summary>
+    public bool Walks => Form is Form.Drifter or Form.Exile;
 
     public GhostVisible GhostVisible => Choice<GhostVisible>("Ghost.Visible");
     /// <summary>What a player of this form may still do; ghosts, spectators and the banned are not limited here.</summary>
     public Limits Limits => Form switch
     {
-        Form.Zombie => ReadLimits("Zombie."),
-        Form.Player => ReadLimits("Exile."),
+        Form.Drifter => ReadLimits("Drifter."),
+        Form.Exile => ReadLimits("Exile."),
         _ => Limits.None,
     };
 
-    public ZombieAppearance ZombieLook => Choice<ZombieAppearance>("Zombie.Look");
-    public bool ZombieCanThrow => Flag("Zombie.CanThrow");
-    public bool ZombieUnstable => Flag("Zombie.Unstable");
-    public bool DriftersIgnore => Flag("Zombie.DriftersIgnore");
+    public DrifterAppearance DrifterLook => Choice<DrifterAppearance>("Drifter.Look");
+    public bool DrifterCanThrow => Flag("Drifter.CanThrow");
+    public bool DrifterUnstable => Flag("Drifter.Unstable");
+    public bool DriftersIgnore => Flag("Drifter.DriftersIgnore");
 
     public Place PlaceAt => Choice<Place>("Place.At");
     public int Radius => Int("Place.Radius");

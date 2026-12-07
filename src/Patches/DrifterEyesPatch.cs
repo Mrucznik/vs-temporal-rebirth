@@ -33,6 +33,12 @@ internal static class DrifterEyesPatch
         double scale = __instance.Attributes.GetDouble(ScaleKey, 1);
         double target = __instance.WatchedAttributes.GetString(ClientState.Form) != "Drifter" ? 1
             : __instance.Controls.Sneak || __instance.ServerControls.Sneak ? Crawling : Standing;
+        if (scale == 1 && target == 1)
+        {
+            // Every frame for every player: an ordinary one needs nothing, not even a new attribute value.
+            return;
+        }
+
         scale += (target - scale) * Math.Min(1, 5 * dt);
         if (Math.Abs(scale - target) < 0.001)
         {

@@ -160,8 +160,14 @@ ModDB gallery cuts under 2 MB (M1, M2-ghost, M2-exile, M2-ban, M3, M4, M5) are i
    D2 and D4 again at noon, after their scenes changed. Not recorded: W3A, W3B, W13, W18 (the page does not use them).
    `shoot.py` closes the game's menu before each scene: a client starts with it open, and a scene run first (D2, D4)
    recorded only the menu, while its keys went nowhere. A failed scene still writes its clip over the old one.
-5. After the recordings: the page's videos (Drifter → D4, form Zombie → D1, DontStarve → M6; M2-zombie and W8 go);
-   `docs/site/media.py` writes `docs/media/captions.js`; sound stays in M1, W16, M6, D4, D2 (button on the video).
+   The night run had passed M1, M2 (ghost, drifter, exile), M2B, W2 and D3 with that menu over the whole clip: the report
+   only measured smoothness and size. Recorded again on 2026-12-07; `clip.py` now fails a clip that shows the menu.
+   D3 has no menu now but shows no drifters either (rust screen and arms only): not on the page until its scene is
+   redone (third person, drifters close).
+5. Done 2026-12-07: the page's videos (preset Drifter → D4, DontStarve → M6, the drifter form → D1 and D2; M2-zombie and
+   W8 are gone); `docs/site/media.py` writes `docs/media/captions.js`; sound stays in M1, W16, M6, D4, D2 (button on the
+   video). ModDB gallery: `docs/site/gallery.py` shrinks 11 clips under 2 MB into `~/Videos/temporal-rebirth/moddb/`
+   (some only 360–400 px wide at 8 frames a second; a YouTube trailer would look better).
 5a. Before the release (asked for on 2026-12-07; sessions of 2026-12-06/07 are done, notes in `docs/sessions/`):
    - Drifter blows on very quick clicks: a blow can still land without its swing. Held button and normal clicking are
      fine (one swing per blow, `DrifterSwing`). Fixed in `b6e7aa2` and probably seen working; check again at the next
@@ -175,9 +181,11 @@ ModDB gallery cuts under 2 MB (M1, M2-ghost, M2-exile, M2-ban, M3, M4, M5) are i
      codes are packed (deflate) and a configuration too long for one command is split into a settings code and messages
      codes, each under 1000 characters, in any order. Not seen yet: a long command pasted into a real client's chat.
      Left: a review of the configurator by eye (texts, layout).
-   - A pass through the code: needless work per tick or frame, code quality, hardening against other mods (Harmony
-     patches on shared game methods, inventories, animations, network) and corner cases (relog, restart, death during a
-     return, offline players, changed settings mid-wait).
+   - Done 2026-12-07: a pass through the code. Patches are applied one by one and name other mods on the same methods;
+     state for clients is written only on change; corner cases are covered by bot scenarios. Fixed: the lost-health
+     patch looked its field up by reflection every 20 ms; the drifter eyes patch wrote an attribute every frame for every
+     player (both client only, not seen in the game yet). Left as is: a `/rebirth target` choice survives a relog; zone
+     walls sort their boxes every frame.
    - Done 2026-12-07: `play.py --from` runs the stand-ins of the steps it skips, as a check does (`Stage.stand_ins`).
      Not tried in a session yet.
    - Done 2026-12-07: the revived player's own view turns to the caster, seen in the game.

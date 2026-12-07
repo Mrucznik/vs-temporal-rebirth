@@ -17,9 +17,13 @@ internal static class LostHealthBarPatch
     internal static GuiElementStatbar? Bar;
     internal static float LostShare;
 
+    // The game updates the health bar every 20 ms: the field is looked up once, not by reflection on each call.
+    private static readonly AccessTools.FieldRef<HudStatbar, GuiElementStatbar>? HealthBar =
+        AccessTools.DeclaredField(typeof(HudStatbar), "healthbar") is { } field ? AccessTools.FieldRefAccess<HudStatbar, GuiElementStatbar>(field) : null;
+
     private static void Postfix(HudStatbar __instance, ICoreClientAPI ___capi)
     {
-        if (Traverse.Create(__instance).Field("healthbar").GetValue() is not GuiElementStatbar bar
+        if (HealthBar?.Invoke(__instance) is not GuiElementStatbar bar
             || ___capi.World.Player?.Entity?.WatchedAttributes is not { } attributes
             || attributes.GetTreeAttribute("health") is not { } health)
         {

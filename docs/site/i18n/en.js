@@ -70,11 +70,11 @@
       lead: "The server owner picks one of the ready presets or sets everything up in the configurator. Click a preset to see what awaits a player after their last death.",
       rows: { form: "Form", where: "Place", time: "Time", back: "Return", ritual: "Ritual" },
       configure: "Open this preset in the configurator",
-      videos: { Ghost: "W4", Rift: "W15", Drifter: "M2-zombie", Exile: "M2-exile", Timeout: "W11", DontStarve: "W15", Hardcore: "M2-ban" },
+      videos: { Ghost: "W4", Rift: "W15", Drifter: "D4", Exile: "M2-exile", Timeout: "W11", DontStarve: "M6", Hardcore: "M2-ban" },
       captions: {
         Ghost: "A player dies and a wisp stays where they died.", Rift: "A friend performs a ritual at a temporal rift.",
-        Drifter: "A drifter throws stones and crawls when sneaking.", Exile: "In exile you play as usual, but far from your base and for a set time.",
-        Timeout: "A ritual at a rift lifts a ban.", DontStarve: "At a rift a ghost comes back alone or with a living player's help, paying with health.", Hardcore: "After the last death the server disconnects the player.",
+        Drifter: "A drifter walks into a rift and comes back in its own body, 2 health weaker.", Exile: "In exile you play as usual, but far from your base and for a set time.",
+        Timeout: "A ritual at a rift lifts a ban.", DontStarve: "A ghost hangs in a rift and comes back alone, a little weaker.", Hardcore: "After the last death the server disconnects the player.",
       },
       // Sentences from the preset's values (schema.js). s = all settings after the preset.
       form: (s) => ({
@@ -144,7 +144,8 @@
             { v: "W6", label: "As the ghost sees it", caption: "A ghost flies, cannot pass through walls and stops at the barrier." }] },
         { id: "Zombie", name: "Drifter", wiki: "Drifter",
           text: ["You walk the world in a drifter's body, and drifters take you for one of their own. You fight bare-handed and throw stones, but you cannot use items, build or open chests."],
-          media: [{ v: "W8", caption: "A drifter tries to open a chest and cannot." }] },
+          media: [{ v: "D1", caption: "A drifter walks, and crawls when sneaking." },
+            { v: "D2", label: "Stones", caption: "It throws its own stones; they vanish where they land." }] },
         { id: "Exile", name: "Exile", wiki: "Exile",
           text: ["You play as usual, but in a place the admin chose, usually far from your base, until the time is up."],
           media: [{ v: "M4", caption: "The barrier at the edge of exile and the timer at the top of the screen." },

@@ -116,6 +116,27 @@ def measure_seconds(file):
         return None
 
 
+def menu_shown(video, seconds, width, height):
+    """How many of five frames show the game's menu ("Game is still running"): its title strip and its "Back to Game" button
+    are opaque, so their colours hold on any scene. A client starts with the menu open; a clip of it once passed as OK."""
+    hits = 0
+    for i in range(5):
+        frame = video.with_suffix(f".menu{i}.png")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{seconds * (i + 0.5) / 5:.2f}", "-i", str(video), "-frames:v", "1",
+                        "-vf", "scale=1280:720", str(frame)], check=False)
+        if not frame.exists():
+            continue
+        found = []
+        for box, rgb in (("380x40+440+230", (71, 58, 43)), ("360x20+460+282", (96, 79, 63))):
+            out = subprocess.run(["convert", str(frame), "-crop", box, "+repage", "-scale", "1x1!", "-depth", "8", "txt:-"],
+                                 capture_output=True, text=True).stdout
+            got = re.search(r"\((\d+),(\d+),(\d+)", out.splitlines()[-1] if out else "")
+            found.append(bool(got) and all(abs(int(a) - b) <= 10 for a, b in zip(got.groups(), rgb)))
+        frame.unlink()
+        hits += all(found)
+    return hits
+
+
 def report(file, name, action=None, retimed=False, trim=(0.0, 0.0), captions=()):
     """Copies, measures and converts a recording. action = (begin, end) as clock times of the part to keep. True if it passes."""
     OUT.mkdir(parents=True, exist_ok=True)
@@ -168,7 +189,9 @@ def report(file, name, action=None, retimed=False, trim=(0.0, 0.0), captions=())
     sheet(target, picture)
     print(f"  GIF: {target}\n       {size:.1f} MB, {g['width']}x{g['height']}, {g['seconds']:.1f} s, {fps} klatek/s, {colors} kolorów{", odszumiony" if denoise else ""}, {g['exact'] / g['seconds']:.1f} różnych klatek/s")
     print(f"  Klatki do obejrzenia: {picture}")
-    good = {"płynność (co najmniej 15 różnych klatek/s)": smooth >= 15, f"rozmiar GIF-a (do {LIMIT_MB} MB)": size <= LIMIT_MB}
+    menu = menu_shown(copy, m["seconds"], m["width"], m["height"])
+    good = {"płynność (co najmniej 15 różnych klatek/s)": smooth >= 15, f"rozmiar GIF-a (do {LIMIT_MB} MB)": size <= LIMIT_MB,
+            f"bez menu gry na ekranie (menu w {menu} z 5 klatek)": menu == 0}
     for text, passed in good.items():
         print(f"  {'OK ' if passed else 'ZLE'}  {text}")
     print("  Reszty (czytelność, właściwa scena, czat) skrypt nie oceni: trzeba obejrzeć.")

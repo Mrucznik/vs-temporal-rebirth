@@ -76,11 +76,11 @@
       lead: "Właściciel serwera wybiera jeden z gotowych presetów albo ustawia wszystko sam w konfiguratorze. Kliknij preset, żeby zobaczyć, co czeka gracza po ostatniej śmierci.",
       rows: { form: "Forma", where: "Miejsce", time: "Czas", back: "Powrót", ritual: "Rytuał" },
       configure: "Otwórz ten preset w konfiguratorze",
-      videos: { Ghost: "W4", Rift: "W15", Drifter: "M2-zombie", Exile: "M2-exile", Timeout: "W11", DontStarve: "W15", Hardcore: "M2-ban" },
+      videos: { Ghost: "W4", Rift: "W15", Drifter: "D4", Exile: "M2-exile", Timeout: "W11", DontStarve: "M6", Hardcore: "M2-ban" },
       captions: {
         Ghost: "Gracz ginie, a w miejscu śmierci zostaje ognik.", Rift: "Przyjaciel odprawia rytuał przy wyrwie temporalnej.",
-        Drifter: "Dryfter rzuca kamieniami, a skradając się, czołga się po ziemi.", Exile: "Na wygnaniu grasz normalnie, ale daleko od bazy i przez określony czas.",
-        Timeout: "Rytuał przy wyrwie zdejmuje bana.", DontStarve: "Przy wyrwie duch wraca sam albo z pomocą żywego, płacąc zdrowiem.", Hardcore: "Po ostatniej śmierci serwer rozłącza gracza.",
+        Drifter: "Dryfter wchodzi w wyrwę i wraca do własnego ciała, słabszy o 2 zdrowia.", Exile: "Na wygnaniu grasz normalnie, ale daleko od bazy i przez określony czas.",
+        Timeout: "Rytuał przy wyrwie zdejmuje bana.", DontStarve: "Duch zawisa w wyrwie i wraca sam, trochę słabszy.", Hardcore: "Po ostatniej śmierci serwer rozłącza gracza.",
       },
       // Sentences from the preset's values (schema.js). s = all settings after the preset.
       form: (s) => ({
@@ -149,7 +149,8 @@
             { v: "W6", label: "Oczami ducha", caption: "Duch lata, nie przejdzie przez ścianę i zatrzymuje się na barierze." }] },
         { id: "Zombie", name: "Dryfter", wiki: "Drifter",
           text: ["Chodzisz po świecie w ciele dryftera, a dryftery biorą cię za swojego. Walczysz gołymi rękami i rzucasz kamieniami, ale nie użyjesz przedmiotów, niczego nie zbudujesz i nie otworzysz skrzyni."],
-          media: [{ v: "W8", caption: "Dryfter próbuje otworzyć skrzynię i nie może." }] },
+          media: [{ v: "D1", caption: "Dryfter chodzi, a skradając się, czołga się." },
+            { v: "D2", label: "Kamienie", caption: "Rzuca własnymi kamieniami; znikają tam, gdzie spadną." }] },
         { id: "Exile", name: "Wygnaniec", wiki: "Exile",
           text: ["Grasz normalnie, ale w miejscu wybranym przez admina, zwykle daleko od bazy, dopóki nie minie czas."],
           media: [{ v: "M4", caption: "Bariera na granicy wygnania i licznik u góry ekranu." },

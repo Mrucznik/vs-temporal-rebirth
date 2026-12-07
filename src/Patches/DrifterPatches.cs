@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using System.Reflection;
 using HarmonyLib;
 using Vintagestory.API.Common;
@@ -14,11 +15,33 @@ namespace TemporalRebirth.Patches;
 [HarmonyPatch(typeof(EntityBehaviorTemporalStabilityAffected), nameof(EntityBehaviorTemporalStabilityAffected.OnGameTick))]
 internal static class InstabilityPatch
 {
+    // The game eases its fog and glitches out over several seconds; a player just back from being a drifter would walk out
+    // of the rift still in red fog, so they are put out at once.
+    private static readonly string[] Effects = ["glitchEffectStrength", "fogEffectStrength", "rustPrecipColorStrength"];
+
+    // Client: entities whose stability this patch holds at zero, to hand it back when that ends.
+    private static readonly ConditionalWeakTable<Entity, object> Held = new();
+
     private static bool Prefix(EntityBehaviorTemporalStabilityAffected __instance)
     {
         Entity entity = __instance.entity;
-        if (entity is not EntityPlayer || entity.WatchedAttributes.GetString(ClientState.Unstable) == null)
+        if (entity is not EntityPlayer)
         {
+            return true;
+        }
+
+        if (entity.WatchedAttributes.GetString(ClientState.Unstable) == null)
+        {
+            if (entity.World.Side == EnumAppSide.Client && Held.Remove(entity))
+            {
+                // The server kept it whole the whole time (below); the value it sends again may come later than this.
+                __instance.OwnStability = 1;
+                foreach (string field in Effects)
+                {
+                    Traverse.Create(__instance).Field(field).SetValue(0.0);
+                }
+            }
+
             return true;
         }
 
@@ -33,6 +56,7 @@ internal static class InstabilityPatch
         }
 
         // Client: the server's 1 arrives once (it does not change after that), this holds it at zero for the effects.
+        Held.AddOrUpdate(entity, Held);
         __instance.OwnStability = 0;
         return true;
     }

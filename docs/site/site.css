@@ -68,6 +68,8 @@ main { position: relative; overflow-x: clip; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .facts { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: 16px; }
 .facts li::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 9px; transform: rotate(45deg) translateY(-2px); background: var(--rust); }
+.facts a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.facts a:hover { color: var(--text); }
 .hero-clip .clip-btn { box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 1px #5a3a26, 0 0 60px rgba(224, 130, 76, .18); }
 
 /* ---------- sections ---------- */
@@ -226,5 +228,5 @@ main { position: relative; overflow-x: clip; }
   .hero-gear { animation: none; }
   *, *::before, *::after { transition: none !important; }
 }
-.ribbon { position: absolute; top: 15px; right: -34px; width: 124px; transform: rotate(45deg); background: var(--ember); color: var(--deep);
-  font: 700 11.5px/1.7 var(--body); letter-spacing: .04em; text-align: center; box-shadow: 0 1px 4px rgba(0, 0, 0, .5); pointer-events: none; }
+.ribbon { position: absolute; top: 15px; right: -34px; width: 124px; transform: rotate(45deg); background: none; color: var(--ember); border-block: 1.5px solid var(--ember);
+  font: 700 11.5px/1.7 var(--body); letter-spacing: .04em; text-align: center; pointer-events: none; }

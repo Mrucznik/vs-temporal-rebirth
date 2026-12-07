@@ -70,22 +70,42 @@ window.TR_CAPTIONS = {
    "pl": "Bariera: nie wyjdziesz przed czasem"
   }
  ],
+ "M5": [
+  {
+   "at": 1.8,
+   "for": 3.2,
+   "en": "Three exiles in the afterlife",
+   "pl": "Trzech wygnańców w zaświatach"
+  },
+  {
+   "at": 5.2,
+   "for": 4,
+   "en": "The barrier does not let them out",
+   "pl": "Bariera ich nie wypuszcza"
+  },
+  {
+   "at": 11.47,
+   "for": 5,
+   "en": "Or a zone of land claims: the barrier on its border",
+   "pl": "Albo strefa z działek: bariera na jej granicy"
+  }
+ ],
  "M6": [
   {
-   "at": 3.19,
-   "for": 1.8,
+   "at": 3.14,
+   "for": 2.2,
    "en": "Last life lost: a ghost",
    "pl": "Ostatnie życie: duch"
   },
   {
-   "at": 5.0,
-   "for": 2.5,
-   "en": "The ghost goes into a rift",
-   "pl": "Duch wchodzi w wyrwę"
+   "at": 6.44,
+   "for": 3,
+   "en": "The ghost finds a rift",
+   "pl": "Duch znajduje wyrwę"
   },
   {
-   "at": 10.95,
-   "for": 2.5,
+   "at": 13.57,
+   "for": 3.5,
    "en": "Back alone, with less health",
    "pl": "Wraca sam, z mniejszym zdrowiem"
   }
@@ -128,8 +148,8 @@ window.TR_CAPTIONS = {
    "pl": "Do wyrwy"
   },
   {
-   "at": 7.37,
-   "for": 2.5,
+   "at": 7.45,
+   "for": 3,
    "en": "Back in your own body",
    "pl": "Z powrotem we własnym ciele"
   }
@@ -158,10 +178,28 @@ window.TR_CAPTIONS = {
  ],
  "W4": [
   {
-   "at": 3.79,
-   "for": 4,
+   "at": 3.51,
+   "for": 3.5,
    "en": "Others see a wisp",
    "pl": "Inni widzą ognik"
+  },
+  {
+   "at": 7.96,
+   "for": 3.5,
+   "en": "A gear in hand shows the echo",
+   "pl": "Z zębatką w ręce widać echo"
+  },
+  {
+   "at": 10.96,
+   "for": 3.5,
+   "en": "Ritual: look at the ghost, hold the gear",
+   "pl": "Rytuał: patrz na ducha, przytrzymaj zębatkę"
+  },
+  {
+   "at": 14.91,
+   "for": 3,
+   "en": "Back to life",
+   "pl": "Z powrotem wśród żywych"
   }
  ],
  "W5": [
@@ -181,17 +219,23 @@ window.TR_CAPTIONS = {
  "W6": [
   {
    "at": 1.8,
-   "for": 4,
-   "en": "A ghost: no walls, no way past the barrier",
-   "pl": "Duch: ani przez ściany, ani za barierę"
+   "for": 5,
+   "en": "A ghost flies, but the barrier holds it",
+   "pl": "Duch lata, ale bariera go trzyma"
   }
  ],
  "W7": [
   {
    "at": 1.8,
-   "for": 4,
+   "for": 3.5,
    "en": "A spectator flies through walls",
    "pl": "Obserwator przelatuje przez ściany"
+  },
+  {
+   "at": 4.84,
+   "for": 4.5,
+   "en": "and looks from under the ground",
+   "pl": "i patrzy spod ziemi"
   }
  ],
  "W9": [
@@ -218,10 +262,22 @@ window.TR_CAPTIONS = {
  ],
  "W11": [
   {
-   "at": 9.95,
+   "at": 6.07,
+   "for": 2.5,
+   "en": "Two players banned",
+   "pl": "Dwóch graczy ma bana"
+  },
+  {
+   "at": 8.26,
    "for": 4,
-   "en": "A ritual lifts the ban",
-   "pl": "Rytuał zdejmuje bana"
+   "en": "A ritual: choose whom to bring back",
+   "pl": "Rytuał: wybierz, kogo przywrócić"
+  },
+  {
+   "at": 18.9,
+   "for": 3.5,
+   "en": "Funia's ban is lifted",
+   "pl": "Ban Funi zdjęty"
   }
  ],
  "W14": [
@@ -234,28 +290,22 @@ window.TR_CAPTIONS = {
  ],
  "W15": [
   {
-   "at": 3.14,
+   "at": 3.29,
    "for": 2.5,
    "en": "Last life lost: a ghost",
    "pl": "Ostatnie życie: duch"
   },
   {
-   "at": 4.07,
-   "for": 2.5,
-   "en": "A gear in hand shows the echo",
-   "pl": "Z zębatką w ręce widać echo"
-  },
-  {
-   "at": 4.87,
-   "for": 3,
+   "at": 5.79,
+   "for": 4,
    "en": "A ritual at a rift",
    "pl": "Rytuał przy wyrwie"
   },
   {
-   "at": 10.4,
-   "for": 2.5,
-   "en": "Back to life",
-   "pl": "Z powrotem wśród żywych"
+   "at": 14.21,
+   "for": 3,
+   "en": "Funia is back, next to you",
+   "pl": "Funia wraca obok ciebie"
   }
  ],
  "W16": [
@@ -286,10 +336,36 @@ window.TR_CAPTIONS = {
  ],
  "W17": [
   {
-   "at": 12.0,
+   "at": 2.0,
+   "for": 3,
+   "en": "Two ghosts far away",
+   "pl": "Dwa duchy daleko stąd"
+  },
+  {
+   "at": 5.0,
+   "for": 4.5,
+   "en": "A ritual anywhere: choose who comes back",
+   "pl": "Rytuał wszędzie: wybierz, kto wraca"
+  },
+  {
+   "at": 15.94,
    "for": 3,
    "en": "Funia is back, next to you",
    "pl": "Funia wraca obok ciebie"
+  }
+ ],
+ "W19": [
+  {
+   "at": 0.8,
+   "for": 3,
+   "en": "A ritual at the altar",
+   "pl": "Rytuał przy ołtarzu"
+  },
+  {
+   "at": 4.06,
+   "for": 3.5,
+   "en": "Back from far away, beside the caster",
+   "pl": "Wraca z daleka, obok przyjaciela"
   }
  ]
 };

@@ -406,6 +406,89 @@ def glide(s, who, dx, dy, dz, seconds):
         raise Failed(who.name + " did not finish gliding")
 
 
+def stroll(s, who, dx, dz, seconds):
+    """A few steps on the ground with the walk animation (helper /trt stroll); waits until done."""
+    since = s.w.server.mark()
+    s.w.trt(f"stroll {who.name} {round(dx)} {round(dz)} {int(seconds * 1000)}")
+    if not s.w.server.wait("STROLLED " + who.name + "$", since, seconds + 10):
+        raise Failed(who.name + " did not finish strolling")
+
+
+class Follow:
+    """Turns the camera after a player while the block runs: the view's yaw is read from the server and the mouse moves
+    by part of the rest of the angle, so the turn stays smooth. `forward` and `right` are the view's directions on the
+    ground at the start (Ctx.vectors()); angles are counted from there, positive to the right, and the game's yaw is
+    matched to them by measuring which way a mouse move to the right turns it. No guess about the game's yaw convention."""
+
+    def __init__(self, s, d, who, forward, right, share=0.25):
+        self.s, self.d, self.who, self.share = s, d, who, share
+        self.forward, self.right = forward, right
+        self.stop = threading.Event()
+
+    def yaw(self):
+        return self.s.w.trt("view " + self.s.camera.name)["yaw"]
+
+    @staticmethod
+    def wrap(a):
+        return (a + math.pi) % (2 * math.pi) - math.pi
+
+    def want(self):
+        # `who` is a player, or a fixed point (x, z) such as a rift.
+        a = self.who.state() if hasattr(self.who, "state") else {"x": self.who[0], "z": self.who[1]}
+        c = self.s.camera.state()
+        dx, dz = a["x"] - c["x"], a["z"] - c["z"]
+        ahead = dx * self.forward[0] + dz * self.forward[1]
+        side = dx * self.right[0] + dz * self.right[1]
+        return self.start + self.sign * math.atan2(side, ahead)
+
+    # Radians a pixel of mouse to the right, measured once per client (calibrate() before a recording, so the film shows
+    # no twitch).
+    per_px = None
+
+    @classmethod
+    def calibrate(cls, s, d):
+        if cls.per_px is not None:
+            return cls.per_px
+        view = lambda: s.w.trt("view " + s.camera.name)["yaw"]
+        for wait in (0.6, 1.0, 1.5):
+            before = view()
+            d.look(80, 0, wait)
+            turned = cls.wrap(view() - before)
+            d.look(-80, 0, wait)
+            if abs(turned) >= 0.02:
+                break
+        else:
+            raise Failed("the camera did not turn when measured")
+        cls.per_px = turned / 80
+        log(f"follow: {cls.per_px:.5f} rad a pixel")
+        return cls.per_px
+
+    def __enter__(self):
+        self.per_px = Follow.calibrate(self.s, self.d)
+        self.sign = 1 if self.per_px > 0 else -1
+        self.start = self.yaw()
+        self.thread = threading.Thread(target=self.run, daemon=True)
+        self.thread.start()
+        return self
+
+    def run(self):
+        while not self.stop.is_set():
+            try:
+                off = self.wrap(self.want() - self.yaw())
+                # Dead zone: small offsets are fine, and chasing them makes the picture shake.
+                if abs(off) > 0.06:
+                    px = int(max(-40, min(40, off * self.share / self.per_px)))
+                    if px:
+                        self.d.look(px, 0, 0.03)
+            except Exception:
+                pass
+            time.sleep(0.05)
+
+    def __exit__(self, *exc):
+        self.stop.set()
+        self.thread.join(5)
+
+
 def ghost_scene(s, d):
     """Funia as a ghost 5 blocks ahead, level camera, gear in hand: the echo, ready to be looked at."""
     meadow(s)

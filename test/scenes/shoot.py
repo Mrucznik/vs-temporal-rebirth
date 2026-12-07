@@ -13,7 +13,7 @@ import argparse, base64, contextlib, json, math, signal, sys, time
 from pathlib import Path
 
 import auto, clip
-from auto import GROUND, LEVEL, Client, Display, Sink, aim, close_dialogs, dismiss_intro, film, glide, join, log, restore_screen
+from auto import GROUND, LEVEL, Client, Display, Follow, Sink, aim, close_dialogs, dismiss_intro, film, glide, join, log, restore_screen, stroll
 from play import meadow, point
 from stage import AIR, GRASS, STONE, Camera, Failed, Stage, harness, use
 
@@ -168,6 +168,7 @@ class Ctx:
         file = RAW / f"{name}-{time.strftime('%H%M%S')}.mkv"
         # The intro dialog can pop up after a death or a respawn; never film it.
         dismiss_intro(self.d, 1)
+        self.d.close_menu()
         recorder = self.film(file)
         time.sleep(0.8)
         try:
@@ -387,28 +388,144 @@ def m4(c):
     s.back(c.cam)
 
 
+def in_parts(c, name, folder, parts, trim=(0.4, 0.5)):
+    """One clip made of several recordings: `parts` are (setup, film) pairs; setup runs off camera, film is recorded.
+    The captions of each part follow on after the parts before it."""
+    RAW.mkdir(parents=True, exist_ok=True)
+    stamp = time.strftime('%H%M%S')
+    files, captions, offset = [], [], 0.0
+    for i, (setup, part) in enumerate(parts):
+        if setup:
+            setup()
+        dismiss_intro(c.d, 1)
+        c.d.close_menu()
+        file = RAW / f"{name}-{stamp}-{i}.mkv"
+        recorder = c.film(file)
+        time.sleep(0.8)
+        try:
+            part()
+        finally:
+            recorder.communicate(b"q", timeout=30)
+        captions += [{**x, "at": round(x["at"] + offset, 2)} for x in c.captions]
+        offset += clip.measure(file)["seconds"]
+        files.append(file)
+    listing = RAW / f"{name}-{stamp}.txt"
+    listing.write_text("".join(f"file '{f}'\n" for f in files))
+    joined = RAW / f"{name}-{stamp}.mkv"
+    clip.run("ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(joined))
+    c.captions = captions
+    c.finish(name, folder, joined, trim)
+
+
+def run_to_edge(d, seconds):
+    """Sprints straight ahead (into the barrier) and keeps pushing."""
+    d.x("keydown", "ctrl")
+    d.x("keydown", "w")
+    try:
+        time.sleep(seconds)
+    finally:
+        d.x("keyup", "w")
+        d.x("keyup", "ctrl")
+
+
+@scene("M5", "modpage")
+def m5(c):
+    """Afterlife: three exiles stand in a marked place, the barrier around them; the camera (third person) runs into it
+    and stops. Then the same in a zone made of land claims."""
+    s, d = c.s, c.d
+    people = {}
+
+    def setup_sphere():
+        funia = c.base("Afterlife", people=("Funia", "Mira"), clock="13:00", mow=24,
+                       **{"Place.At": "Fixed", "Place.Radius": 7, "Return.DieAtEnd": "false"})
+        mira = s.bots["Mira"]
+        people.update(funia=funia, mira=mira)
+        point(s, funia, "start")
+        for bot in (funia, mira, c.cam):
+            s.lose(bot, "Survival")
+        time.sleep(1.5)
+        (fx, fz), (sx, sz) = c.vectors()
+        away(c, "Finn")
+        # The two a little ahead on both sides, so the run passes between them.
+        s.beside(funia, c.cam, round(fx * 2 + sx * 2), 0, round(fz * 2 + sz * 2))
+        s.beside(mira, c.cam, round(fx * 2 - sx * 2), 0, round(fz * 2 - sz * 2))
+        s.w.trt(f"face Funia {c.cam.name}")
+        s.w.trt(f"face Mira {c.cam.name}")
+        aim(s, d, LEVEL)
+        third_person(d)
+
+    def sphere():
+        time.sleep(1.0)
+        c.caption("Three exiles in the afterlife", "Trzech wygnańców w zaświatach", 3.2)
+        time.sleep(3.4)
+        c.caption("The barrier does not let them out", "Bariera ich nie wypuszcza", 4)
+        run_to_edge(d, 3.0)
+        time.sleep(1.2)
+
+    def setup_zone():
+        first_person(d)
+        s.back(c.cam, people["funia"], people["mira"])
+        finn = c.base("Afterlife", people=("Finn",), clock="13:00", dist=2, mow=30, **{"Place.At": "Zone", "Return.DieAtEnd": "false"})
+        # Two claims side by side, the start in the middle of the first: the zone is not round.
+        s.put(finn, 0, 0)
+        point(s, finn, "start")
+        s.w.trt("claim Finn afterlife 8 false")
+        s.put(finn, 16, 6, of=finn)
+        s.w.trt("claim Finn afterlife 8 false")
+        s.lose(c.cam, "Survival")
+        time.sleep(2.5)
+        away(c, "Finn")
+        log(f"M5 zone: camera {c.cam.state()}")
+        aim(s, d, LEVEL)
+        third_person(d)
+
+    def zone():
+        time.sleep(1.0)
+        c.caption("Or a zone of land claims: the barrier on its border", "Albo strefa z działek: bariera na jej granicy", 5)
+        run_to_edge(d, 4.5)
+        time.sleep(1.2)
+
+    try:
+        in_parts(c, "M5", "modpage", [(setup_sphere, sphere), (setup_zone, zone)])
+    finally:
+        first_person(d)
+        s.back(c.cam)
+
+
 @scene("M6", "modpage")
 def m6(c):
-    """DontStarve: the ghost flies into a rift beside it and comes back alone, a little weaker."""
+    """DontStarve: the ghost (an echo: the camera holds a gear) flies to a rift off to the side, the camera turning after
+    it; it comes back alone, a little weaker, and steps out of the rift."""
     s, d = c.s, c.d
-    funia = c.base("DontStarve", dist=6)
+    funia = c.base("DontStarve", clock="15:30", dist=6)
+    c.gears(1)
     (fx, fz), (sx, sz) = c.vectors()
     away(c, "Finn")
     s.w.trt("clearrifts")
-    d.key("2")
+    d.key("1")
+    time.sleep(0.8)
     aim(s, d, LEVEL)
+    rift = (round(sx * 7 + fx * 7), round(sz * 7 + fz * 7))
     with c.recording("M6", "modpage"):
         time.sleep(0.6)
         c.make_ghost(funia)
-        c.caption("Last life lost: a ghost", "Ostatnie życie: duch", 1.8)
-        time.sleep(0.6)
-        s.w.trt(f"riftnear {c.cam.name} {round(sx * 3 + fx * 6)} 1 {round(sz * 3 + fz * 6)} 3")
-        time.sleep(1.2)
-        c.caption("The ghost goes into a rift", "Duch wchodzi w wyrwę")
-        glide(s, funia, sx * 3, 1, sz * 3, 1.8)
-        funia.until(mode="Survival", alive=True, timeout=20)
-        c.caption("Back alone, with less health", "Wraca sam, z mniejszym zdrowiem")
-        time.sleep(2.5)
+        c.caption("Last life lost: a ghost", "Ostatnie życie: duch", 2.2)
+        time.sleep(1.0)
+        s.w.trt(f"riftnear {c.cam.name} {rift[0]} 1 {rift[1]} 3")
+        time.sleep(1.0)
+        with Follow(s, d, funia, (fx, fz), (sx, sz)):
+            c.caption("The ghost finds a rift", "Duch znajduje wyrwę", 3)
+            a, cam = funia.state(), c.cam.state()
+            glide(s, funia, cam["x"] + rift[0] - a["x"], 1, cam["z"] + rift[1] - a["z"], 2.6)
+            funia.until(mode="Survival", alive=True, timeout=20)
+            c.caption("Back alone, with less health", "Wraca sam, z mniejszym zdrowiem", 3.5)
+            time.sleep(0.8)
+            # A couple of steps out of the rift, towards the camera's side.
+            a, cam = funia.state(), c.cam.state()
+            n = math.hypot(cam["x"] - a["x"], cam["z"] - a["z"]) or 1
+            stroll(s, funia, 2.5 * (cam["x"] - a["x"]) / n, 2.5 * (cam["z"] - a["z"]) / n, 1.4)
+            time.sleep(1.8)
+    d.key("2")
     s.w.trt("clearrifts")
 
 
@@ -490,19 +607,36 @@ def w3b(c):
 
 @scene("W4", "wiki")
 def w4(c):
-    # Another player sees only a wisp: nothing in hand. It drifts up and aside.
+    """The ghost as others see it: with nothing in hand a wisp; with a gear in hand the echo, its silhouette; then the
+    ritual next to it, looking at it, and it comes back."""
     s, d = c.s, c.d
-    funia = c.base(dist=7)
+    # The Ghost preset's own ritual (scenes pin rituals at rifts for Ghost otherwise): next to the ghost, back in place.
+    funia = c.base(clock="15:30", dist=6, **{"Ritual.Where": "NearPlayer", "Ritual.ReviveAt": "InPlace"})
+    c.gears(1)
     (fx, fz), (sx, sz) = c.vectors()
     away(c, "Finn")
+    d.key("2")
+    time.sleep(1)
+    aim(s, d, LEVEL)
     with c.recording("W4", "wiki"):
-        time.sleep(1.2)
+        time.sleep(1.0)
         c.make_ghost(funia)
-        c.caption("Others see a wisp", "Inni widzą ognik", 4)
-        time.sleep(1.5)
-        glide(s, funia, sx * 3, 1.5, sz * 3, 2.5)
-        glide(s, funia, -sx * 6, 0.5, -sz * 6, 3.5)
-        time.sleep(1)
+        c.caption("Others see a wisp", "Inni widzą ognik", 3.5)
+        glide(s, funia, sx * 2.5, 1.5, sz * 2.5, 2.2)
+        glide(s, funia, -sx * 2.5, -1.5, -sz * 2.5, 2.0)
+        d.key("1")
+        c.caption("A gear in hand shows the echo", "Z zębatką w ręce widać echo", 3.5)
+        time.sleep(3.0)
+        c.caption("Ritual: look at the ghost, hold the gear", "Rytuał: patrz na ducha, przytrzymaj zębatkę", 3.5)
+        done = lambda: funia.state()["mode"] == "Survival" and funia.state()["alive"]
+        if not c.hold_gear(done, 8, LEVEL):
+            log("W4: the held gear did nothing; the helper does the ritual")
+            s.w.trt("gear " + c.cam.name)
+        funia.until(mode="Survival", alive=True, timeout=30)
+        c.caption("Back to life", "Z powrotem wśród żywych", 3)
+        aim(s, d, LEVEL, 0.04)
+        time.sleep(3)
+    d.key("2")
 
 
 @scene("W5", "wiki")
@@ -527,15 +661,13 @@ def w5(c):
     d.key("2")
 
 
-def ghost_view(c, name, form, radius, keys, seconds, rise=0.0, caption=None):
+def own_ghost(c, form, radius, mow, clock="15:30"):
+    """The camera itself out of lives as a ghost or spectator, on open mown ground; returns the view's vectors."""
     s, d = c.s, c.d
-    # Open ground well past the edge, so no hill stands between the camera and the barrier.
-    c.base(clock=DUSK, dist=6, mow=radius + 20, **{"OutOfLives": form, "Place.At": "Body", "Place.Radius": radius})
-    (fx, fz), _ = c.vectors()
+    c.base(clock=clock, dist=6, mow=mow, **{"OutOfLives": form, "Place.At": "Body", "Place.Radius": radius})
+    vectors = c.vectors()
     away(c, "Finn")
     away(c, "Funia")
-    cx, cz = round(fx * 7), round(fz * 7)
-    s.box(c.cam, STONE, cx - 3, 0, cz - 3, cx + 3, 6, cz + 3)
     s.w.console(f"/rebirth setlives {c.cam.name} 1")
     c.cam.until(lives=1)
     c.cam.kill()
@@ -543,34 +675,66 @@ def ghost_view(c, name, form, radius, keys, seconds, rise=0.0, caption=None):
     time.sleep(2.5)
     dismiss_intro(d, 4)
     aim(s, d, LEVEL)
-    with c.recording(name, "wiki"):
-        time.sleep(1)
-        if caption:
-            c.caption(*caption, seconds=4)
-        if rise:
-            # Up first, over the wall, then straight on: square to the barrier, not into its curved top.
-            d.x("keydown", "space")
-            time.sleep(rise)
-            d.x("keyup", "space")
-        for key in keys:
-            d.x("keydown", key)
-        try:
-            time.sleep(seconds)
-        finally:
-            for key in keys:
-                d.x("keyup", key)
-        time.sleep(1)
-    s.back(c.cam)
+    return vectors
 
 
 @scene("W6", "wiki")
 def w6(c):
-    ghost_view(c, "W6", "Ghost", 14, ["w"], 7.5, rise=1.5, caption=("A ghost: no walls, no way past the barrier", "Duch: ani przez ściany, ani za barierę"))
+    """Through a ghost's eyes: from the middle of its place it flies out in a widening spiral, turning all the time,
+    until the barrier stops it."""
+    s, d = c.s, c.d
+    own_ghost(c, "Ghost", 12, 34)
+    per_px = Follow.calibrate(s, d)
+    with c.recording("W6", "wiki"):
+        time.sleep(1)
+        c.caption("A ghost flies, but the barrier holds it", "Duch lata, ale bariera go trzyma", 5)
+        d.x("keydown", "w")
+        try:
+            # A turn that slows down: a spiral that opens until it meets the edge (12 blocks out).
+            end = time.monotonic() + 9
+            rate = 1.6
+            while time.monotonic() < end:
+                d.look(int(rate * 0.1 / abs(per_px)), 0, 0.03)
+                rate = max(0.15, rate * 0.955)
+                time.sleep(0.07)
+        finally:
+            d.x("keyup", "w")
+        time.sleep(1.2)
+    s.back(c.cam)
 
 
 @scene("W7", "wiki")
 def w7(c):
-    ghost_view(c, "W7", "Spectator", 0, ["w"], 6, caption=("A spectator flies through walls", "Obserwator przelatuje przez ściany"))
+    """A spectator: flies straight through a stone wall, then sinks into the ground and looks around under it."""
+    s, d = c.s, c.d
+    (fx, fz), (sx, sz) = own_ghost(c, "Spectator", 0, 24)
+    # A wall across the way, 5 ahead: 2 thick, 9 wide, 6 high.
+    for a in (5, 6):
+        for b in range(-4, 5):
+            x, z = round(fx * a + sx * b), round(fz * a + sz * b)
+            s.box(c.cam, STONE, x, 0, z, x, 5, z)
+    aim(s, d, LEVEL)
+    per_px = Follow.calibrate(s, d)
+    with c.recording("W7", "wiki"):
+        time.sleep(1)
+        c.caption("A spectator flies through walls", "Obserwator przelatuje przez ściany", 3.5)
+        d.x("keydown", "w")
+        try:
+            time.sleep(3.0)
+        finally:
+            d.x("keyup", "w")
+        c.caption("and looks from under the ground", "i patrzy spod ziemi", 4.5)
+        d.x("keydown", "shift")
+        try:
+            time.sleep(1.4)
+        finally:
+            d.x("keyup", "shift")
+        # Look around down there: a slow half turn.
+        for _ in range(30):
+            d.look(int(0.1 / abs(per_px)), 0, 0.03)
+            time.sleep(0.07)
+        time.sleep(1.0)
+    s.back(c.cam)
 
 
 @scene("W8", "wiki")
@@ -653,29 +817,64 @@ def w14(c):
     timer_scene(c, "W14", {"Return.DieAtEnd": "false"}, 12)
 
 
+def chooser_row(row, rows):
+    """Screen point of the name button in row `row` of the ritual chooser (src/Client/RitualChooser.cs): an autosized
+    dialog in the middle, 20 padding, title bar 31, rows 34 apart from 37, buttons 190 wide, at the client's GUI scale."""
+    scale = json.loads((auto.CLIENT / "clientsettings.json").read_text())["floatSettings"].get("guiScale", 1.0)
+    w, h = 500 + 40, 37 + 34 * rows + 8 + 28 + 40
+    left, top = (auto.WIDTH - w * scale) / 2, (auto.HEIGHT - h * scale) / 2
+    return round(left + (20 + 95) * scale), round(top + (20 + 37 + 34 * row + 14) * scale)
+
+
+def pick_in_chooser(c, row, rows, name):
+    """Moves the pointer to a row of the open chooser and clicks; on this display the pointer is not drawn and the click
+    may not reach the game, so the helper then makes the same pick (and closes the window, as a click would)."""
+    d = c.d
+    x, y = chooser_row(row, rows)
+    for k in range(9):
+        d.x("mousemove", str(x - 120 + 15 * k), str(round(y + 60 - 7.5 * k)))
+        time.sleep(0.06)
+    time.sleep(0.7)
+    d.x("click", "1")
+    time.sleep(1.5)
+    if c.s.w.trt(f"choose {c.cam.name} {name}")["used"]:
+        log(f"the click missed the chooser; the helper picked {name}")
+    d.x("mousemove", str(auto.WIDTH // 2), str(auto.HEIGHT // 2))
+
+
 @scene("W11", "wiki")
 def w11(c):
+    """Timeout with two banned players: the ritual opens a chooser, the click picks Funia, Funia comes back."""
     s, d = c.s, c.d
-    funia = c.base("Timeout", dist=6, **{"Ritual.Where": "Anywhere", "Ritual.CanLiftBan": "true", "Ritual.ReviveAt": "Caster"})
+    funia = c.base("Timeout", people=("Funia", "Mira"), dist=6, **{"Ritual.Where": "Anywhere", "Ritual.CanLiftBan": "true", "Ritual.ReviveAt": "Caster"})
+    mira = s.bots["Mira"]
     c.gears(1)
-    s.w.console("/rebirth setlives Funia 1")
-    funia.until(lives=1)
-    funia.kill()
-    time.sleep(4)
+    # The chooser lists them by the time of death: Funia first.
+    for bot in (funia, mira):
+        s.w.console(f"/rebirth setlives {bot.name} 1")
+        bot.until(lives=1)
+        bot.kill()
+        time.sleep(2.5)
+    time.sleep(1.5)
     d.key("1")
     time.sleep(0.5)
     c.chat(True)
     with c.recording("W11", "wiki"):
         time.sleep(1)
-        c.type("/rebirth ghosts", 2)
-        c.type("/rebirth target Funia", 2)
-        c.caption("A ritual lifts the ban", "Rytuał zdejmuje bana", 4)
-        c.hold_gear(lambda: "Funia" not in s.w.trt("players") and False, 5)
-        time.sleep(0.5)
+        c.type("/rebirth ghosts", 2.5)
+        c.caption("Two players banned", "Dwóch graczy ma bana", 2.5)
+        c.chat(False)
+        c.caption("A ritual: choose whom to bring back", "Rytuał: wybierz, kogo przywrócić", 4)
+        c.hold_gear(lambda: False, 4.5)
+        time.sleep(1.5)
+        pick_in_chooser(c, 0, 2, "Funia")
+        c.caption("Funia's ban is lifted", "Ban Funi zdjęty", 3.5)
         funia.join()
         time.sleep(4)
-    c.chat(False)
     d.key("2")
+    s.w.console("/rebirth revive Mira")
+    time.sleep(1)
+    mira.join()
 
 
 @scene("W12", "wiki")
@@ -718,12 +917,41 @@ def w13(c):
 
 @scene("W15", "wiki")
 def w15(c):
-    def rift(c, funia):
-        (fx, fz), (sx, sz) = c.vectors()
-        c.s.w.trt(f"riftnear {c.cam.name} {round(sx * 4 + fx * 2)} 1 {round(sz * 4 + fz * 2)} 3")
-    revive_by_gear(c, "W15", "wiki", config={"Ritual.Where": "Rift", "Ritual.ReviveAt": "Caster"}, before=rift, fly=False,
-                   ritual=("A ritual at a rift", "Rytuał przy wyrwie"))
-    c.s.w.trt("clearrifts")
+    """A ritual at a rift: the ghost in front, the rift off to the side; the camera turns to the rift, holds the gear
+    there, and the ghost comes back next to it."""
+    s, d = c.s, c.d
+    funia = c.base("Rift", clock="15:30", dist=6, **{"Ritual.Where": "Rift", "Ritual.ReviveAt": "Caster"})
+    c.gears(1)
+    (fx, fz), (sx, sz) = c.vectors()
+    away(c, "Finn")
+    s.w.trt("clearrifts")
+    ox, oz = round(sx * 5 + fx * 3), round(sz * 5 + fz * 3)
+    s.w.trt(f"riftnear {c.cam.name} {ox} 1 {oz} 3")
+    cam = c.cam.state()
+    rift = (cam["x"] + ox, cam["z"] + oz)
+    d.key("1")
+    time.sleep(1)
+    aim(s, d, LEVEL)
+    Follow.calibrate(s, d)
+    with c.recording("W15", "wiki"):
+        time.sleep(0.8)
+        c.make_ghost(funia)
+        c.caption("Last life lost: a ghost", "Ostatnie życie: duch", 2.5)
+        time.sleep(2.5)
+        c.caption("A ritual at a rift", "Rytuał przy wyrwie", 4)
+        with Follow(s, d, rift, (fx, fz), (sx, sz), share=0.2):
+            time.sleep(2.8)
+        done = lambda: funia.state()["mode"] == "Survival" and funia.state()["alive"]
+        if not c.hold_gear(done, 8):
+            log("W15: the held gear did nothing; the helper does the ritual")
+            s.w.trt("gear " + c.cam.name)
+        funia.until(mode="Survival", alive=True, timeout=30)
+        # The used-up gear leaves the arm raised in the corner; an empty slot lowers it.
+        d.key("2")
+        c.caption("Funia is back, next to you", "Funia wraca obok ciebie", 3)
+        aim(s, d, LEVEL, 0.04)
+        time.sleep(3)
+    s.w.trt("clearrifts")
 
 
 @scene("W16", "wiki")
@@ -744,26 +972,34 @@ def w16(c):
 
 @scene("W17", "wiki")
 def w17(c):
+    """Anywhere: two ghosts far away; the gear held anywhere opens the chooser, and Funia, the one picked, comes back."""
     s, d = c.s, c.d
-    funia = c.base(dist=6, **{"Ritual.Where": "Anywhere", "Ritual.ReviveAt": "Caster"})
+    funia = c.base(clock="15:30", people=("Funia", "Mira"), dist=6, **{"Ritual.Where": "Anywhere", "Ritual.ReviveAt": "Caster"})
+    mira = s.bots["Mira"]
     c.gears(1)
-    c.make_ghost(funia)
+    for bot in (funia, mira):
+        c.make_ghost(bot)
+        time.sleep(1)
     s.beside(funia, c.cam, 90, 3, 0)
+    s.beside(mira, c.cam, -90, 3, 40)
     away(c, "Finn") if "Finn" in s.bots else None
     d.key("1")
     time.sleep(1)
     aim(s, d, LEVEL)
-    c.chat(True)
     with c.recording("W17", "wiki"):
+        time.sleep(1.2)
+        c.caption("Two ghosts far away", "Dwa duchy daleko stąd", 3)
+        time.sleep(3)
+        c.caption("A ritual anywhere: choose who comes back", "Rytuał wszędzie: wybierz, kto wraca", 4.5)
+        c.hold_gear(lambda: False, 4.5)
         time.sleep(1.5)
-        c.type("/rebirth target Funia", 2.5)
-        c.hold_gear(lambda: funia.state()["mode"] == "Survival" and funia.state()["alive"], 8)
+        pick_in_chooser(c, 0, 2, "Funia")
         funia.until(mode="Survival", alive=True, timeout=30)
         c.caption("Funia is back, next to you", "Funia wraca obok ciebie", 3)
         aim(s, d, LEVEL, 0.04)
         time.sleep(3)
-    c.chat(False)
     d.key("2")
+    s.back(mira)
 
 
 def import_code(preset, **values):
@@ -899,7 +1135,8 @@ def d2(c):
     """The drifter throws its stones at a living player the game's way: stones of the rock here in the hotbar, a hold of
     the right button, the throw; landed stones vanish."""
     s, d = c.s, c.d
-    c.base("Drifter", clock="17:30", dist=7)
+    # Midday: at dusk the zero stability's darkness left only a black screen.
+    c.base("Drifter", clock="12:30", dist=6)
     s.lose(c.cam, "Survival")
     s.age_revive()
     end = time.monotonic() + 15
@@ -951,11 +1188,11 @@ def d3(c):
     s.back(funia)
 
 
-@scene("D4", "modpage")
+@scene("D4", "modpage", mods=("unstable",))
 def d4(c):
     """The drifter walks into a rift, the bar fills, and it comes back in its own body (third person)."""
     s, d = c.s, c.d
-    c.base("Drifter", clock="17:30", people=(), mow=16)
+    c.base("Drifter", clock="12:30", people=(), mow=16)
     s.w.trt("clearrifts")
     s.lose(c.cam, "Survival")
     s.age_revive()
@@ -976,58 +1213,79 @@ def d4(c):
             finally:
                 d.x("keyup", "w")
             c.cam.until(form=None, mode="Survival", alive=True, timeout=25)
-            c.caption("Back in your own body", "Z powrotem we własnym ciele", 2.5)
+            c.caption("Back in your own body", "Z powrotem we własnym ciele", 3)
+            time.sleep(0.8)
+            # A couple of steps out of the rift.
+            d.x("keydown", "w")
+            try:
+                time.sleep(1.0)
+            finally:
+                d.x("keyup", "w")
             time.sleep(2.5)
     finally:
         first_person(d)
         s.w.trt("clearrifts")
 
 
-def altar(c, ahead):
-    """A small shrine `ahead` blocks in front of the camera, from the game's own blocks: a white marble floor, a dais, the
-    game's altar block in the middle, red marble pillars at the corners with torches. Returns the altar's offset."""
+def altar(c, ahead, side=0):
+    """A small shrine `ahead` blocks in front of the camera and `side` to its right, from the game's own blocks: a white
+    marble floor, a dais, the game's altar block in the middle, and red marble pillars with torches at the two back
+    corners only, so nothing stands between the camera and the altar. Offsets are taken along the view. Returns the
+    altar's offset from the camera."""
     s = c.s
-    (fx, fz), _ = c.last_vectors
-    x, z = round(fx * ahead), round(fz * ahead)
-    box = lambda code, x1, y1, z1, x2, y2, z2: s.w.trt(f"box {c.cam.name} game:{code} {x + x1} {y1} {z + z1} {x + x2} {y2} {z + z2}")
-    box("polishedrockold-cobbled-whitemarble", -3, -1, -3, 3, -1, 3)
-    box("rockpolished-whitemarble", -1, 0, -1, 1, 0, 1)
-    box("altar-north", 0, 1, 0, 0, 1, 0)
-    for dx in (-3, 3):
-        for dz in (-3, 3):
-            box("polishedrockold-full-redmarble", dx, 0, dz, dx, 2, dz)
-            box("torch-basic-lit-up", dx, 3, dz, dx, 3, dz)
+    (fx, fz), (sx, sz) = c.last_vectors
+    at = lambda a, b: (round(fx * a + sx * b), round(fz * a + sz * b))
+    x, z = at(ahead, side)
+    box = lambda code, x1, y1, z1, x2, y2, z2: s.w.trt(f"box {c.cam.name} game:{code} {x1} {y1} {z1} {x2} {y2} {z2}")
+    box("polishedrockold-cobbled-whitemarble", x - 3, -1, z - 3, x + 3, -1, z + 3)
+    box("rockpolished-whitemarble", x - 1, 0, z - 1, x + 1, 0, z + 1)
+    box("altar-north", x, 1, z, x, 1, z)
+    for b in (-3, 3):
+        px, pz = at(ahead + 3, side + b)
+        box("polishedrockold-full-redmarble", px, 0, pz, px, 2, pz)
+        box("torch-basic-lit-up", px, 3, pz, px, 3, pz)
     return x, z
 
 
 @scene("W19", "wiki")
 def w19(c):
     """A ritual at a marked place: an altar. Funia is a ghost far away; Finn, at the altar with a gear, brings her back
-    and she appears beside him (Ritual.ReviveAt Caster)."""
+    and she appears beside him (Ritual.ReviveAt Caster). The altar stands a little to the left, the camera sees it whole."""
     s, d = c.s, c.d
-    funia = c.base("Ghost", clock="16:30", people=("Funia",), mow=16, **{"Ritual.Where": "FixedPlace", "Ritual.ReviveAt": "Caster", "Time.Duration": "forever"})
+    funia = c.base("Ghost", clock="15:30", people=("Funia",), mow=16, **{"Ritual.Where": "FixedPlace", "Ritual.ReviveAt": "Caster", "Time.Duration": "forever"})
     (fx, fz), (sx, sz) = c.vectors()
     finn = s.bots["Finn"]
     # Funia dies far from here: the altar works wherever the ghost is.
     s.beside(funia, c.cam, 70, 0, 70)
     time.sleep(1)
     c.make_ghost(funia)
-    ax, az = altar(c, 10)
-    # Finn stands on the dais beside the altar, between the front pillars and in sight, and marks the place.
-    s.beside(finn, c.cam, round(fx * 9 + sx * 1), 1, round(fz * 9 + sz * 1))
+    altar(c, 8, -1)
+    # Finn on the dais, right of the altar block, facing the camera; the place is marked where he stands.
+    s.beside(finn, c.cam, round(fx * 8 + sx * 0), 1, round(fz * 8 + sz * 0))
     time.sleep(1)
     point(s, finn, "ritual")
     s.w.trt(f"face {finn.name} {c.cam.name}")
     s.wear(finn, "game:gear-temporal")
     s.weather("clearsky")
     aim(s, d, LEVEL)
-    with c.recording("W19", "wiki"):
-        c.caption("A ritual at the altar", "Rytuał przy ołtarzu", 2.5)
-        time.sleep(3)
-        s.w.trt(f"gear {finn.name}")
-        funia.until(mode="Survival", alive=True, timeout=30)
-        c.caption("Back from far away, beside the caster", "Wraca z daleka, obok przyjaciela", 3)
-        time.sleep(4)
+    # The camera only watches: as a spectator it has no arm to swing into the corner, and F1 hides the interface.
+    s.w.console(f"/gamemode {c.cam.name} spectator")
+    time.sleep(1.5)
+    aim(s, d, LEVEL)
+    d.key("F1")
+    time.sleep(0.8)
+    try:
+        with c.recording("W19", "wiki"):
+            c.caption("A ritual at the altar", "Rytuał przy ołtarzu", 3)
+            time.sleep(3.2)
+            s.w.trt(f"gear {finn.name}")
+            funia.until(mode="Survival", alive=True, timeout=30)
+            c.caption("Back from far away, beside the caster", "Wraca z daleka, obok przyjaciela", 3.5)
+            time.sleep(4)
+    finally:
+        d.key("F1")
+        time.sleep(0.5)
+        s.w.console(f"/gamemode {c.cam.name} survival")
 
 
 @scene("W18", "wiki")

@@ -308,6 +308,10 @@ class Stage:
         speaker.say("/weather acp off")
         time.sleep(0.3)
         speaker.ask("/weather set " + pattern, "Ok weather pattern set")
+        if pattern == "clearsky":
+            # The pattern alone leaves rain that already falls; no precipitation either.
+            speaker.say("/weather setprecip 0")
+            time.sleep(0.3)
 
     # ---------- steps ----------
 

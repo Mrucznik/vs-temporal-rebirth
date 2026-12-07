@@ -145,7 +145,7 @@
     $("toc").setAttribute("aria-label", L.nav.menu);
     const ids = { rules: "zasady", presets: "presety", how: "jak-to-dziala", forms: "formy", rituals: "rytualy", install: "instalacja" };
     $("toc").replaceChildren(...Object.entries(L.nav.sections).map(([k, label]) => el("a", { href: "#" + ids[k], textContent: label })));
-    $("facts").replaceChildren(...L.hero.facts.map((f) => el("li", { textContent: f })));
+    $("facts").replaceChildren(...L.hero.facts.map((f) => el("li", { html: f })));
     $("heroMedia").replaceChildren(clip("M1", L.hero.video, "hero-clip"));
   }
 

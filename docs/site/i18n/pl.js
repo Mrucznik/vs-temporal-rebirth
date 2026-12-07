@@ -35,7 +35,7 @@
       lead: "Domyślnie zostaje duchem w miejscu śmierci i wraca następnego ranka. Przyjaciel może go sprowadzić wcześniej rytuałem z zębatką. Wszystko to da się zmienić: kim gracz jest po ostatniej śmierci, gdzie i jak długo czeka, jak wraca.",
       download: "Pobierz z Mod DB", github: "Wydania na GitHubie", config: "Konfigurator", how: "Co możesz ustawić",
       video: "Przyjaciel widzi ognik, bierze zębatkę do ręki i widzi echo. Odprawia rytuał, a gracz wraca do gry.",
-      facts: ["Serwer i gra jednoosobowa", "7 gotowych presetów", "Obsługuje mod Downed"],
+      facts: ["Serwer i gra jednoosobowa", "7 gotowych presetów", 'Obsługuje mod <a href="https://mods.vintagestory.at/downed" target="_blank" rel="noopener">Downed</a>'],
     },
     video: { enlarge: "Powiększ film", close: "Zamknij", play: "Odtwórz", soundOn: "Włącz dźwięk", soundOff: "Wyłącz dźwięk", unsupported: "Twoja przeglądarka nie odtworzy tego filmu." },
 
@@ -92,7 +92,7 @@
       configure: "Otwórz ten preset w konfiguratorze",
       // Presets that work well in single player get a ribbon.
       single: { ids: ["DontStarve"], label: "#single", title: "Dobry na grę jednoosobową" },
-      videos: { Ghost: "W4", Rift: "W15", Drifter: "D4", Afterlife: "M2-exile", Timeout: "W11", DontStarve: "M6", Hardcore: "M2-ban" },
+      videos: { Ghost: "W4", Rift: "W15", Drifter: "D4", Afterlife: "M5", Timeout: "W11", DontStarve: "M6", Hardcore: "M2-ban" },
       captions: {
         Ghost: "Gracz ginie, a w miejscu śmierci zostaje ognik.", Rift: "Przyjaciel odprawia rytuał przy wyrwie temporalnej.",
         Drifter: "Dryfter wchodzi w wyrwę i wraca do własnego ciała, słabszy o 2 zdrowia.", Afterlife: "Wygnaniec gra normalnie w wyznaczonym miejscu, dopóki nie minie czas.",
@@ -136,7 +136,7 @@
         if (s.OutOfLives === "Ban" && (w === "NearPlayer" || !s["Ritual.CanLiftBan"])) return "Nie zdejmuje bana.";
         const where = {
           Rift: "Przy wyrwie temporalnej.",
-          NearPlayer: "Przy duchu gracza.",
+          NearPlayer: { Drifter: "Przy dryfterze.", Exile: "Przy wygnańcu." }[s.OutOfLives] || "Przy duchu gracza.",
           FixedPlace: "W miejscu, które wskażesz.",
           Anywhere: "Wszędzie.",
         }[w];
@@ -152,7 +152,7 @@
         { id: "Ghost", name: "Duch", tag: "domyślna", wiki: "Ghost",
           text: ["Lata i się rozgląda, ale niczego nie dotknie i nie przejdzie przez ścianę. Inni widzą <b>ognik</b>. Przyjaciel z zębatką temporalną w ręce widzi <b>echo</b>, czyli sylwetkę z nickiem."],
           media: [{ v: "W5", label: "Oczami innych", caption: "Gracz bierze zębatkę do ręki i ognik zmienia się w echo." },
-            { v: "W6", label: "Oczami ducha", caption: "Duch lata, nie przejdzie przez ścianę i zatrzymuje się na barierze." }] },
+            { v: "W6", label: "Oczami ducha", caption: "Duch lata, ale zatrzymuje go bariera na granicy jego miejsca." }] },
         { id: "Drifter", name: "Dryfter", wiki: "Drifter",
           text: ["Chodzi po świecie w ciele dryftera, a dryftery biorą go za swojego. Walczy gołymi rękami i rzuca kamieniami, ale nie użyje przedmiotów i nie otworzy skrzyni."],
           media: [{ v: "D1", caption: "Dryfter chodzi, a skradając się, czołga się." },
@@ -164,11 +164,11 @@
             { v: "W9", label: "Śmierć na wygnaniu", caption: "Po śmierci na wygnaniu wstaje na miejscu, a licznik odlicza dalej." }] },
         { id: "Spectator", name: "Obserwator", wiki: "Spectator",
           text: ["Jak duch, tylko przelatuje przez ściany i nikt go nie widzi."],
-          media: [{ v: "W7", caption: "Obserwator przelatuje przez ściany." }] },
+          media: [{ v: "W7", caption: "Obserwator przelatuje przez ściany i zagląda pod ziemię." }] },
         { id: "Ban", name: "Ban", wiki: "Ban",
           text: ["Serwer go rozłącza i mówi, kiedy może wrócić. Rytuał przyjaciela może zdjąć bana. Tylko na serwerze."],
           media: [{ v: "M2-ban", caption: "Serwer rozłącza gracza i podaje czas powrotu." },
-            { v: "W11", label: "Rytuał zdejmuje bana", caption: "Przyjaciel zdejmuje bana rytuałem przy wyrwie." }] },
+            { v: "W11", label: "Rytuał zdejmuje bana", caption: "Dwóch graczy ma bana. Rytuał otwiera listę, a przyjaciel wybiera, kogo przywrócić." }] },
       ],
     },
 
@@ -178,9 +178,9 @@
       whereTitle: "Gdzie działa rytuał",
       whereLead: "To wybierasz w ustawieniach. Kliknij, żeby zobaczyć film.",
       places: [
-        { id: "NearPlayer", name: "Przy duchu", text: "Przyjaciel staje obok ducha. Tak jest domyślnie.", video: "W16" },
+        { id: "NearPlayer", name: "Przy graczu", text: "Przyjaciel staje obok ducha albo dryftera. Tak jest domyślnie.", video: "W16" },
         { id: "Rift", name: "Przy wyrwie", text: "Przyjaciel idzie do aktywnej wyrwy temporalnej.", video: "W15" },
-        { id: "FixedPlace", name: "W wyznaczonym miejscu", text: "Na przykład przy ołtarzu w osadzie." },
+        { id: "FixedPlace", name: "W wyznaczonym miejscu", text: "Na przykład przy ołtarzu w osadzie. Duch może być wtedy daleko.", video: "W19" },
         { id: "Anywhere", name: "Wszędzie", text: "Przyjaciel wybiera gracza z listy i używa zębatki, gdziekolwiek jest.", video: "W17" },
       ],
       more: "Wszystko o rytuale w wiki",
@@ -190,8 +190,9 @@
       title: "Instalacja",
       lead: "Wymaga Vintage Story 1.22.7.",
       list: [
+        { name: "Jednym kliknięciem", text: 'Na <a href="https://mods.vintagestory.at/show/mod/73648" target="_blank" rel="noopener">stronie moda w ModDB</a> kliknij <b>1-click install</b>: gra sama pobierze mod i doda go do folderu <b>Mods</b>.' },
         { name: "Serwer", text: "Wgraj mod do folderu <b>Mods</b> na serwerze. Gracze nic nie instalują: gra przy wejściu sama pobiera mody serwera." },
-        { name: "Gra jednoosobowa", text: "Wgraj mod do swojego folderu <b>Mods</b>. Działa wszystko oprócz bana. Rytuał wymaga drugiego gracza, ale preset DontStarve pozwala wrócić samemu przez wyrwę." },
+        { name: "Gra jednoosobowa", text: "Zainstaluj go jednym kliknięciem albo wgraj do swojego folderu <b>Mods</b>. Działa wszystko oprócz bana. Rytuał wymaga drugiego gracza, ale preset DontStarve pozwala wrócić samemu przez wyrwę." },
         { name: "Limit żyć", text: "Mod działa tylko w świecie z ograniczoną liczbą żyć. Ustawisz ją przy tworzeniu świata albo komendą z " + wiki("Installation", "instrukcji instalacji") + "." },
         { name: "Bez Temporal Lives", text: "Nie instaluj go razem z modem Temporal Lives. Oba zmieniają życia graczy i nie działają razem." },
       ],

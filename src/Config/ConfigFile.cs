@@ -266,39 +266,82 @@ internal sealed class ConfigFile(string path, Action<string> warn)
         return text.Append("}\n").ToString();
     }
 
-    /// <summary>
-    /// Reads a code made by the configurator (/rebirth import). Administration settings in it are ignored.
-    /// Returns null when the code cannot be read.
-    /// </summary>
-    public static Dictionary<string, JToken>? ReadCode(string code, IReadOnlyDictionary<string, JToken> current, List<string> problems)
+    /// <summary>What a configurator's code holds.</summary>
+    public enum CodePart
     {
+        /// <summary>Everything: what is not in it is at its default.</summary>
+        All,
+
+        /// <summary>Everything but the messages, which stay as they are.</summary>
+        Settings,
+
+        /// <summary>Only the messages in it; the rest stays as it is.</summary>
+        Messages,
+    }
+
+    /// <summary>
+    /// Reads a code made by the configurator (/rebirth import): plain base64 of the JSON, or "z" and the JSON squeezed with
+    /// raw deflate. A long configuration comes as one code with the settings and some with messages; each says which it is.
+    /// Administration settings in it are ignored. Returns null when the code cannot be read.
+    /// </summary>
+    public static Dictionary<string, JToken>? ReadCode(string code, IReadOnlyDictionary<string, JToken> current, List<string> problems, out CodePart part, out string[] messages)
+    {
+        part = CodePart.All;
+        messages = [];
         JObject json;
         try
         {
-            string base64 = code.Trim().Replace('-', '+').Replace('_', '/');
+            code = code.Trim();
+            bool packed = code.StartsWith('z');
+            string base64 = (packed ? code[1..] : code).Replace('-', '+').Replace('_', '/');
             base64 += new string('=', (4 - (base64.Length % 4)) % 4);
-            json = JObject.Parse(new UTF8Encoding(false, true).GetString(Convert.FromBase64String(base64)));
+            byte[] bytes = Convert.FromBase64String(base64);
+            if (packed)
+            {
+                using var inflate = new System.IO.Compression.DeflateStream(new MemoryStream(bytes), System.IO.Compression.CompressionMode.Decompress);
+                using var unpacked = new MemoryStream();
+                inflate.CopyTo(unpacked);
+                bytes = unpacked.ToArray();
+            }
+
+            json = JObject.Parse(new UTF8Encoding(false, true).GetString(bytes));
         }
-        catch (Exception e) when (e is FormatException or JsonException or ArgumentException)
+        catch (Exception e) when (e is FormatException or JsonException or ArgumentException or InvalidDataException)
         {
             return null;
         }
 
-        if (ConfigSchema.FindPreset((string?)json["p"] ?? "") is not { } preset)
+        part = (string?)json["part"] switch
+        {
+            null => CodePart.All,
+            "settings" => CodePart.Settings,
+            "messages" => CodePart.Messages,
+            _ => (CodePart)(-1),
+        };
+        Dictionary<string, JToken> values;
+        if (part == CodePart.Messages)
+        {
+            values = new Dictionary<string, JToken>(current);
+        }
+        else if (part is CodePart.All or CodePart.Settings && ConfigSchema.FindPreset((string?)json["p"] ?? "") is { } preset)
+        {
+            // A whole code describes the complete settings, so lives and messages not in it are at their defaults.
+            values = ConfigSchema.Apply(preset, ConfigSchema.Defaults());
+            bool keepMessages = part == CodePart.Settings;
+            foreach (ConfigField field in ConfigSchema.Fields.Where(f => f.FileOnly || (keepMessages && f.IsMessage)))
+            {
+                values[field.Key] = current[field.Key];
+            }
+        }
+        else
         {
             return null;
         }
 
-        // A code describes the complete settings, so lives and messages not in it are at their defaults.
-        var values = ConfigSchema.Apply(preset, ConfigSchema.Defaults());
-        foreach (ConfigField field in ConfigSchema.Fields.Where(f => f.FileOnly))
-        {
-            values[field.Key] = current[field.Key];
-        }
-
+        var named = new List<string>();
         foreach (JProperty property in (json["s"] as JObject ?? []).Properties())
         {
-            if (!ConfigSchema.ByKey.TryGetValue(property.Name, out ConfigField? field))
+            if (!ConfigSchema.ByKey.TryGetValue(property.Name, out ConfigField? field) || (part == CodePart.Messages && !field.IsMessage))
             {
                 problems.Add(property.Name + ": unknown setting, skipped");
             }
@@ -307,6 +350,10 @@ internal sealed class ConfigFile(string path, Action<string> warn)
                 if (field.Validate(property.Value, out string allowed) is { } valid)
                 {
                     values[field.Key] = valid;
+                    if (part == CodePart.Messages)
+                    {
+                        named.Add(field.Key);
+                    }
                 }
                 else
                 {
@@ -315,6 +362,7 @@ internal sealed class ConfigFile(string path, Action<string> warn)
             }
         }
 
+        messages = [.. named];
         return values;
     }
 }

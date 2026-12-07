@@ -197,10 +197,18 @@ internal class Commands(ICoreServerAPI api, RebirthConfig config, ConfigFile fil
     private TextCommandResult Import(TextCommandCallingArgs args)
     {
         var problems = new List<string>();
-        if (ConfigFile.ReadCode((string)args[0], config.Values, problems) is not { } values)
+        if (ConfigFile.ReadCode((string)args[0], config.Values, problems, out ConfigFile.CodePart part, out string[] messages) is not { } values)
         {
             return Error(args, "cmd-import-bad-code");
         }
+
+        // A long configuration comes in several codes: say what this one held, so nothing seems forgotten.
+        string held = part switch
+        {
+            ConfigFile.CodePart.Settings => "\n" + T(args, "cmd-import-part-settings"),
+            ConfigFile.CodePart.Messages => "\n" + T(args, "cmd-import-part-messages", string.Join(", ", messages.Select(k => k["Messages.".Length..]))),
+            _ => "",
+        };
 
         string[] changes = ConfigSchema.Fields
             .Where(f => !JToken.DeepEquals(config.Values[f.Key], values[f.Key]))
@@ -213,7 +221,7 @@ internal class Commands(ICoreServerAPI api, RebirthConfig config, ConfigFile fil
             text = T(args, "cmd-import-done") + "\n" + T(args, "cmd-import-changes", string.Join(", ", changes)) + "\n" + T(args, "cmd-import-backup", file.BackupName);
         }
 
-        return Success(args, text + string.Concat(problems.Select(p => "\n" + p)) + Reminders(args));
+        return Success(args, text + held + string.Concat(problems.Select(p => "\n" + p)) + Reminders(args));
     }
 
     /// <summary>A value for the list of changes. Texts of admins can be long, so only the new one is shown.</summary>

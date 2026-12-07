@@ -1,6 +1,6 @@
 """The config file, presets, commands, privileges, messages, other mods on the same methods."""
-import json, time
-from harness import check
+import json, re, time
+from harness import Failed, check
 from steps import ghost, node, read_config, settings
 
 
@@ -34,6 +34,131 @@ def every_preset_imports_like_it_applies(w):
         w.console("/rebirth import " + node(f"process.stdout.write(T.encode('{preset}',T.applyPreset('{preset}')))"))
         time.sleep(0.4)
         check(w.config_path.read_text(encoding="utf8") == node(f"process.stdout.write(T.toFile(T.applyPreset('{preset}'),true))"), preset)
+
+
+# Every setting moved off the Ghost preset to another value it accepts. Texts carry Polish letters, quotes, a backslash
+# and every placeholder they may use, so each way in has to keep them as typed.
+EVERY_SETTING = """
+const base = T.applyPreset('Ghost'), A = {};
+const other = (f, v) => {
+  if (f.type === 'bool') return [!v];
+  if (f.type === 'enum') return f.options.map((o) => o.value).filter((o) => o !== v).reverse();
+  if (f.type === 'duration') return ['37.5h', 'next day 07:45'];
+  if (f.type === 'text') return f.single ? ['Żółw_' + f.key.length] :
+    ['Żółw „ą” "x" \\\\ ' + f.key + (f.vars || []).map((n) => ' {' + n + '}').join('')];
+  return [v + (f.type === 'number' ? 1.5 : 1), v - 1, f.max, f.min];
+};
+for (const f of T.fields) {
+  A[f.key] = other(f, base[f.key]).find((x) => x !== base[f.key] && T.validate(f.key, x).ok);
+  if (A[f.key] === undefined) throw new Error('no other value for ' + f.key);
+}
+const admin = T.fields.filter((f) => f.key.startsWith('Admin.')).map((f) => f.key);
+const A0 = { ...A };  // what a code can set: administration stays as it was (here the defaults)
+for (const k of admin) A0[k] = base[k];
+const code = T.encode('Ghost', A);
+"""
+
+
+def every_setting(extra=""):
+    return json.loads(node(EVERY_SETTING + extra))
+
+
+def shown(w):
+    """What the server uses now, as `/rebirth config show` lists it (empty messages are left out)."""
+    keys = every_setting("process.stdout.write(JSON.stringify(Object.keys(A)))")
+    since = w.console("/rebirth config show")
+    if not w.server.wait(r"Admin\.AllowSetLives = ", since, 5):
+        raise Failed("no settings listed")
+    time.sleep(0.3)
+    text = "\n".join(w.server.lines[since:])
+    values = {}
+    for key in keys:
+        m = re.search(r"(?<![\w.])" + re.escape(key) + r" = (.*)$", text, re.M)
+        if m:
+            values[key] = json.loads(m.group(1))
+    return values
+
+
+def same(w, expected, how):
+    """The server uses these settings and its file says so."""
+    have = shown(w)
+    wrong = {k: (have.get(k, "(not listed)"), v) for k, v in expected.items() if have.get(k, "") != v and not (v == "" and k not in have)}
+    check(not wrong, f"{how}: {len(wrong)} settings differ (is, wanted): {wrong}")
+    saved = {}
+    for section, value in read_config(w).items():
+        if isinstance(value, dict):
+            saved.update({f"{section}.{k}": v for k, v in value.items()})
+        elif section not in ("ConfigVersion", "ApplyPreset"):
+            saved[section] = value
+    wrong = {k: (saved.get(k), v) for k, v in expected.items() if saved.get(k) != v}
+    check(not wrong, f"{how}: the file differs (is, wanted): {wrong}")
+
+
+def every_setting_through_every_way_in(w):
+    """Each way the configurator's settings reach a server, with every setting changed: the import commands in chat and in
+    the console (split, since together they are too long for either), the downloaded file with and without comments; the
+    server's file, the link and the commands read back by the configurator."""
+    data = every_setting("T.commands('Ghost', A).then((commands) => T.commands('Ghost', base).then((reset) =>"
+                         " process.stdout.write(JSON.stringify({A, A0, code, base, commands, reset: reset[0].command,"
+                         " withComments: T.toFile(A, true), bare: T.toFile(A0, false)}))))")
+    A, A0, code, commands = data["A"], data["A0"], data["code"], [c["command"] for c in data["commands"]]
+    refused = r"temporalrebirth.*(not accepted|unknown setting|skipped|invalid)"
+    messages = {k: v for k, v in A0.items() if k.startswith("Messages.")}
+    check(len(commands) > 1 and all(len(c) <= 1000 for c in commands), f"split below 1000 characters: {[len(c) for c in commands]}")
+    check(data["commands"][0]["part"] == "settings" and all(c["part"] == "messages" for c in data["commands"][1:]),
+          f"settings first, then messages: {[c['part'] for c in data['commands']]}")
+
+    def reset(admin):
+        # A packed code in one command: the Ghost preset as it comes.
+        check(data["reset"].startswith("/rebirth import z") and len(data["reset"]) < 100, f"a short packed code: {data['reset']}")
+        w.console(data["reset"])
+        time.sleep(0.5)
+        same(w, {**data["base"], **admin}, "reset to Ghost")
+
+    admin, = w.join("Esi")
+    w.console("/player Esi role admin")
+    time.sleep(0.5)
+    since = admin.say(commands[0])
+    admin.heard("held the settings without messages", since)
+    same(w, {**A0, **{k: data["base"][k] for k in messages}}, "the settings' command leaves the messages alone")
+    for part in data["commands"][1:]:
+        since = admin.say(part["command"])
+        admin.heard(re.escape("held messages: " + ", ".join(k[len("Messages."):] for k in part["keys"]) + "."), since)
+    same(w, A0, "all commands in chat")
+    admin.quit()
+    reset({})
+
+    for command in reversed(commands):
+        since = w.console(command)
+        check(w.server.wait("Settings imported", since, 5), "the console takes each command")
+        check(not w.server.wait(refused, since, 0.5), "nothing in the code refused")
+    same(w, A0, "all commands in the console, in reverse order")
+    reset({})
+
+    w.stop()
+    w.config_path.write_text(data["withComments"], encoding="utf8")
+    w.start()
+    check(not w.server.wait(refused, 0, 0.5), "nothing in the downloaded file refused")
+    same(w, A, "downloaded file with comments")
+    back = json.loads(node("process.stdout.write(JSON.stringify(T.importText("
+                           + json.dumps(w.config_path.read_text(encoding="utf8")) + ")))"))
+    check(back["state"] == A and back["problems"] == [], f"the server's file in the configurator: {back['problems']}, "
+          f"{ {k: (back['state'].get(k), v) for k, v in A.items() if back['state'].get(k) != v} }")
+    reset({k: v for k, v in A.items() if k.startswith("Admin.")})
+
+    w.stop()
+    w.config_path.write_text(data["bare"], encoding="utf8")
+    w.start()
+    check(not w.server.wait(refused, 0, 0.5), "nothing in the file without comments refused")
+    same(w, A0, "downloaded file without comments")
+
+    # The configurator takes its own link, the plain code and its commands, one after another.
+    ways = every_setting("Promise.all([T.importAny('https://mrucznik.github.io/vs-temporal-rebirth/configurator/#c=' + code),"
+                         " T.importAny(code), T.commands('Ghost', A).then(async (cs) => { let s = T.applyPreset('Rift');"
+                         " for (const c of cs) s = (await T.importAny(c.command, s)).state; return { state: s, problems: [] }; })])"
+                         ".then((r) => process.stdout.write(JSON.stringify(r)))")
+    for way, name in zip(ways, ("link", "code", "commands")):
+        check(way["state"] == A and way["problems"] == [], f"the configurator reads its {name}")
 
 
 def config_commands(w):
@@ -185,6 +310,7 @@ GROUPS = [
         custom_messages,
         import_lists_what_changed,
     ]},
+    {"name": "everysetting", "tests": [every_setting_through_every_way_in]},
     {"name": "brokenedit", "world": {'raw_config': '{ oops'}, "tests": [
         broken_file_survives_an_edit,
     ]},

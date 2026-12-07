@@ -36,7 +36,7 @@ back at the spawn point the next day at 06:00, rituals at rifts next to the cast
 **Lives**: a cap on lives from gears; with the Downed mod, being downed can cost a life (`Lives.Count`).
 
 **Admin**
-- Web configurator that writes the file or one `/rebirth import` command.
+- Web configurator that writes the file or `/rebirth import` commands (one, or a few when many custom messages do not fit in one).
 - `/rebirth config`, `/rebirth preset`, `/rebirth import`, `/rebirth point`, `/rebirth setlives`, and a privilege for
   each admin action.
 - Every message can be replaced. Texts in English, Polish, German and Russian.

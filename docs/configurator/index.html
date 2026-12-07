@@ -606,9 +606,24 @@ const cmd = (text) => el("div", { class: "cmd" }, el("code", { textContent: text
 
 const line = (text, note) => el("div", { class: "line" }, cmd(text), el("p", { class: "hint", textContent: note }));
 
+// Commands are packed asynchronously: only the newest request may fill the box.
+let commandsAsked = 0;
+
+function importCommands() {
+  const box = el("div", { class: "cmds importCmds" }), asked = ++commandsAsked;
+  TR.commands(preset, state).then((list) => {
+    if (asked !== commandsAsked) return;
+    if (list.length === 1) return box.replaceChildren(cmd(list[0].command));
+    const messages = list.filter((c) => c.part === "messages");
+    box.replaceChildren(el("p", { class: "hint", textContent: T.s2parts(list.length) }),
+      ...list.map((c) => line(c.command, c.part === "settings" ? T.partSettings
+        : T.partMessages(messages.indexOf(c) + 1, messages.length, c.keys.map((k) => k.slice("Messages.".length)).join(", ")))));
+  });
+  return box;
+}
+
 function buildSteps() {
   const code = TR.encode(preset, state);
-  const command = "/rebirth import " + code;
   const focused = document.activeElement?.id;
   const s2 = el("p");
   s2.innerHTML = T.s2;
@@ -620,7 +635,7 @@ function buildSteps() {
       el("div", { class: "row" },
         el("button", { type: "button", class: "btn primary", id: "download", textContent: T.download, onclick: download }),
         el("button", { type: "button", class: "btn", id: "copyLink", textContent: T.copyLink, onclick: () => copy(location.href.split("#")[0] + "#c=" + code) })),
-      el("div", { class: "or" }, el("p", { textContent: T.s2or }), cmd(command),
+      el("div", { class: "or" }, el("p", { textContent: T.s2or }), importCommands(),
         TR.changedKeys(preset, state).some((k) => TR.isFileOnly(byKey[k])) ? el("p", { class: "hint", textContent: T.s2admin + (state["Admin.AllowEdit"] ? "" : " " + T.s2blocked) }) : ""))),
   ];
   if (claims) {
@@ -740,22 +755,24 @@ function toast(text) {
   toastTimer = setTimeout(() => { $("toast").hidden = true; }, 2200);
 }
 
-function load(text) {
+async function load(text) {
   const box = $("importReport");
   let r;
   try {
-    r = TR.importText(text);
+    r = await TR.importAny(text, state);
   } catch (e) {
     if (!e.code) throw e;
     const m = T[e.code];
     box.replaceChildren(el("p", { class: "error", textContent: typeof m === "function" ? m(e.detail) : m }));
     return false;
   }
-  preset = r.preset;
+  // Messages alone do not change the preset the page shows.
+  if (r.part !== "messages") preset = r.preset;
   state = r.state;
   adoptDowned();
   refresh();
   const kids = [];
+  if (r.part !== "all") kids.push(el("p", { textContent: r.part === "settings" ? T.repPartSettings : T.repPartMessages }));
   if (r.old) kids.push(el("p", { textContent: T.repOld }));
   kids.push(el("p", { textContent: r.problems.length ? T.repProblems : T.repOk }));
   if (r.problems.length) kids.push(el("ul", {}, ...r.problems.map((p) => el("li", { textContent: p.code === "newer" ? T.newer : T[p.code](p.key, p.allowed) }))));

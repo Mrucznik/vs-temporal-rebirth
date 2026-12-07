@@ -62,6 +62,10 @@ used by the web configurator (`docs/configurator/index.html`). `ConfigFile.Forma
 `ConfigFile.MigrateOld` must equal `migrateOld`; scenarios check the former. Section flags: `keep` (presets leave it alone),
 `fileOnly` (no command changes it), `atDeath` (a player out of lives keeps the values from the time of death).
 
+Import codes: `commands` in `logic.js` writes them, `ConfigFile.ReadCode` reads them. Plain codes are base64 of the JSON,
+packed ones are "z" + raw deflate. A command stays at most 1000 characters (game chat cuts at 1024, the server console
+drops longer lines without a word); a longer configuration is split into a settings code and messages codes (`part`).
+
 ## Rules
 
 - Never copy code from Temporal Lives (git.gay/lunardiver/temporallives): it has no license.

@@ -156,24 +156,31 @@ ModDB gallery cuts under 2 MB (M1, M2-ghost, M2-exile, M2-ban, M3, M4, M5) are i
    sound goes to a sink of its own (`auto.Sink`) and is recorded; music is off. So every video on the page is recorded
    again, not only M and D: W4–W7, W9–W11, W14–W16 too. After each clip the log says its sound peak (NO SOUND = the
    flatpak did not take PULSE_SINK).
+   Recorded 2026-12-07 (night run): M1–M6, D1, D3, W1, W2, W4–W7, W9–W12, W14–W17, all in `~/Videos/temporal-rebirth/`.
+   D2 and D4 again at noon, after their scenes changed. Not recorded: W3A, W3B, W13, W18 (the page does not use them).
+   `shoot.py` closes the game's menu before each scene: a client starts with it open, and a scene run first (D2, D4)
+   recorded only the menu, while its keys went nowhere. A failed scene still writes its clip over the old one.
 5. After the recordings: the page's videos (Drifter → D4, form Zombie → D1, DontStarve → M6; M2-zombie and W8 go);
    `docs/site/media.py` writes `docs/media/captions.js`; sound stays in M1, W16, M6, D4, D2 (button on the video).
 5a. Before the release (asked for on 2026-12-07; sessions of 2026-12-06/07 are done, notes in `docs/sessions/`):
    - Drifter blows on very quick clicks: a blow can still land without its swing. Held button and normal clicking are
-     fine (one swing per blow, `DrifterSwing`). Next session; may be hard (client and server clocks).
+     fine (one swing per blow, `DrifterSwing`). Fixed in `b6e7aa2` and probably seen working; check again at the next
+     session.
    - Review of every text players read: lang files (4 languages), messages, hints, the mod page, wiki, ModDB text,
      release notes. Then a review of the configurator (texts, layout, what each setting says).
-   - The configurator works and its settings import right. Existing: `test/configurator/logic.mjs` (encode/import in
-     the browser code), `test/scenarios/config.py` (`configurator_code_is_imported`, `every_preset_imports_like_it_applies`).
-     Missing: every single setting changed in the configurator, exported, imported on a server and read back
-     (`/rebirth config show`), the downloaded file too, and a pass through the page in a browser.
+   - The configurator imports right (done 2026-12-07): `every_setting_through_every_way_in` changes every setting and
+     sends it by commands in chat and in the console, by the file with and without comments, and reads the server's file,
+     the link and the commands back in the configurator. It found that game chat cuts a line at 1024 characters and the
+     server console drops longer lines without a word, so a code with a few custom messages could not be imported. Now
+     codes are packed (deflate) and a configuration too long for one command is split into a settings code and messages
+     codes, each under 1000 characters, in any order. Not seen yet: a long command pasted into a real client's chat.
+     Left: a review of the configurator by eye (texts, layout).
    - A pass through the code: needless work per tick or frame, code quality, hardening against other mods (Harmony
      patches on shared game methods, inventories, animations, network) and corner cases (relog, restart, death during a
      return, offline players, changed settings mid-wait).
-   - Session tool: `play.py --from` skips the steps but the scene still waits for what they would have done (G1 hung
-     waiting for a ghost to come back from a rift). Skipped steps need their stand-ins.
-   - Not seen in the game yet: the revived player's own view turning to the caster (G1, first run, passed without a
-     note but unsure). Bots cannot show it; a person must be revived.
+   - Done 2026-12-07: `play.py --from` runs the stand-ins of the steps it skips, as a check does (`Stage.stand_ins`).
+     Not tried in a session yet.
+   - Done 2026-12-07: the revived player's own view turns to the caster, seen in the game.
 6. Release 1.0 in place of 0.6.1 (GitHub, ModDB, mruserv). mruserv runs 0.6.1 with an old config: watch the migration
    once on the real world.
 

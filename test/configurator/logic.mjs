@@ -3,7 +3,7 @@ import vm from "vm";
 import assert from "assert";
 const D = process.argv[2] ?? new URL("../../docs/configurator", import.meta.url).pathname;
 const w = {};
-const ctx = vm.createContext({ window: w, TextEncoder, TextDecoder, btoa, atob, Uint8Array, console });
+const ctx = vm.createContext({ window: w, TextEncoder, TextDecoder, btoa, atob, Uint8Array, Blob, Response, CompressionStream, DecompressionStream, console });
 for (const f of ["schema.js", "logic.js"]) vm.runInContext(fs.readFileSync(D + "/" + f, "utf8"), ctx);
 const T = w.TR,
   eq = (a, b) => assert.deepEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(b)));

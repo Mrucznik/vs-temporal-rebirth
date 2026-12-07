@@ -62,6 +62,8 @@
   "cmd-import-changes": "Changed: {0}",
   "cmd-import-backup": "The previous file is kept as {0}.",
   "cmd-import-same": "Nothing changed: the server already has these settings.",
+  "cmd-import-part-settings": "This code held the settings without messages; the messages come in codes of their own.",
+  "cmd-import-part-messages": "This code held messages: {0}. Everything else stays as it was.",
   "value-builtin": "the mod's text",
   "value-custom": "custom",
   "special-lives.pergear": "as the world says",

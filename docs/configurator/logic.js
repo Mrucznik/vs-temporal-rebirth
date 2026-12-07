@@ -206,11 +206,79 @@
     return toBase64Url(JSON.stringify({ v: schema.version, p: presetId, s: set }));
   }
 
+  const isMessage = (f) => f.section === "messages";
+  const bytesToBase64Url = (bytes) => {
+    let bin = "";
+    for (const b of bytes) bin += String.fromCharCode(b);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  };
+  const through = async (bytes, stream) =>
+    new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
+  /** A packed code: "z" and the JSON squeezed with raw deflate. Plain codes start with "e" (base64 of "{"). */
+  const pack = async (data) => "z" + bytesToBase64Url(await through(new TextEncoder().encode(JSON.stringify(data)), new CompressionStream("deflate-raw")));
+  const unpack = async (code) => {
+    const b64 = code.slice(1).replace(/-/g, "+").replace(/_/g, "/");
+    const bytes = Uint8Array.from(atob(b64 + "=".repeat((4 - (b64.length % 4)) % 4)), (c) => c.charCodeAt(0));
+    return new TextDecoder("utf-8", { fatal: true }).decode(await through(bytes, new DecompressionStream("deflate-raw")));
+  };
+
+  // Game chat cuts what a player sends at 1024 characters and the server's console drops longer lines: stay below both.
+  const COMMAND = "/rebirth import ", COMMAND_MAX = 1000;
+  const fits = (code) => COMMAND.length + code.length <= COMMAND_MAX;
+
+  /**
+   * The import commands for these settings: one when it fits, else one with the settings and as many with messages as
+   * needed, each whole. Each code says itself what it holds; together they set every message, so the order is free.
+   * Returns [{ part: "all" | "settings" | "messages", keys, command }].
+   */
+  async function commands(presetId, state) {
+    const set = Object.fromEntries(changedKeys(presetId, state).map((k) => [k, state[k]]));
+    const v = schema.version;
+    const whole = await pack({ v, p: presetId, s: set });
+    if (fits(whole)) return [{ part: "all", keys: [], command: COMMAND + whole }];
+    const messages = fields.filter(isMessage).map((f) => f.key);
+    const settings = Object.fromEntries(Object.entries(set).filter(([k]) => !messages.includes(k)));
+    const out = [{ part: "settings", keys: [], command: COMMAND + (await pack({ v, p: presetId, part: "settings", s: settings })) }];
+    let group = {}, code = "";
+    for (const key of messages) {
+      const next = { ...group, [key]: state[key] };
+      const tried = await pack({ v, part: "messages", s: next });
+      if (code && !fits(tried)) {
+        out.push({ part: "messages", keys: Object.keys(group), command: COMMAND + code });
+        group = { [key]: state[key] };
+        code = await pack({ v, part: "messages", s: group });
+      } else {
+        group = next;
+        code = tried;
+      }
+    }
+    out.push({ part: "messages", keys: Object.keys(group), command: COMMAND + code });
+    return out;
+  }
+
+  /** importText for anything, packed codes too (they need the browser's decompression, which is asynchronous). */
+  async function importAny(text, current) {
+    const code = codeIn(text.trim());
+    let unpacked;
+    if (code && code.startsWith("z")) {
+      try {
+        unpacked = await unpack(code);
+      } catch {
+        throw { code: "code" };
+      }
+    }
+    return importText(text, current, unpacked);
+  }
+
+  const codeIn = (t) => (/#c=([\w-]+)/.exec(t) || /import\s+([\w-]+)/.exec(t) || /^([\w-]+)$/.exec(t) || [])[1];
+
   /**
    * Reads a config file (new, old 0.6.x, with or without comments), an import command, a share link or a bare code.
-   * Returns { preset, state, problems, old }, throws { code } when the text cannot be read at all.
+   * A code with only the settings or only some messages changes just those in `current` (or the defaults); a packed code
+   * comes `unpacked` by importAny. Returns { preset, state, problems, old, part }, throws { code } when the text cannot be
+   * read at all.
    */
-  function importText(text) {
+  function importText(text, current, unpacked) {
     const t = text.trim();
     if (!t) throw { code: "empty" };
     const problems = [];
@@ -218,6 +286,7 @@
     let base = defaults();
     let preset = null;
     let old = false;
+    let part = "all";
 
     if (t.startsWith("{")) {
       let obj;
@@ -253,18 +322,29 @@
         }
       }
     } else {
-      const code = (/#c=([\w-]+)/.exec(t) || /import\s+([\w-]+)/.exec(t) || /^([\w-]+)$/.exec(t) || [])[1];
+      const code = codeIn(t);
       let data;
       try {
-        data = JSON.parse(fromBase64Url(code));
+        if (code && code.startsWith("z") && unpacked === undefined) throw { code: "code" };
+        data = JSON.parse(unpacked ?? fromBase64Url(code));
       } catch {
         throw { code: "code" };
       }
-      if (!data || typeof data !== "object" || !presetById[data.p]) throw { code: "code" };
+      const messages = data && data.part === "messages";
+      if (!data || typeof data !== "object" || (!messages && !presetById[data.p])) throw { code: "code" };
       if (data.v > schema.version) problems.push({ code: "newer" });
-      preset = data.p;
-      base = applyPreset(preset);
       values = data.s || {};
+      part = data.part || "all";
+      if (messages) {
+        // Only the messages in it change; the rest is what the page has now.
+        base = { ...(current || defaults()) };
+        values = Object.fromEntries(Object.entries(values).filter(([k]) => byKey[k] && isMessage(byKey[k])));
+      } else {
+        preset = data.p;
+        base = applyPreset(preset);
+        // A code with the settings only keeps the messages as they are.
+        if (data.part === "settings") for (const f of fields) if (isMessage(f)) base[f.key] = (current || base)[f.key];
+      }
     }
 
     const state = { ...base };
@@ -277,7 +357,7 @@
       if (r.ok) state[key] = r.value;
       else problems.push({ code: "badvalue", key, allowed: r.allowed });
     }
-    return { preset: preset || nearestPreset(state), state, problems, old };
+    return { preset: preset || nearestPreset(state), state, problems, old, part };
   }
 
   const commentOf = (f) => {
@@ -391,6 +471,6 @@
     rightsCommands,
     claimCommands,
     schema, fields, byKey, presetById, defaults, applyPreset, presetValue, parseDuration, formatDuration, validate, validateCustom,
-    isVisible, isKept, isFileOnly, nearestPreset, changedKeys, encode, importText, toFile, neededPoints, needsMod, ritualWorks, warnings,
+    isVisible, isKept, isFileOnly, nearestPreset, changedKeys, encode, commands, importAny, importText, toFile, neededPoints, needsMod, ritualWorks, warnings,
   };
 })(typeof window !== "undefined" ? window : globalThis);

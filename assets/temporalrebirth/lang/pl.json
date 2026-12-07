@@ -62,6 +62,8 @@
   "cmd-import-changes": "Zmieniono: {0}",
   "cmd-import-backup": "Poprzedni plik jest w {0}.",
   "cmd-import-same": "Nic się nie zmieniło: serwer ma już te ustawienia.",
+  "cmd-import-part-settings": "Ten kod zawierał ustawienia bez komunikatów; komunikaty są w osobnych kodach.",
+  "cmd-import-part-messages": "Ten kod zawierał komunikaty: {0}. Reszta zostaje bez zmian.",
   "value-builtin": "tekst moda",
   "value-custom": "własny",
   "special-lives.pergear": "według świata",

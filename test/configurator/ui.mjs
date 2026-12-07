@@ -202,11 +202,60 @@ console.log(
 console.log(
   "import",
   await ev(
-    page(() => {
+    page(async () => {
       document.getElementById("importToggle").click();
       document.getElementById("importText").value = '{"ReturnMode":"Hours","ReturnAfterHours":12,"Foo":1}';
       document.getElementById("importGo").click();
+      await new Promise((r) => setTimeout(r, 300));
       return preset + " " + state["Time.Duration"] + " " + document.getElementById("importReport").innerText;
+    }),
+  ),
+);
+console.log(
+  "one command",
+  await ev(
+    page(async () => {
+      const keep = JSON.stringify(state);
+      state["Messages.Ban"] = "Żółw ąę „x” {time}";
+      refresh();
+      await new Promise((r) => setTimeout(r, 500));
+      const shown = [...document.querySelectorAll(".importCmds code")].map((c) => c.textContent);
+      const want = JSON.parse(JSON.stringify(state));
+      state = JSON.parse(keep);
+      await load(shown[0]);
+      const differ = Object.keys(want).filter((k) => JSON.stringify(state[k]) !== JSON.stringify(want[k]));
+      state = JSON.parse(keep);
+      refresh();
+      return shown.length + " command, imported back " + (differ.length ? "false: " + differ.map((k) => k + "=" + JSON.stringify(want[k])).join(", ") : "true");
+    }),
+  ),
+);
+console.log(
+  "long commands",
+  await ev(
+    page(async () => {
+      const keep = JSON.stringify(state);
+      // Text that packs badly, as long as a message may be: a few commands are needed.
+      let seed = 7;
+      const word = () => [...Array(3 + (seed % 6))].map(() => "aąbcćdeęfghijklłmnńoóprsśtuwyzźż"[(seed = (seed * 1103515245 + 12345) % 2147483648) % 32]).join("");
+      for (const f of TR.fields.filter((f) => f.section === "messages")) {
+        let text = f.key;
+        while (text.length < 290) text += " " + word();
+        state[f.key] = text.slice(0, 300);
+      }
+      refresh();
+      await new Promise((r) => setTimeout(r, 500));
+      const shown = [...document.querySelectorAll(".importCmds code")].map((c) => c.textContent);
+      const wanted = JSON.stringify(state);
+      const longest = Math.max(...shown.map((c) => c.length));
+      state = JSON.parse(keep);
+      for (const c of shown.reverse()) await load(c);
+      const got = state, want = JSON.parse(wanted);
+      const differ = Object.keys(want).filter((k) => JSON.stringify(got[k]) !== JSON.stringify(want[k]));
+      const back = differ.length === 0 ? "true" : "false: " + differ.join(", ");
+      state = JSON.parse(keep);
+      refresh();
+      return shown.length + " commands, longest " + longest + ", imported back " + back;
     }),
   ),
 );
@@ -251,7 +300,7 @@ console.log(
   await ev(
     page(() => {
       document.getElementById("sec-admin").open = true;
-      const c = () => [...document.querySelectorAll(".cmds code, .cmds p")].map((x) => x.textContent).join(" ; ");
+      const c = () => [...document.querySelectorAll(".cmds:not(.importCmds) code, .cmds:not(.importCmds) p")].map((x) => x.textContent).join(" ; ");
       for (const k of ["AllowRevive", "AllowPoints"])
         if (!state["Admin." + k]) document.getElementById("f-Admin-" + k).click();
       const a = c();
@@ -271,7 +320,7 @@ console.log(
 console.log(
   "gate",
   await ev(
-    page(() => {
+    page(async () => {
       const b = document.getElementById("f-Lives-Count-Downs"),
         sw = document.getElementById("hasDowned");
       const r = ["start " + sw.checked + " " + b.getAttribute("aria-disabled") + " " + b.title];
@@ -282,7 +331,7 @@ console.log(
       r.push("on " + state["Lives.Count"] + " " + b.getAttribute("aria-disabled") + " [" + b.title + "]");
       sw.click();
       r.push("off " + state["Lives.Count"]);
-      load('{"OutOfLives":"Ghost","Lives":{"Count":"DownsFinalDeath"}}');
+      await load('{"OutOfLives":"Ghost","Lives":{"Count":"DownsFinalDeath"}}');
       r.push("import " + state["Lives.Count"] + " " + sw.checked);
       const a = document.querySelector(".server a");
       r.push(a.href + " " + a.target);

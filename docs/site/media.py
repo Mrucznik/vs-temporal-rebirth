@@ -6,7 +6,7 @@ The recordings are the .mkv files of test/scenes, by default in ~/Videos/tempora
 Their captions (<name>.captions.json, written by shoot.py) go to docs/media/captions.js; the page puts them on the video
 in the reader's language.
 """
-import json, subprocess, sys
+import hashlib, json, subprocess, sys
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "media"
@@ -52,10 +52,18 @@ def main():
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(poster), "-i", str(OUT / (name + ".mp4")), "-frames:v", "1",
                         "-q:v", "5", str(OUT / (name + ".jpg"))], check=True)
         print(name, (OUT / (name + ".mp4")).stat().st_size // 1024, "KB")
+    write_captions(captions)
+    print("total", sum(p.stat().st_size for p in OUT.iterdir()) // 1024, "KB")
+
+
+def write_captions(captions):
+    # TR_VERSION: a short hash of each clip, added to its address, so a browser holding an older clip fetches the new one
+    # instead of playing it under the new captions.
+    version = {n: hashlib.sha1((OUT / (n + ".mp4")).read_bytes()).hexdigest()[:8] for n in CLIPS}
     (OUT / "captions.js").write_text("// Made by docs/site/media.py from the captions of the recordings.\nwindow.TR_CAPTIONS = "
                                      + json.dumps(captions, ensure_ascii=False, indent=1) + ";\nwindow.TR_SOUND = "
-                                     + json.dumps(sorted(SOUND)) + ";\n", encoding="utf8")
-    print("total", sum(p.stat().st_size for p in OUT.iterdir()) // 1024, "KB")
+                                     + json.dumps(sorted(SOUND)) + ";\nwindow.TR_VERSION = "
+                                     + json.dumps(version, indent=1) + ";\n", encoding="utf8")
 
 
 if __name__ == "__main__":

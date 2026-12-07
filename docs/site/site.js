@@ -37,6 +37,8 @@
     }
   }, { threshold: 0.35 });
 
+  // The clip's hash from captions.js, so a new recording is not played from the browser's cache.
+  const mediaUrl = (name, ext) => "media/" + name + "." + ext + "?v=" + (window.TR_VERSION?.[name] || "");
   const hasSound = (name) => (window.TR_SOUND || []).includes(name);
 
   function setClip(video, name) {
@@ -44,8 +46,8 @@
     video.dataset.clip = name;
     video.muted = true;
     video.dispatchEvent(new Event("soundchange"));
-    video.poster = "media/" + name + ".jpg";
-    video.src = "media/" + name + ".mp4";
+    video.poster = mediaUrl(name, "jpg");
+    video.src = mediaUrl(name, "mp4");
     if (video.dataset.visible && !reduced.matches) video.play().catch(() => {});
   }
 
@@ -103,8 +105,8 @@
     v.dataset.clip = name;
     // Opened with a click, so a clip with sound may play it.
     v.muted = !hasSound(name);
-    v.poster = "media/" + name + ".jpg";
-    v.src = "media/" + name + ".mp4";
+    v.poster = mediaUrl(name, "jpg");
+    v.src = mediaUrl(name, "mp4");
     $("lightboxCaption").innerHTML = caption;
     d.showModal();
     v.play().catch(() => {});

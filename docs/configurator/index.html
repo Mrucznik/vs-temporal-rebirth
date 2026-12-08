@@ -95,11 +95,6 @@
   .stepper button:disabled { opacity: .4; cursor: default; }
   textarea { width: 100%; min-height: 72px; resize: vertical; }
   input[aria-invalid="true"] { border-color: var(--bad); }
-  .flags { display: flex; gap: 8px; }
-  .flags button { background: none; border: 2px solid transparent; border-radius: 5px; padding: 3px; line-height: 0; opacity: .6; }
-  .flags button:hover { opacity: 1; }
-  .flags button[aria-pressed="true"] { border-color: var(--teal); opacity: 1; }
-  .flags svg { width: 33px; height: 22px; border-radius: 2px; display: block; }
   .tabs { margin: 12px 0 14px; }
   .fields h4 { margin: 8px 0 -8px; font: 700 16px/1.3 var(--display); color: var(--teal); }
   .dur { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -200,7 +195,7 @@
   <div>
     <header>
       <h1>Temporal <span>Rebirth</span></h1>
-      <div class="flags" id="flags" role="group" aria-label="Language"></div>
+      <div class="tr-lang" id="flags" role="group" aria-label="Language"></div>
     </header>
     <p class="lead" data-t="lead"></p>
   </div>
@@ -255,6 +250,7 @@
 </div>
 <div id="toast" role="status" hidden></div>
 
+<script src="../site/flags.js"></script>
 <script src="schema.js"></script>
 <script src="logic.js"></script>
 <script src="i18n/pl.js"></script>
@@ -270,13 +266,7 @@ const store = {
   set(k, v) { try { localStorage.setItem("tr." + k, v); } catch { /* private window */ } },
 };
 
-// Drawn rather than emoji: Windows shows flag emoji as letters.
-const FLAGS = {
-  en: '<path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40"/><path stroke="#c8102e" stroke-width="4" d="m0 0 60 40M60 0 0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/>',
-  pl: '<path fill="#fff" d="M0 0h60v40H0z"/><path fill="#dc143c" d="M0 20h60v20H0z"/>',
-  de: '<path fill="#000" d="M0 0h60v40H0z"/><path fill="#d00" d="M0 13.3h60V40H0z"/><path fill="#ffce00" d="M0 26.7h60V40H0z"/>',
-  ru: '<path fill="#fff" d="M0 0h60v40H0z"/><path fill="#0039a6" d="M0 13.3h60V40H0z"/><path fill="#d52b1e" d="M0 26.7h60V40H0z"/>',
-};
+const FLAGS = window.TR_FLAGS;
 const LANGS = ["en", "pl", "de", "ru"];
 let lang = [store.get("lang"), (navigator.language || "").slice(0, 2)].find((l) => LANGS.includes(l)) || "en";
 let T, S;

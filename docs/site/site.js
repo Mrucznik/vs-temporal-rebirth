@@ -1,6 +1,7 @@
 // The mod's page: fills docs/index.html from a language file (site/i18n/<lang>.js) and the configurator's schema.
 (function () {
-  const LANGS = Object.keys(window.TR_SITE);
+  // The configurator's order, for the languages this page has.
+  const LANGS = Object.keys(window.TR_FLAGS).filter((l) => window.TR_SITE[l]);
   const store = {
     get(k) { try { return localStorage.getItem("tr." + k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem("tr." + k, v); } catch { /* private window */ } },
@@ -286,8 +287,14 @@
     box.hidden = LANGS.length < 2;
     if (box.hidden) return;
     box.setAttribute("aria-label", L.nav.language);
-    box.replaceChildren(...LANGS.map((code) => el("button", { type: "button", "aria-pressed": String(code === lang), textContent: code.toUpperCase(), title: window.TR_SITE[code].name,
-      onclick: () => { store.set("lang", code); render(code); } })));
+    box.replaceChildren(...LANGS.map((code) => {
+      const b = el("button", { type: "button", "aria-pressed": String(code === lang), title: window.TR_SITE[code].name,
+        onclick: () => { store.set("lang", code); render(code); $("lang").querySelector(`[data-lang="${code}"]`)?.focus(); } });
+      b.dataset.lang = code;
+      b.setAttribute("aria-label", window.TR_SITE[code].name);
+      b.innerHTML = '<svg viewBox="0 0 60 40" aria-hidden="true">' + window.TR_FLAGS[code] + "</svg>";
+      return b;
+    }));
   }
 
   function render(code) {

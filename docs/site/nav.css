@@ -15,7 +15,11 @@
 .tr-links a { color: #eadfcc; text-decoration: none; padding: 7px 12px; border-radius: 4px; font-size: 16px; border: 1px solid transparent; }
 .tr-links a:hover { border-color: #43382e; background: #1d1814; }
 .tr-links a[aria-current="page"] { color: #5fd4c4; border-color: #2c5a54; background: #17221f; }
-.tr-lang { display: flex; gap: 6px; }
+.tr-lang { display: flex; gap: 8px; }
+.tr-lang button { background: none; border: 2px solid transparent; border-radius: 5px; padding: 3px; line-height: 0; opacity: .6; cursor: pointer; }
+.tr-lang button:hover { opacity: 1; }
+.tr-lang button[aria-pressed="true"] { border-color: #5fd4c4; opacity: 1; }
+.tr-lang svg { width: 33px; height: 22px; border-radius: 2px; display: block; }
 .tr-top :focus-visible { outline: 2px solid #5fd4c4; outline-offset: 2px; }
 @media (max-width: 520px) {
   .tr-brand span { display: none; }

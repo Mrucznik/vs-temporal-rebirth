@@ -163,16 +163,18 @@ As of 2026-12-07, `main` has 1.0.0-dev.1. Released: 0.6.1. The next release is 1
 
 Before the 1.0 release:
 
-1. **Drifter blows on very quick clicks** (G1.6, session 2026-12-07): held button and normal clicking are fine; spamming
-   sometimes lands a blow without its swing. Fixed in `b6e7aa2`, not seen in the game yet. One scene next time.
-2. **Review of every text players read**: lang files (en, pl, de, ru), messages, hints, the mod page, wiki, ModDB text,
-   release notes. Then the configurator by eye (texts, layout, what each setting says).
-3. **Media left**: D3 shows no drifters (rust screen and arms only): redo the scene in third person with drifters close, until
-   then it stays off the page. W9 in a graveyard committed in `2838e52`: check it is recorded and on the page.
-   Not recorded and not used by the page: W3A, W3B, W13, W18.
+1. **Session H1 on a client** (`test/scenes/play.py --session H1`, checked without a client 2026-12-08): drifter blows on very
+   quick clicks (G1.6, fix `b6e7aa2`), the bare hand away from rifts, coming back alone at a marked place, a gear offered
+   anywhere (the chooser's offer button), a gear that costs health, and the new hints.
+2. **Review of every text players read**: the configurable messages were reviewed and changed on 2026-12-08 (`5373e1e`);
+   the ModDB text was rewritten to send players to the mod page. Left: the other lang keys (hints, how-back lines, command
+   replies, chooser), release notes, then the configurator by eye (texts, layout, what each setting says).
+3. **D3** shows no drifters (rust screen and arms only) and is still on the page as "Among drifters": redo it in third person
+   with drifters close, or take it off. Not recorded and not used: W3A, W3B, W13, W18.
 4. **A test with two real players**: not done yet as far as the notes say.
-5. **Release 1.0** in place of 0.6.1 (GitHub, ModDB, mruserv). mruserv runs 0.6.1 with an old config: watch the migration once
-   on the real world.
+5. **Release 1.0** in place of 0.6.1: GitHub, ModDB (description from `docs/moddb-description.html`, summary from
+   `modinfo.json`, the 12 GIFs of `~/Videos/temporal-rebirth/moddb/`), mruserv. mruserv runs 0.6.1 with an old config:
+   watch the migration once on the real world.
 
 ## Ideas (not decided)
 

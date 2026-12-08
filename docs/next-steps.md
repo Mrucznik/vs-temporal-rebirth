@@ -1,6 +1,6 @@
 # State and next steps
 
-As of 2026-12-08, `main` has 1.0.0, released on GitHub. Previous release: 0.6.1.
+As of 2026-12-08, `main` has 1.0.0, released on GitHub and ModDB. Previous release: 0.6.1.
 
 ## Done
 
@@ -95,6 +95,10 @@ As of 2026-12-08, `main` has 1.0.0, released on GitHub. Previous release: 0.6.1.
   away from rifts, back alone at a marked place, a gear offered in the chooser, a gear that costs health, the hints). Only
   the drifter's quick-click blows are still off (after 1.0).
 - No test with two real players before 1.0 (decided 2026-12-08).
+- **ModDB (2026-12-08)**: 1.0.0 zip uploaded (same bytes as GitHub's), description `docs/moddb-description.html` (the
+  user's own edit of the text, copied back from the live page; no pictures in it), summary from `modinfo.json`, gallery of
+  logo, infographic and 9 GIFs (`docs/site/gallery.py`; the gallery holds 12 files, so W14, W17 and W19 did not fit). ModDB
+  refuses GIFs with a transparent colour, whatever their size: "Unable to upload file. Unexpected token '<'".
 - **1.22.0 to 1.22.7 (2026-12-08)**: `modinfo.json` asks for game 1.22.0. Built against 1.22.0 without errors; the 18 patched
   game methods and the fields read have the same signatures and IL length in 1.22.0 and 1.22.7; the server tests pass on a
   1.22.0 server (`~/.cache/vs-versions/1.22.0`, `VINTAGE_STORY=` that folder; run groups one by one, -j 3 makes bots time out
@@ -171,13 +175,9 @@ As of 2026-12-08, `main` has 1.0.0, released on GitHub. Previous release: 0.6.1.
 
 ## Next
 
-Before the 1.0 release:
+Left of the 1.0 release:
 
-1. **ModDB gallery**: 12 clips chosen 2026-12-08 (`docs/site/gallery.py`), one thing each. The long ones (W6, M5, W17)
-   fit 2 MB only at 320 px: trim them to their key seconds if they look too blurry.
-2. **Release 1.0** in place of 0.6.1: GitHub, ModDB (description from `docs/moddb-description.html`, summary from
-   `modinfo.json`, the 12 GIFs of `~/Videos/temporal-rebirth/moddb/`), mruserv. mruserv runs 0.6.1 with an old config:
-   watch the migration once on the real world.
+1. **mruserv** runs 0.6.1 with an old config: update it to 1.0.0 and watch the migration once on the real world.
 
 After 1.0:
 

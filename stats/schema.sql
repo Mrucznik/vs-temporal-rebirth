@@ -1,6 +1,6 @@
 -- One row per configuration taken away from the web configurator (file, link or command).
--- The same configuration from the same address counts once a day: ip_hash is salted with the day, so it cannot be
--- reversed nor followed from one day to the next.
+-- The same configuration from the same address counts once a day for each action (file, link, command): ip_hash is
+-- salted with the day, so it cannot be reversed nor followed from one day to the next.
 CREATE TABLE IF NOT EXISTS events (
   id INTEGER PRIMARY KEY,
   day TEXT NOT NULL,            -- YYYY-MM-DD, UTC
@@ -11,10 +11,10 @@ CREATE TABLE IF NOT EXISTS events (
   preset TEXT NOT NULL,         -- preset the user started from
   nearest TEXT,                 -- preset closest to the result
   lang TEXT,
-  action TEXT NOT NULL,         -- file | link | command (the first one that day)
+  action TEXT NOT NULL,         -- file | link | command
   n_changed INTEGER NOT NULL,
   country TEXT,                 -- from Cloudflare, two letters
-  UNIQUE (day, ip_hash, config_hash)
+  UNIQUE (day, ip_hash, config_hash, action)
 );
 -- What differs from the preset. Free text arrives as "*".
 CREATE TABLE IF NOT EXISTS changes (

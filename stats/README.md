@@ -4,7 +4,7 @@ Cloudflare Worker + D1 counting which configurations people take away from the w
 (`docs/configurator/`: file download, copied link, copied import command). Free plan.
 
 What is stored: `schema.sql`. No address, no cookie: the IP is hashed with a secret salt and the day, only to count
-the same configuration from the same address once a day. Free text (messages, group names) is sent as `*`.
+the same configuration from the same address once a day for each action (file, link, command). Free text (messages, group names) is sent as `*`.
 
 ## Setup (once)
 
@@ -25,3 +25,11 @@ the same configuration from the same address once a day. Free text (messages, gr
     SELECT key, value, COUNT(*) n FROM changes GROUP BY key, value ORDER BY n DESC LIMIT 50;
     -- most common whole configurations
     SELECT config_hash, preset, n_changed, COUNT(*) n FROM events GROUP BY config_hash ORDER BY n DESC LIMIT 20;
+
+## Report page
+
+    stats/report.py                 # writes ~/.cache/temporalrebirth-stats/report.html and opens it
+    stats/report.py out.html --no-open
+
+Every chart and table from the queries above, one page with nothing to load. Takes about 15 s: each query is
+one wrangler call.

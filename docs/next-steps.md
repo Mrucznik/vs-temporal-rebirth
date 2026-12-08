@@ -91,6 +91,10 @@ As of 2026-12-07, `main` has 1.0.0-dev.1. Released: 0.6.1. The next release is 1
 - **Configurator stats (2026-12-07)**: a Cloudflare Worker with D1 (`stats/`) counts presets and changed settings when a
   configuration is taken away; free text as `*`, IP hashed with salt and day. Deployed 2026-12-08: `https://tr-stats.mrucznik-role-play.workers.dev/v1/config`, D1 `tr-stats` (EEUR), `STATS_URL` set;
   a test POST was stored, then deleted, and another origin gets 403. Sends only from `mrucznik.github.io`.
+- **Session H1 (2026-12-08, `docs/sessions/2026-12-08/`)**: the 2026-12-08 ritual changes seen on a client and fine (bare hand
+  away from rifts, back alone at a marked place, a gear offered in the chooser, a gear that costs health, the hints). Only
+  the drifter's quick-click blows are still off (after 1.0).
+- No test with two real players before 1.0 (decided 2026-12-08).
 - **Texts reviewed (2026-12-08)**: configurable messages changed (`5373e1e`), the rest of the lang files read and left as
   they are. D3 shows real drifters walking beside the player drifter: it stays on the page.
 - **Test sessions 2026-12-06 and 2026-12-07** (`docs/sessions/`): scenes T3, T4, T12–T16, F1, F2, G1 on a client. Everything
@@ -165,15 +169,16 @@ As of 2026-12-07, `main` has 1.0.0-dev.1. Released: 0.6.1. The next release is 1
 
 Before the 1.0 release:
 
-1. **Session H1 on a client** (`test/scenes/play.py --session H1`, checked without a client 2026-12-08): drifter blows on very
-   quick clicks (G1.6, fix `b6e7aa2`), the bare hand away from rifts, coming back alone at a marked place, a gear offered
-   anywhere (the chooser's offer button), a gear that costs health, and the new hints.
-2. **ModDB gallery**: 12 clips chosen 2026-12-08 (`docs/site/gallery.py`), one thing each. The long ones (W6, M5, W17)
+1. **ModDB gallery**: 12 clips chosen 2026-12-08 (`docs/site/gallery.py`), one thing each. The long ones (W6, M5, W17)
    fit 2 MB only at 320 px: trim them to their key seconds if they look too blurry.
-3. **A test with two real players**: not done yet as far as the notes say.
-4. **Release 1.0** in place of 0.6.1: GitHub, ModDB (description from `docs/moddb-description.html`, summary from
+2. **Release 1.0** in place of 0.6.1: GitHub, ModDB (description from `docs/moddb-description.html`, summary from
    `modinfo.json`, the 12 GIFs of `~/Videos/temporal-rebirth/moddb/`), mruserv. mruserv runs 0.6.1 with an old config:
    watch the migration once on the real world.
+
+After 1.0:
+
+- **Drifter blows on very quick clicks** (G1.6, again H1.1 on 2026-12-08 after `b6e7aa2`): held button and normal clicking
+  are fine; spamming sometimes lands a blow without its swing.
 
 ## Ideas (not decided)
 

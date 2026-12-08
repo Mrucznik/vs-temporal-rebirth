@@ -1,0 +1,300 @@
+8.12.2026 21:35:13 [Notification] Found 230 base assets in category shapes
+8.12.2026 21:35:13 [Notification] Found 84 base assets in category shaders
+8.12.2026 21:35:13 [Notification] Found 19 base assets in category shaderincludes
+8.12.2026 21:35:13 [Notification] Found 182 base assets in category textures
+8.12.2026 21:35:13 [Notification] Found 4 base assets in category music
+8.12.2026 21:35:13 [Notification] Found 0 base assets in category dialog
+8.12.2026 21:35:13 [Notification] Found 627 base assets in total
+8.12.2026 21:35:13 [Notification] Loading sounds
+8.12.2026 21:35:13 [Notification] (Re-)loaded frame buffers
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass .
+8.12.2026 21:35:13 [Notification] Sounds loaded
+8.12.2026 21:35:13 [Notification] Begin loading shaders
+8.12.2026 21:35:13 [Notification] Load shaders now
+8.12.2026 21:35:13 [Notification] Loading shaders...
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass standard.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass particlescube.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass particlesquad.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass sky.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass nightsky.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass woittest.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass transparentcompose.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass debugdepthbuffer.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass helditem.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass chunkopaque.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass chunkliquid.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass decals.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass final.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass gui.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass blur.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass chunktransparent.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass findbright.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass chunktopsoil.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass godrays.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass autocamera.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass blockhighlights.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass wireframe.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass entityanimated.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass luma.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass blit.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass particlesquad2d.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass shadowmapentityanimated.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass chunkshadowmap.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass texture2texture.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass celestialobject.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass guitopsoil.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass colorgrade.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass guigear.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass ssao.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass bilateralblur.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass chunkliquiddepth.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass aurora.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass cloudmap.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass cloudvolumetric.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass instanced.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass lines.
+8.12.2026 21:35:13 [Notification] Loaded Shaderprogramm for render pass entityanimated.
+8.12.2026 21:35:13 [Notification] Cached session key is valid, validating with server
+8.12.2026 21:35:14 [Notification] Server validation response: Good
+8.12.2026 21:35:14 [Notification] Will search the following paths for mods:
+8.12.2026 21:35:14 [Notification]     /app/extra/vintagestory/Mods
+8.12.2026 21:35:14 [Notification]     ~/.var/app/at.vintagestory.VintageStory/trt-client/Mods
+8.12.2026 21:35:14 [Notification] Connecting to 127.0.0.1...
+8.12.2026 21:35:15 [Notification] Initialized GUI Manager
+8.12.2026 21:35:15 [Notification] Initialized Server Connection
+8.12.2026 21:35:15 [Notification] UDP: connected on local endpoint: 127.0.0.1:39951
+8.12.2026 21:35:15 [Notification] Connected to server, downloading data...
+0 kilobyte received
+8.12.2026 21:35:15 [Notification] Loading and pre-starting client side mods...
+8.12.2026 21:35:15 [Notification] Will search the following paths for mods:
+8.12.2026 21:35:15 [Notification]     /app/extra/vintagestory/Mods
+8.12.2026 21:35:15 [Notification]     ~/.var/app/at.vintagestory.VintageStory/trt-client/Mods
+8.12.2026 21:35:15 [Notification] Found 6 mods (1 disabled)
+8.12.2026 21:35:15 [Notification] Mods, sorted by dependency: trtguide, game, temporalrebirth, creative, survival
+8.12.2026 21:35:15 [Notification] Instantiated 150 mod systems from 5 enabled mods
+8.12.2026 21:35:15 [Notification] Done loading and pre-starting client side mods.
+8.12.2026 21:35:15 [Notification] External Origins in load order: modorigin@/app/extra/vintagestory/assets/creative/, modorigin@/app/extra/vintagestory/assets/survival/, mod@temporalrebirth_1.0.0-dev.1.zip
+8.12.2026 21:35:15 [Notification] Found 4 external assets in category lang
+8.12.2026 21:35:15 [Notification] Found 10 external assets in category patches
+8.12.2026 21:35:15 [Notification] Found 128 external assets in category config
+8.12.2026 21:35:15 [Notification] Found 25 external assets in category worldproperties
+8.12.2026 21:35:15 [Notification] Found 681 external assets in category sounds
+8.12.2026 21:35:15 [Notification] Found 6123 external assets in category shapes
+8.12.2026 21:35:15 [Notification] Found 11 external assets in category shaders
+8.12.2026 21:35:15 [Notification] Found 0 external assets in category shaderincludes
+8.12.2026 21:35:15 [Notification] Found 9460 external assets in category textures
+8.12.2026 21:35:15 [Notification] Found 83 external assets in category music
+8.12.2026 21:35:15 [Notification] Found 18 external assets in category dialog
+8.12.2026 21:35:15 [Notification] Found 0 external assets in category compatibility
+8.12.2026 21:35:15 [Notification] Reloaded lang file now with mod assets
+8.12.2026 21:35:15 [Notification] Compatibility lib: 0 assets added, 0 assets replaced.
+8.12.2026 21:35:15 [Notification] JsonPatch Loader: 6 patches total, successfully applied 6 patches, no errors
+8.12.2026 21:35:15 [Notification] Processed server identification
+8.12.2026 21:35:15 [Notification] Map initialized
+8.12.2026 21:35:15 [Notification] Loaded Shaderprogramm for render pass standard.
+8.12.2026 21:35:15 [Notification] Loaded Shaderprogramm for render pass standard.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass entityanimated.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass particlescube.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass lines.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass aurora.
+8.12.2026 21:35:16 [Notification] Initialised WeatherSystemClient. simLightning is loaded.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass sleepoverlay.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass machinegear.
+8.12.2026 21:35:16 [Notification] Started 100 systems on Client:
+8.12.2026 21:35:16 [Notification]     Mod 'VSEssentials.dll' (game):
+8.12.2026 21:35:16 [Notification]         Vintagestory.ServerMods.Core
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.EntityPartitioning
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ErrorReporter
+8.12.2026 21:35:16 [Notification]         Vintagestory.ServerMods.ModCompatiblityUtil
+8.12.2026 21:35:16 [Notification]         Vintagestory.ServerMods.NoObf.ModJsonPatchLoader
+8.12.2026 21:35:16 [Notification]         FluffyClouds.FluffyCloudsModSystem
+8.12.2026 21:35:16 [Notification]         Vintagestory.Systems.ModSystemTfEditFromAttributes
+8.12.2026 21:35:16 [Notification]         Vintagestory.ServerMods.GenMaps
+8.12.2026 21:35:16 [Notification]         Vintagestory.ServerMods.ModSystemWorldGenStructures
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemRenderFallingBlocksFast
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.FallingBlockParticlesModSystem
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemItemRendererOptimizer
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemFpHands
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.CharacterExtraDialogs
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.EntityNameTagRendererRegistry
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemAmbientParticles
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.EntityParticleSpawner
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.EntityParticleSystem
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.POIRegistry
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemProgressBar
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.RoomRegistry
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.WeatherSystemCommands
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.WeatherSystemClient
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.SystemRemotePlayerTracking
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.WorldMapManager
+8.12.2026 21:35:16 [Notification]         Vintagestory.ServerMods.LoadColorMaps
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ClothManager
+8.12.2026 21:35:16 [Notification]     Mod 'VSSurvivalMod.dll' (survival):
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemControlPoints
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.SurvivalCoreSystem
+8.12.2026 21:35:16 [Notification]         Vintagestory.Systems.StoryLockableDoor
+8.12.2026 21:35:16 [Notification]         Vintagestory.Client.NoObf.StoryGenFailedSystem
+8.12.2026 21:35:16 [Notification]         Vintagestory.Client.NoObf.ModSystemBossHealthBars
+8.12.2026 21:35:16 [Notification]         Vintagestory.ServerMods.UpgradeTasks
+8.12.2026 21:35:16 [Notification]         Vintagestory.ServerMods.ModSystemDetailModeSync
+8.12.2026 21:35:16 [Notification]         Vintagestory.ServerMods.ModSystemTiledDungeons
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.MSShapeFromAttrCacheHelper
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.MyceliumSystem
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemLabelMeshCache
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemShapeFromAttributesTransform
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemCatchCreature
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.FishingSupportModSystem
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemGliding
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemMeasuringRope
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemStopRaiseShieldAnim
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemSnowShoveling
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemSubTongsDurability
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.Timeswitch
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ScreenshakeToClientModSystem
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.StoryStructuresSpawnConditions
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemNPCHairStyling
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemSkinnableAdditions
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemVillagerDebug
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemAuction
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemBlockReinforcement
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.Core
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemBoatingSoundAndRatlineStamina
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemShipConstructionSitePreview
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.CharacterSystem
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.MealMeshCache
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.VariablesModSystem
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModsystemElevator
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ActivityModSystem
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ActivityEditorSystem
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemFarming
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemCommandHandbook
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemSurvivalHandbook
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemTutorial
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.HeldItemMouseInputHandler
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemNightVision
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.TobiasTeleporter
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModJournal
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.LiquidItemStackRenderer
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemStructureLocator
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModLootRandomizer
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemChiselCommands
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.MicroBlockModelCache
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemEntityOwnership
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemRifts
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemRiftWeather
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSleeping
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemUnbreakSupportBeam
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemSupportBeamPlacer
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.TeleporterManager
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModTemperature
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.SystemTemporalStability
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.TemporalStabilityEffects
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemWearableStats
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemEditableBook
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.Mechanics.MechanicalPowerMod
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.TradeHandbookInfo
+8.12.2026 21:35:16 [Notification]         Vintagestory.ServerMods.GenDevastationLayer
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.RecipeRegistrySystem
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemOreMap
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemSnowballs
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.HumanoidOutfits
+8.12.2026 21:35:16 [Notification]         Vintagestory.GameContent.ModSystemDevastationEffects
+8.12.2026 21:35:16 [Notification]     Mod 'VSCreativeMod.dll' (creative):
+8.12.2026 21:35:16 [Notification]         Vintagestory.ServerMods.Core
+8.12.2026 21:35:16 [Notification]         Vintagestory.ServerMods.WorldEdit.WorldEdit
+8.12.2026 21:35:16 [Notification]     Mod 'trtguide.zip' (trtguide):
+8.12.2026 21:35:16 [Notification]         TemporalRebirth.Guide.GuideModSystem
+8.12.2026 21:35:16 [Notification]     Mod 'temporalrebirth_1.0.0-dev.1.zip' (temporalrebirth):
+8.12.2026 21:35:16 [Notification]         TemporalRebirth.TemporalRebirthModSystem
+8.12.2026 21:35:16 [Notification] Loading shaders...
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass standard.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass particlescube.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass particlesquad.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass sky.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass nightsky.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass woittest.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass transparentcompose.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass debugdepthbuffer.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass helditem.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass chunkopaque.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass chunkliquid.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass decals.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass final.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass gui.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass blur.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass chunktransparent.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass findbright.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass chunktopsoil.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass godrays.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass autocamera.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass blockhighlights.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass wireframe.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass entityanimated.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass luma.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass blit.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass particlesquad2d.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass shadowmapentityanimated.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass chunkshadowmap.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass texture2texture.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass celestialobject.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass guitopsoil.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass colorgrade.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass guigear.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass ssao.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass bilateralblur.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass chunkliquiddepth.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass aurora.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass cloudmap.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass cloudvolumetric.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass instanced.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass lines.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass entityanimated.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass chunkshadowmap.
+8.12.2026 21:35:16 [Notification] Loaded Shaderprogramm for render pass standard.
+8.12.2026 21:35:17 [Notification] Loaded Shaderprogramm for render pass standard.
+8.12.2026 21:35:17 [Notification] Loaded Shaderprogramm for render pass entityanimated.
+8.12.2026 21:35:17 [Notification] Loaded Shaderprogramm for render pass particlescube.
+8.12.2026 21:35:17 [Notification] Loaded Shaderprogramm for render pass lines.
+8.12.2026 21:35:17 [Notification] Loaded Shaderprogramm for render pass aurora.
+8.12.2026 21:35:17 [Notification] Loaded Shaderprogramm for render pass sleepoverlay.
+8.12.2026 21:35:17 [Notification] Loaded Shaderprogramm for render pass machinegear.
+8.12.2026 21:35:17 [Notification] Reloaded shaders now with mod assets
+8.12.2026 21:35:17 [Notification] Reloaded sounds, now with mod assets
+8.12.2026 21:35:17 [Notification] Connected to server, downloading data...
+1 kilobyte received
+8.12.2026 21:35:18 [Notification] Connected to server, downloading data...
+1552 kilobyte received
+8.12.2026 21:35:19 [Notification] Received server assets
+8.12.2026 21:35:19 [Notification] Tags registries now locked.
+8.12.2026 21:35:20 [Notification] Received 4469 item types from server
+8.12.2026 21:35:20 [Notification] Loaded 14091 block types from server
+8.12.2026 21:35:22 [Notification] Collected 3096 shapes to tesselate.
+8.12.2026 21:35:23 [Notification] Composed 1 4096x2048 entities texture atlases from 695 textures
+8.12.2026 21:35:25 [Notification] Composed 1 4096x2048 items texture atlases from 2356 textures
+8.12.2026 21:35:29 [Notification] Composed 2 4096x2048 blocks texture atlases from 7450 textures
+8.12.2026 21:35:32 [Notification] Blocks tesselated
+8.12.2026 21:35:33 [Notification] Server assets loaded
+8.12.2026 21:35:34 [Notification] Received level init
+8.12.2026 21:35:34 [Notification] Loaded Shaderprogramm for render pass instanced.
+8.12.2026 21:35:34 [Notification] Loaded Shaderprogramm for render pass leash.
+8.12.2026 21:35:34 [Notification] Loaded Shaderprogramm for render pass echo.
+8.12.2026 21:35:34 [Notification] Loaded Shaderprogramm for render pass wisp.
+8.12.2026 21:35:34 [Event] 26 traits loaded from 1 files
+8.12.2026 21:35:34 [Event] 6 classes loaded from 1 files
+8.12.2026 21:35:34 [Notification] Initialized Music Engine
+8.12.2026 21:35:34 [Notification] Texture size is 32 so decal atlas size of 128x128 should suffice
+8.12.2026 21:35:35 [Notification] Received level finalize
+8.12.2026 21:35:35 [Notification] Loaded Shaderprogramm for render pass cloudmap.
+8.12.2026 21:35:35 [Notification] Loaded Shaderprogramm for render pass cloudvolumetric.
+8.12.2026 21:35:35 [Notification] Loaded Shaderprogramm for render pass clouds.
+8.12.2026 21:35:35 [Notification] Loading world map cache db...
+8.12.2026 21:35:36 [Notification] ===============================================================
+8.12.2026 21:35:36 [Notification] (^_^) No issues captured during startup
+8.12.2026 21:35:36 [Notification] ===============================================================
+8.12.2026 21:35:36 [Notification] Loaded Shaderprogramm for render pass rift.
+8.12.2026 21:35:38 [Warning] Step parented shape shapes/entity/humanoid/traderaccessories/arm/pugilistbracers.json did not define a step parent element for parent shape game:entity/humanoid/trader-female. Will not be visible.
+8.12.2026 21:35:38 [Notification] Wow, client daytime drifted off significantly from server daytime (239,1 mins)
+8.12.2026 21:35:44 [Notification] Wow, client daytime drifted off significantly from server daytime (1437,3 mins)
+8.12.2026 21:35:46 [Notification] Finished fully loading sounds (async)
+8.12.2026 21:35:48 [Notification] Wow, client daytime drifted off significantly from server daytime (180 mins)
+8.12.2026 21:36:04 [Notification] Track music/vintagestory.ogg now started

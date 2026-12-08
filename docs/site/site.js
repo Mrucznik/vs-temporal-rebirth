@@ -278,7 +278,6 @@
     const F = L.footer.links;
     const links = [["https://mods.vintagestory.at/show/mod/73648", F.moddb], ["https://github.com/Mrucznik/vs-temporal-rebirth", F.github],
       ["https://github.com/Mrucznik/vs-temporal-rebirth/issues", F.issues], [WIKI.replace(/\/$/, ""), F.wiki], ["configurator/index.html", F.config]];
-    $("vibe").alt = $("vibe").title = L.footer.vibe;
     $("footLinks").replaceChildren(...links.map(([href, label]) => el("a", href.startsWith("http") ? { href, target: "_blank", rel: "noopener", textContent: label } : { href, textContent: label })));
   }
 

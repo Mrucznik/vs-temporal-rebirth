@@ -191,7 +191,6 @@
     },
 
     footer: {
-      vibe: "Vibe coded: made with the help of AI (Claude).",
       tagline: "Temporal Rebirth is a Vintage Story mod by Mrucznik. It is not affiliated with Anego Studios.",
       links: { moddb: "Mod DB", github: "GitHub", issues: "Report a bug", wiki: "Wiki", config: "Configurator" },
       version: "This page describes version 1.0 for Vintage Story 1.22.",

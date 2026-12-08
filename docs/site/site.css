@@ -191,10 +191,6 @@ main { position: relative; overflow-x: clip; }
 /* ---------- footer ---------- */
 .foot { border-top: 1px solid var(--line); padding: 48px var(--gutter) 56px; text-align: center; color: var(--faint); font-size: 15px; display: grid; gap: 10px; justify-items: center; position: relative; overflow: hidden; }
 .foot-gear { width: 44px; height: 44px; fill: #5a3a26; }
-.foot-vibe { position: fixed; right: 10px; bottom: 10px; z-index: 50; width: 40px; height: auto; transform: rotate(-9deg);
-  transform-origin: bottom right; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .6)); transition: transform .2s; }
-.foot-vibe:hover { transform: rotate(-3deg) scale(2.5); }
-@media (prefers-reduced-motion: reduce) { .foot-vibe { transition: none; } }
 .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; font-size: 17px; margin-bottom: 8px; }
 
 /* ---------- smaller screens ---------- */

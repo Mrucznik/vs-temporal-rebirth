@@ -199,7 +199,6 @@
     },
 
     footer: {
-      vibe: "Vibe coded: mod powstał z pomocą AI (Claude).",
       tagline: "Temporal Rebirth to mod Mrucznika do Vintage Story. Nie jest powiązany z Anego Studios.",
       links: { moddb: "Mod DB", github: "GitHub", issues: "Zgłoś błąd", wiki: "Wiki", config: "Konfigurator" },
       version: "Strona opisuje wersję 1.0 dla Vintage Story 1.22.",

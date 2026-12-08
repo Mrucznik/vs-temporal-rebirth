@@ -191,6 +191,11 @@ main { position: relative; overflow-x: clip; }
 /* ---------- footer ---------- */
 .foot { border-top: 1px solid var(--line); padding: 48px var(--gutter) 56px; text-align: center; color: var(--faint); font-size: 15px; display: grid; gap: 10px; justify-items: center; position: relative; overflow: hidden; }
 .foot-gear { width: 44px; height: 44px; fill: #5a3a26; }
+.foot-vibe { position: absolute; right: clamp(16px, 5vw, 64px); bottom: 24px; width: 120px; height: auto; transform: rotate(-9deg);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .55)); transition: transform .2s; }
+.foot-vibe:hover { transform: rotate(-3deg) scale(1.08); }
+@media (max-width: 860px) { .foot-vibe { position: static; margin-top: 12px; width: 104px; } }
+@media (prefers-reduced-motion: reduce) { .foot-vibe { transition: none; } }
 .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; font-size: 17px; margin-bottom: 8px; }
 
 /* ---------- smaller screens ---------- */

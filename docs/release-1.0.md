@@ -1,4 +1,4 @@
-Temporal Rebirth 1.0 for Vintage Story **1.22.7**. Install on the **server and every client**.
+Temporal Rebirth 1.0 for Vintage Story **1.22** (1.22.0 to 1.22.7). Install on the **server and every client**.
 
 Mod page with videos: https://mrucznik.github.io/vs-temporal-rebirth/ · Configurator: https://mrucznik.github.io/vs-temporal-rebirth/configurator/ · Wiki: https://github.com/Mrucznik/vs-temporal-rebirth/wiki
 

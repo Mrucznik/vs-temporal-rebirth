@@ -30,7 +30,7 @@
       sections: { rules: "Co ustawiasz", presets: "Presety", how: "Krok po kroku", forms: "Formy", rituals: "Rytuał", install: "Instalacja" },
     },
     hero: {
-      kicker: "Mod do Vintage Story 1.22.7",
+      kicker: "Mod do Vintage Story 1.22",
       pitch: "Śmierć nie musi być końcem.<br>Powstań z żywych lub <em>nawiedzaj śmiertelników</em>.",
       lead: "Szeroko konfigurowalna modyfikacja zmieniająca to, co dzieje się po ostatniej śmierci, gdy grasz z limitem żyć. Wracasz jako duch, dryfter, trafiasz do zaświatów lub zostajesz wyłączony z serwera. Możesz powrócić z pomocą przyjaciela, który odprawi rytuał. To tylko jedne z wielu opcji!",
       download: "Pobierz z Mod DB", github: "Wydania na GitHubie", config: "Konfigurator", how: "Co możesz ustawić",
@@ -188,7 +188,7 @@
 
     install: {
       title: "Instalacja",
-      lead: "Wymaga Vintage Story 1.22.7. Trzy kroki:",
+      lead: "Wymaga Vintage Story 1.22 (od 1.22.0 do 1.22.7). Trzy kroki:",
       list: [
         { name: "1. Zainstaluj", text: 'Na <a href="https://mods.vintagestory.at/show/mod/73648" target="_blank" rel="noopener">stronie moda w ModDB</a> kliknij <b>1-click install</b> albo pobierz plik do folderu <b>Mods</b>. Na serwerze wystarczy wgrać go do folderu <b>Mods</b> serwera: gracze dostaną mod sami przy wejściu.' },
         { name: "2. Włącz limit żyć", text: "Mod działa tylko w świecie z ograniczoną liczbą żyć. Ustaw ją przy tworzeniu świata albo wpisz <code>/worldconfig playerlives 3</code> i uruchom świat ponownie." },
@@ -199,9 +199,10 @@
     },
 
     footer: {
+      vibe: "Vibe coded: mod powstał z pomocą AI (Claude).",
       tagline: "Temporal Rebirth to mod Mrucznika do Vintage Story. Nie jest powiązany z Anego Studios.",
       links: { moddb: "Mod DB", github: "GitHub", issues: "Zgłoś błąd", wiki: "Wiki", config: "Konfigurator" },
-      version: "Strona opisuje wersję 1.0 dla Vintage Story 1.22.7.",
+      version: "Strona opisuje wersję 1.0 dla Vintage Story 1.22.",
     },
     noscript: "Ta strona wymaga JavaScriptu. Te same informacje znajdziesz w wiki moda.",
     wikiLink: (page, label) => wiki(page, label),

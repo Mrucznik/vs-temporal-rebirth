@@ -122,7 +122,7 @@ def return_twice_at_once(w):
     s = consistent(w, bot, 30)
     check(s["mode"] == "Survival" and s["lives"] == 1, f"one life, not more: {s['lives']}")
     time.sleep(2)
-    heard = [line for line in w.bots.lines[since:] if line.startswith("[Rta] chat: You have returned")]
+    heard = [line for line in w.bots.lines[since:] if line.startswith("[Rta] chat: You return to the living")]
     check(len(heard) == 1, f"told once, not {len(heard)} times")
     bot.quit()
 

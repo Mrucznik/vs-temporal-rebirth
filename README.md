@@ -44,7 +44,7 @@ Config from 0.6.x is converted automatically and behaves as before.
 
 ## Compatibility
 
-- Vintage Story **1.22.7**, required on the server and on every client.
+- Vintage Story **1.22** (1.22.0 to 1.22.7), required on the server and on every client.
 - Works with [Downed](https://mods.vintagestory.at/downed) (soft, no assembly reference): being downed can cost a life.
 - Do **not** install it together with Temporal Lives: both patch the same vanilla code, and this mod replaces it.
 

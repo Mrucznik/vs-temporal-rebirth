@@ -95,6 +95,10 @@ As of 2026-12-08, `main` has 1.0.0, released on GitHub. Previous release: 0.6.1.
   away from rifts, back alone at a marked place, a gear offered in the chooser, a gear that costs health, the hints). Only
   the drifter's quick-click blows are still off (after 1.0).
 - No test with two real players before 1.0 (decided 2026-12-08).
+- **1.22.0 to 1.22.7 (2026-12-08)**: `modinfo.json` asks for game 1.22.0. Built against 1.22.0 without errors; the 18 patched
+  game methods and the fields read have the same signatures and IL length in 1.22.0 and 1.22.7; the server tests pass on a
+  1.22.0 server (`~/.cache/vs-versions/1.22.0`, `VINTAGE_STORY=` that folder; run groups one by one, -j 3 makes bots time out
+  there). The v1.0.0 tag and release were replaced with this build before the mod was announced. 1.23 waits for a stable release.
 - **Texts reviewed (2026-12-08)**: configurable messages changed (`5373e1e`), the rest of the lang files read and left as
   they are. D3 shows real drifters walking beside the player drifter: it stays on the page.
 - **Test sessions 2026-12-06 and 2026-12-07** (`docs/sessions/`): scenes T3, T4, T12–T16, F1, F2, G1 on a client. Everything

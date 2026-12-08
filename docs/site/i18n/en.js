@@ -22,7 +22,7 @@
       sections: { rules: "What you set", presets: "Presets", how: "Step by step", forms: "Forms", rituals: "Ritual", install: "Installation" },
     },
     hero: {
-      kicker: "A mod for Vintage Story 1.22.7",
+      kicker: "A mod for Vintage Story 1.22",
       pitch: "Death doesn't have to be the end.<br>Rise again or <em>haunt the living</em>.",
       lead: "A highly configurable mod that changes what happens after your last death when you play with limited lives. You come back as a ghost or a drifter, end up in the afterlife or are shut out of the server. A friend can bring you back with a ritual. These are just a few of the many options!",
       download: "Download from Mod DB", github: "Releases on GitHub", config: "Configurator", how: "What you can set",
@@ -180,7 +180,7 @@
 
     install: {
       title: "Installation",
-      lead: "Needs Vintage Story 1.22.7. Three steps:",
+      lead: "Needs Vintage Story 1.22 (1.22.0 to 1.22.7). Three steps:",
       list: [
         { name: "1. Install", text: 'On the <a href="https://mods.vintagestory.at/show/mod/73648" target="_blank" rel="noopener">mod\'s ModDB page</a> click <b>1-click install</b> or download the file into the <b>Mods</b> folder. On a server, upload it to the server\'s <b>Mods</b> folder: players get the mod on their own when they join.' },
         { name: "2. Limit lives", text: "The mod works only in a world with limited lives. Set them when creating the world, or type <code>/worldconfig playerlives 3</code> and restart the world." },
@@ -191,9 +191,10 @@
     },
 
     footer: {
+      vibe: "Vibe coded: made with the help of AI (Claude).",
       tagline: "Temporal Rebirth is a Vintage Story mod by Mrucznik. It is not affiliated with Anego Studios.",
       links: { moddb: "Mod DB", github: "GitHub", issues: "Report a bug", wiki: "Wiki", config: "Configurator" },
-      version: "This page describes version 1.0 for Vintage Story 1.22.7.",
+      version: "This page describes version 1.0 for Vintage Story 1.22.",
     },
     noscript: "This page needs JavaScript. You will find the same information in the mod's wiki.",
     wikiLink: (page, label) => wiki(page, label),

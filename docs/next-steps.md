@@ -95,6 +95,7 @@ As of 2026-12-08, `main` has 1.0.0, released on GitHub and ModDB. Previous relea
   away from rifts, back alone at a marked place, a gear offered in the chooser, a gear that costs health, the hints). Only
   the drifter's quick-click blows are still off (after 1.0).
 - No test with two real players before 1.0 (decided 2026-12-08).
+- **Page views (2026-12-08)**: Cloudflare Web Analytics (site `mrucznik.github.io`, same Cloudflare account as `tr-stats`) on the mod page and the configurator; read it in the dashboard under Web analytics. Wrangler's login cannot manage it (no `rum` scope).
 - **ModDB (2026-12-08)**: 1.0.0 zip uploaded (same bytes as GitHub's), description `docs/moddb-description.html` (the
   user's own edit of the text, copied back from the live page; no pictures in it), summary from `modinfo.json`, gallery of
   logo, infographic and 9 GIFs (`docs/site/gallery.py`; the gallery holds 12 files, so W14, W17 and W19 did not fit). ModDB

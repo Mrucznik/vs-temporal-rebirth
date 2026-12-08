@@ -91,6 +91,8 @@ As of 2026-12-07, `main` has 1.0.0-dev.1. Released: 0.6.1. The next release is 1
 - **Configurator stats (2026-12-07)**: a Cloudflare Worker with D1 (`stats/`) counts presets and changed settings when a
   configuration is taken away; free text as `*`, IP hashed with salt and day. Deployed 2026-12-08: `https://tr-stats.mrucznik-role-play.workers.dev/v1/config`, D1 `tr-stats` (EEUR), `STATS_URL` set;
   a test POST was stored, then deleted, and another origin gets 403. Sends only from `mrucznik.github.io`.
+- **Texts reviewed (2026-12-08)**: configurable messages changed (`5373e1e`), the rest of the lang files read and left as
+  they are. D3 shows real drifters walking beside the player drifter: it stays on the page.
 - **Test sessions 2026-12-06 and 2026-12-07** (`docs/sessions/`): scenes T3, T4, T12–T16, F1, F2, G1 on a client. Everything
   changed after 2026-11-25 and the drifter were seen; all reports fixed (see Next for the one left to check).
 - **Mod page and media (2026-12-06/07)**: Polish page rebuilt for 1.0; en, de and ru brought back as translations of it
@@ -166,13 +168,10 @@ Before the 1.0 release:
 1. **Session H1 on a client** (`test/scenes/play.py --session H1`, checked without a client 2026-12-08): drifter blows on very
    quick clicks (G1.6, fix `b6e7aa2`), the bare hand away from rifts, coming back alone at a marked place, a gear offered
    anywhere (the chooser's offer button), a gear that costs health, and the new hints.
-2. **Review of every text players read**: the configurable messages were reviewed and changed on 2026-12-08 (`5373e1e`);
-   the ModDB text was rewritten to send players to the mod page. Left: the other lang keys (hints, how-back lines, command
-   replies, chooser), release notes, then the configurator by eye (texts, layout, what each setting says).
-3. **D3** shows no drifters (rust screen and arms only) and is still on the page as "Among drifters": redo it in third person
-   with drifters close, or take it off. Not recorded and not used: W3A, W3B, W13, W18.
-4. **A test with two real players**: not done yet as far as the notes say.
-5. **Release 1.0** in place of 0.6.1: GitHub, ModDB (description from `docs/moddb-description.html`, summary from
+2. **ModDB gallery**: 12 clips chosen 2026-12-08 (`docs/site/gallery.py`), one thing each. The long ones (W6, M5, W17)
+   fit 2 MB only at 320 px: trim them to their key seconds if they look too blurry.
+3. **A test with two real players**: not done yet as far as the notes say.
+4. **Release 1.0** in place of 0.6.1: GitHub, ModDB (description from `docs/moddb-description.html`, summary from
    `modinfo.json`, the 12 GIFs of `~/Videos/temporal-rebirth/moddb/`), mruserv. mruserv runs 0.6.1 with an old config:
    watch the migration once on the real world.
 

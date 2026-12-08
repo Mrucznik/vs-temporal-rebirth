@@ -8,8 +8,9 @@ English captions burnt in; this shrinks each one (width, then frame rate, then c
 import subprocess, sys
 from pathlib import Path
 
-# The gallery's order: the mod in one clip, the forms, the drifter, the rituals and the barrier.
-CLIPS = ["M1", "M2-ghost", "M2-drifter", "M2-exile", "M2-ban", "D1", "D2", "D4", "M3", "M4", "W9", "M6"]
+# The gallery's order, one thing each: the mod in one clip, lives from gears, waiting, the ghost, the drifter (walk, among
+# drifters, stones), the afterlife, coming back alone at a rift, a ban lifted, a ritual anywhere, at an altar.
+CLIPS = ["M1", "M3", "W14", "W6", "D1", "D3", "D2", "M5", "M6", "W11", "W17", "W19"]
 LIMIT = 2_000_000
 # Tried in order until a GIF fits: (width, frames a second, colours).
 STEPS = [(640, 15, 256), (560, 15, 200), (560, 12, 160), (480, 12, 128), (480, 10, 96), (400, 10, 96), (400, 8, 64), (360, 8, 64), (320, 8, 48)]

@@ -9,7 +9,7 @@ import subprocess, sys
 from pathlib import Path
 
 # The gallery's order: the mod in one clip, the forms, the drifter, the rituals and the barrier.
-CLIPS = ["M1", "M2-ghost", "M2-drifter", "M2-exile", "M2-ban", "D1", "D2", "D4", "M3", "M4", "M6"]
+CLIPS = ["M1", "M2-ghost", "M2-drifter", "M2-exile", "M2-ban", "D1", "D2", "D4", "M3", "M4", "W9", "M6"]
 LIMIT = 2_000_000
 # Tried in order until a GIF fits: (width, frames a second, colours).
 STEPS = [(640, 15, 256), (560, 15, 200), (560, 12, 160), (480, 12, 128), (480, 10, 96), (400, 10, 96), (400, 8, 64), (360, 8, 64), (320, 8, 48)]

@@ -1,6 +1,6 @@
 # State and next steps
 
-As of 2026-12-07, `main` has 1.0.0-dev.1. Released: 0.6.1. The next release is 1.0.
+As of 2026-12-08, `main` has 1.0.0, released on GitHub. Previous release: 0.6.1.
 
 ## Done
 

@@ -4,7 +4,7 @@
   "name": "Temporal Rebirth",
   "authors": ["Mrucznik"],
   "description": "Lives from temporal gears, and what happens after the last one: a ghost, a drifter, the afterlife or a ban, for as long as you set, until the time is up or a friend's ritual brings you back. Highly configurable, 7 presets.",
-  "version": "1.0.0-dev.1",
+  "version": "1.0.0",
   "website": "https://github.com/Mrucznik/vs-temporal-rebirth",
   "side": "universal",
   "requiredOnClient": true,

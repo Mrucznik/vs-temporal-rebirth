@@ -617,7 +617,7 @@ function choosePreset(id) {
 const cmd = (text, onCopy) => el("div", { class: "cmd" }, el("code", { textContent: text, tabIndex: 0 }), el("button", { type: "button", textContent: T.copy, onclick: (e) => { copy(text, e.target.previousSibling); onCopy?.(); } }));
 
 // Anonymous usage stats: which configurations people take away. Only on the published page, never from a local copy.
-const STATS_URL = "https://tr-stats.REPLACE.workers.dev/v1/config";
+const STATS_URL = "https://tr-stats.mrucznik-role-play.workers.dev/v1/config";
 function report(action) {
   if (location.hostname !== "mrucznik.github.io" || STATS_URL.includes("REPLACE")) return;
   // text/plain keeps sendBeacon free of a CORS preflight.

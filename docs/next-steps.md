@@ -89,8 +89,8 @@ As of 2026-12-07, `main` has 1.0.0-dev.1. Released: 0.6.1. The next release is 1
   `Ritual.ByHand` and `Ritual.SelfAtRift` (never released, no migration). Scenarios in `riftbargain.py` (10). Not seen on
   a client: the bare-hand hold away from rifts, the offer button in the chooser, the new hints.
 - **Configurator stats (2026-12-07)**: a Cloudflare Worker with D1 (`stats/`) counts presets and changed settings when a
-  configuration is taken away; free text as `*`, IP hashed with salt and day. **Not deployed**: `STATS_URL` in
-  `docs/configurator/index.html` is still the `REPLACE` placeholder, so the page sends nothing.
+  configuration is taken away; free text as `*`, IP hashed with salt and day. Deployed 2026-12-08: `https://tr-stats.mrucznik-role-play.workers.dev/v1/config`, D1 `tr-stats` (EEUR), `STATS_URL` set;
+  a test POST was stored, then deleted, and another origin gets 403. Sends only from `mrucznik.github.io`.
 - **Test sessions 2026-12-06 and 2026-12-07** (`docs/sessions/`): scenes T3, T4, T12–T16, F1, F2, G1 on a client. Everything
   changed after 2026-11-25 and the drifter were seen; all reports fixed (see Next for the one left to check).
 - **Mod page and media (2026-12-06/07)**: Polish page rebuilt for 1.0; en, de and ru brought back as translations of it
@@ -171,11 +171,7 @@ Before the 1.0 release:
    then it stays off the page. W9 in a graveyard committed in `2838e52`: check it is recorded and on the page.
    Not recorded and not used by the page: W3A, W3B, W13, W18.
 4. **A test with two real players**: not done yet as far as the notes say.
-5. **Put the configurator stats on Cloudflare** (`stats/`): the Worker with D1 is written but not deployed, so the page
-   sends nothing. Steps in `stats/README.md` (login, D1 create + schema, `SALT` secret, deploy), then put the Worker URL
-   into `STATS_URL` in `docs/configurator/index.html` in place of `REPLACE`. Reading is SQL through wrangler; there is no
-   page to view the numbers yet.
-6. **Release 1.0** in place of 0.6.1 (GitHub, ModDB, mruserv). mruserv runs 0.6.1 with an old config: watch the migration once
+5. **Release 1.0** in place of 0.6.1 (GitHub, ModDB, mruserv). mruserv runs 0.6.1 with an old config: watch the migration once
    on the real world.
 
 ## Ideas (not decided)

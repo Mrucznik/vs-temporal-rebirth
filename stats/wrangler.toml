@@ -5,4 +5,4 @@ compatibility_date = "2026-11-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "tr-stats"
-database_id = "REPLACE_AFTER_d1_create"
+database_id = "fd0c9605-ac3f-484c-8898-0c15658f9b60"

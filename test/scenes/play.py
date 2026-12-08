@@ -798,6 +798,68 @@ def g1(s):
     s.back(cam)
 
 
+@scene("H1", "after 2026-12-08: drifter blows on fast clicks, the bare hand away from rifts, a gear's cost, back alone at a "
+             "marked place, a gear offered anywhere")
+def h1(s):
+    cam = s.camera
+    level(s)
+    funia, finn = s.bot("Funia"), s.bot("Finn")
+    s.weather("clearsky")
+    s.time("12:00")
+    s.w.trt("clearrifts")
+    s.put(finn, 3, 0)
+    use(s.w, "Drifter", **{"Time.Duration": "24h"})
+    s.lose(cam, "Survival")
+    s.age_revive()
+    s.do("A drifter. Hit Finn (3 east) bare-handed, clicking as fast as you can: every blow comes with its swing, none "
+         "without one.", "an empty slot, click fast")
+    s.back(cam)
+
+    ghostly = {"Time.Duration": "24h", "Ghost.Visible": "WispAndEcho", "Ritual.Where": "NearPlayer", "Ritual.ReviveAt": "InPlace",
+               "Ritual.HealthCost": 2}
+    use(s.w, "Ghost", **ghostly, **{"Ritual.NeedsGear": "false"})
+    s.put(funia, 4, 0)
+    s.lose(funia)
+    s.do("Funia is a ghost 4 blocks east; no rift anywhere. Take an empty slot: a line says 'Hold the right button to call a "
+         "player back (they lose 2 health)'. Look at her wisp and hold the right button until she rises.",
+         "key 2, look at Funia, hold right mouse")
+    s.stand_in(f"/rebirth revive {funia.name}")
+    funia.until(mode="Survival", alive=True, timeout=60)
+    s.verify("Funia came back with max health 13", s.stand_ins or funia.state()["maxHealth"] == 13, funia.state()["maxHealth"])
+
+    use(s.w, "Ghost", **ghostly, **{"Ritual.GearPaysHealth": "true", "Ritual.Self": "FixedPlace", "Ritual.Offer": "Anywhere"})
+    s.put(finn, 8, 0)
+    point(s, finn, "self")
+    s.lose(cam)
+    s.do("You are a ghost. The chat says: a friend with a gear, each revival costs 2 health, and alone at the marked place. "
+         "Finn stands on it (8 east). Fly down to his feet and stay there: you come back with 2 health less.", "T to read, then fly east")
+    if s.stand_ins:
+        cam.go_near(finn)
+    cam.until(mode="Survival", alive=True, timeout=120)
+    s.verify("max health 13 after coming back alone", cam.state()["maxHealth"] == 13, cam.state()["maxHealth"])
+    finn.ask("/rebirth point clear self", "Place 'self' cleared")
+    s.wear(cam, "game:gear-temporal")
+    s.do("A gear in the first slot, nobody is waiting. Its line offers it for health (+2). Hold the right button on any "
+         "block: a window asks what to do with the gear. Click 'Offer the gear: +2 health': the gear goes, the bar is whole.",
+         "key 1, hold right mouse, click the button")
+    if s.stand_ins:
+        cam.gear_keep()
+        cam.choose("offer")
+    s.verify("max health 15 after the gear was offered", cam.state()["maxHealth"] == 15, cam.state()["maxHealth"])
+
+    before = funia.state()["maxHealth"]
+    s.put(funia, 4, 0)
+    s.lose(funia)
+    s.wear(cam, "game:gear-temporal")
+    s.do("Funia is a ghost again (4 east). With the gear in hand the line adds '(they lose 2 health)'. Perform the ritual "
+         "on her: she rises.", "key 1, look at Funia, hold right mouse, pick her")
+    if s.stand_ins:
+        cam.gear_keep()
+        cam.choose(funia.name)
+    funia.until(mode="Survival", alive=True, timeout=60)
+    s.verify("the gear cost Funia 2 more", funia.state()["maxHealth"] == before - 2, f"{funia.state()['maxHealth']} (was {before})")
+
+
 # ---------- the mod page ----------
 
 @scene("M1", "last death, wisp, a friend with a gear, the echo, ritual, back")

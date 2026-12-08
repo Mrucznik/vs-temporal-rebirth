@@ -254,7 +254,7 @@ console.log("mixes", n);
 }
 {
   const ms = T.fields.filter((f) => f.section === "messages");
-  assert.equal(ms.length, 21);
+  assert.equal(ms.length, 20);
   for (const f of ms) {
     assert(T.validate(f.key, f.builtin).ok, f.key);
     assert(T.validate(f.key, "").ok);

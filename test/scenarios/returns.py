@@ -16,8 +16,8 @@ def returns_the_next_day(w):
     w.trt("checkreturns")
     s = ala.until(mode="Survival", alive=True, lives=1)
     check(distance({"x": s["spawnX"], "z": s["spawnZ"]}, s, "xz") < 60, "back near the spawn point")
-    ala.heard("You have returned", since)
-    ola.heard("Rnd has returned", since)
+    ala.heard("You return to the living", since)
+    ola.heard("Rnd returns to the living", since)
     ala.quit(), ola.quit()
 
 

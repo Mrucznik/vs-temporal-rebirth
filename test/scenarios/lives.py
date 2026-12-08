@@ -24,7 +24,7 @@ def gear_away_from_rifts_gives_a_life(w):
     check(ala.gear(), "the gear is used up")
     s = ala.until(lives=3)
     check(abs(s["spawnX"] - s["x"]) < 3, "the spawn point moved here")
-    ala.heard("The gear binds you", since)
+    ala.heard("The gear shatters. Lives", since)
     w.trt("rift Gar 20")
     check(ala.gear(), "a rift 20 blocks away is too far for a ritual")
     ala.until(lives=4)

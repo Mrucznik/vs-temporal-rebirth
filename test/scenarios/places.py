@@ -15,7 +15,7 @@ def exile_to_the_marked_place(w):
     s = ala.until(mode="Survival", alive=True, lives=0, timeout=15)
     wait_phase(w, ala, "Serving")
     check(distance(ala.state(), here) < 5, "at the marked place")
-    ala.heard("this is where you stay", since)
+    ala.heard("You pass into the afterlife", since)
     # Leaving is not possible.
     w.trt("move Exl 60 5 0")
     time.sleep(3)
@@ -69,7 +69,7 @@ def exile_ends_with_death_and_all_lives(w):
     s = consistent(w, ala, 15)
     check(s["deaths"] == deaths + 1, "died at the end")
     check(s["mode"] == "Survival" and s["lives"] == 2, f"all lives back, that death cost none: {s['lives']}")
-    ala.heard("You have returned", since)
+    ala.heard("You return to the living", since)
     ala.quit()
 
 

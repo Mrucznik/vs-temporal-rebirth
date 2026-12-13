@@ -102,6 +102,15 @@ internal class Afterlife(ICoreServerAPI api, RebirthConfig config)
     private Dictionary<string, double[]> points = new();
     private Dictionary<string, DateTime> rituals = new();
 
+    /// <summary>
+    /// Keys whose saved value could not be read. They are never written in this session: an empty collection stored over
+    /// them would lose every entry at the next save of the world, and an admin could not get them back.
+    /// </summary>
+    private readonly HashSet<string> unreadable = new();
+
+    /// <summary>Nothing is written before the savegame was read: it would be empty collections over what is there.</summary>
+    private bool loaded;
+
     /// <summary>When the online time of each player was last counted; not saved.</summary>
     private readonly Dictionary<string, DateTime> counted = new();
 
@@ -121,13 +130,22 @@ internal class Afterlife(ICoreServerAPI api, RebirthConfig config)
 
     public IReadOnlyDictionary<string, double[]> Points => points;
 
+    /// <summary>Whether the players out of lives could not be read: the mod then stays off until the save is fixed.</summary>
+    public bool PlayersUnreadable => unreadable.Contains(PlayersKey);
+
     public void Load()
     {
+        unreadable.Clear();
+        counted.Clear();
         players = Read<LostPlayer>(PlayersKey);
         points = Read<double[]>(PointsKey);
         rituals = Read<DateTime>(RitualsKey);
-        // A quick relog in 0.6.x could leave entries without a name.
-        foreach (string uid in players.Where(p => p.Value.Name.Length == 0).Select(p => p.Key).ToList())
+        loaded = true;
+        // Without the list nobody can be told apart from a player who never lost their lives: ghosts would be let off,
+        // bans lifted, and new entries lost at the next restart. Lives work as if unlimited instead.
+        LifeRules.SaveUnreadable = PlayersUnreadable;
+        // A quick relog in 0.6.x could leave entries without a name, and older ones Name null.
+        foreach (string uid in players.Where(p => string.IsNullOrEmpty(p.Value.Name)).Select(p => p.Key).ToList())
         {
             players[uid].Name = api.PlayerData.GetPlayerDataByUid(uid)?.LastKnownPlayername ?? uid;
         }
@@ -146,6 +164,11 @@ internal class Afterlife(ICoreServerAPI api, RebirthConfig config)
 
     public void Save()
     {
+        if (!loaded)
+        {
+            return;
+        }
+
         Store(PlayersKey, players);
         Store(PointsKey, points);
         Store(RitualsKey, rituals);
@@ -184,8 +207,9 @@ internal class Afterlife(ICoreServerAPI api, RebirthConfig config)
     }
 
     /// <summary>
-    /// Adds the time since the last count for a player who is online now. A gap longer than <see cref="MaxGap"/> (a login,
-    /// a stalled server) counts as that much only.
+    /// Adds the time since the last count for a player who is online now. A gap longer than <see cref="MaxGap"/> (a stalled
+    /// server) counts as that much only. Counted every few seconds, when they leave and when the world is saved, so a
+    /// short visit counts whole.
     /// </summary>
     public void CountOnline(string uid, LostPlayer lost)
     {
@@ -198,8 +222,19 @@ internal class Afterlife(ICoreServerAPI api, RebirthConfig config)
         counted[uid] = now;
     }
 
-    /// <summary>A login starts a new count: the time away is not online time.</summary>
-    public void StartCount(string uid) => counted.Remove(uid);
+    /// <summary>A login starts a new count from now: the time away is not online time.</summary>
+    public void StartCount(string uid) => counted[uid] = DateTime.UtcNow;
+
+    /// <summary>Counts the rest of a visit; until the next login nothing more is counted.</summary>
+    public void StopCount(string uid)
+    {
+        if (players.TryGetValue(uid, out LostPlayer? lost))
+        {
+            CountOnline(uid, lost);
+        }
+
+        counted.Remove(uid);
+    }
 
     public bool Contains(string uid) => players.ContainsKey(uid);
 
@@ -262,6 +297,10 @@ internal class Afterlife(ICoreServerAPI api, RebirthConfig config)
         Save();
     }
 
+    /// <summary>
+    /// What is saved under <paramref name="key"/>; empty in a new world. A value that cannot be read (broken JSON, a
+    /// <c>null</c>, an entry that is <c>null</c>, a name of a later version of the mod) is left in the savegame as it is.
+    /// </summary>
     private Dictionary<string, T> Read<T>(string key)
     {
         byte[]? data = api.WorldManager.SaveGame.GetData(key);
@@ -270,17 +309,36 @@ internal class Afterlife(ICoreServerAPI api, RebirthConfig config)
             return new();
         }
 
+        string problem;
         try
         {
-            return JsonSerializer.Deserialize<Dictionary<string, T>>(data) ?? new();
+            if (JsonSerializer.Deserialize<Dictionary<string, T>>(data) is { } read && read.Values.All(v => v != null))
+            {
+                return read;
+            }
+
+            problem = "null where entries were expected";
         }
-        catch (JsonException e)
+        catch (Exception e) when (e is JsonException or NotSupportedException or ArgumentException)
         {
-            api.Logger.ModError("Could not read {0} from the savegame, starting empty: {1}", key, e.Message);
-            return new();
+            problem = e.Message;
         }
+
+        unreadable.Add(key);
+        api.Logger.ModError(
+            "Could not read {0} from the savegame ({1}). It is kept as it was and nothing is written over it until the server restarts. {2}"
+            + " Put back a backup of the world made by the same or an earlier version of the mod, or a version of the mod that can read it.",
+            key, problem, key == PlayersKey
+                ? "Lives, ghosts, bans and rituals are OFF until then: who is out of lives is not known."
+                : "Changes to it made now are lost at the restart.");
+        return new();
     }
 
-    private void Store<T>(string key, Dictionary<string, T> data) =>
-        api.WorldManager.SaveGame.StoreData(key, JsonSerializer.SerializeToUtf8Bytes(data));
+    private void Store<T>(string key, Dictionary<string, T> data)
+    {
+        if (!unreadable.Contains(key))
+        {
+            api.WorldManager.SaveGame.StoreData(key, JsonSerializer.SerializeToUtf8Bytes(data));
+        }
+    }
 }

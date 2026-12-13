@@ -772,8 +772,9 @@ internal class Rituals(ICoreServerAPI api, RebirthConfig config, Afterlife after
         Vec3d eyes = RitualAim.Eyes(caster);
         // The body too, and what is sent to others: without it they see the revived standing as before until it moves.
         EntityPlayer body = revived.Entity;
-        body.ServerPos.Yaw = body.Pos.Yaw = body.BodyYaw = RitualAim.YawTowards(body.Pos.XYZ, eyes);
-        body.ServerPos.HeadYaw = body.Pos.HeadYaw = 0;
+        // Pos is the server's position too (ServerPos is only another name for it since 1.22.0).
+        body.Pos.Yaw = body.BodyYaw = RitualAim.YawTowards(body.Pos.XYZ, eyes);
+        body.Pos.HeadYaw = 0;
         channel.SendPacket(new FacePacket { X = eyes.X, Y = eyes.Y, Z = eyes.Z }, revived);
     }
 

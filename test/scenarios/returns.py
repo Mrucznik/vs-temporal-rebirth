@@ -1,7 +1,7 @@
 """How long they stay out and how they come back: time, the timer, the return."""
 import time
 from harness import check, distance
-from steps import consistent, exile, ghost, last_life, point, serve, settings, wait_phase
+from steps import consistent, exile, ghost, last_life, point, serve, settings, slow, wait_phase
 
 
 def returns_the_next_day(w):
@@ -192,6 +192,30 @@ def only_time_online_counts(w):
     ala.quit()
 
 
+@slow(60)
+def short_visits_count_whole(w):
+    """Time.Offline false: visits shorter than the check every 5 s count whole, the time away not at all, and a restart keeps it."""
+    settings(w, **{"Time.Duration": "1h", "Time.Offline": "false"})
+    ala, = w.join("Svc")
+    ghost(w, ala)
+    ala.quit()
+    online = lambda: w.trt("registry")["bot-Svc"]["online"]
+    before = online()
+    for _ in range(3):
+        ala.join()
+        time.sleep(3)
+        ala.quit()
+        time.sleep(8)
+    added = online() - before
+    # Each visit is about 4.5 s from the login to the leave; a count of the time away would add 8 s more for each.
+    check(9 <= added <= 20, f"three visits of about 4.5 s count about 13 s, not {added:.1f} s")
+    after = online()
+    w.restart()
+    check(abs(online() - after) < 0.5, f"kept over a restart: {after:.1f} s, then {online():.1f} s")
+    settings(w, **{"Time.Offline": "true"})
+    w.console("/rebirth config Time.Duration next day 06:00")
+
+
 GROUPS = [
     {"name": "returns", "tests": [
         returns_the_next_day,
@@ -205,6 +229,7 @@ GROUPS = [
         changed_settings_do_not_touch_running_sentences,
         waiting_list_shows_everyone,
         only_time_online_counts,
+        short_visits_count_whole,
     ]},
     {"name": "oldhours", "world": {'config': {'ReturnMode': 'Hours', 'ReturnAfterHours': 2, 'GhostNoClip': True, 'GhostTetherRadius': 0, 'ReturnHealthPercent': 40, 'ReturnSatietyPercent': 20}}, "tests": [
         returns_after_hours_weakened,

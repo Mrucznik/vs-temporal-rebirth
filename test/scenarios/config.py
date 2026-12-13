@@ -204,6 +204,31 @@ def custom_messages(w):
     ala.quit()
 
 
+def plain_code(data):
+    import base64
+    return base64.urlsafe_b64encode(json.dumps(data).encode()).decode().rstrip("=")
+
+
+def badly_shaped_codes_change_nothing(w):
+    """Fields of the wrong kind are not taken for empty ones, and a part of a long configuration changes only its own part."""
+    settings(w, **{"Lives.Max": 5, "Messages.Ghost": "Witaj"})
+    before = w.config_path.read_text(encoding="utf8")
+    for bad in ({"p": "Ghost", "s": [1]}, {"p": "Ghost", "s": "x"}, {"p": ["Ghost"], "s": {}}, {"part": {}, "s": {}}):
+        since = w.console("/rebirth import " + plain_code(bad))
+        check(w.server.wait("cannot be read", since, 5), f"refused: {bad}")
+        check(w.config_path.read_text(encoding="utf8") == before, f"and nothing changed: {bad}")
+    since = w.console("/rebirth import " + plain_code({"p": "Ghost", "part": "settings", "s": {"Lives.Max": 3, "Messages.Ghost": "Nie"}}))
+    check(w.server.wait("Messages.Ghost: does not belong in this part", since, 5), "a message in the settings part is named")
+    saved = read_config(w)
+    check(saved["Lives"]["Max"] == 3 and saved["Messages"]["Ghost"] == "Witaj", f"settings used, the message kept: {saved['Lives']}, {saved['Messages']['Ghost']}")
+    since = w.console("/rebirth import " + plain_code({"part": "messages", "s": {"Lives.Max": 7, "Messages.Ghost": "Tak"}}))
+    check(w.server.wait("Lives.Max: does not belong in this part", since, 5), "a setting in a messages part is named")
+    saved = read_config(w)
+    check(saved["Lives"]["Max"] == 3 and saved["Messages"]["Ghost"] == "Tak", "the message used, the setting kept")
+    w.console('/rebirth config Messages.Ghost ""')
+    settings(w)
+
+
 def import_lists_what_changed(w):
     settings(w, **{"Lives.Max": 5, "Messages.Ghost": "Witaj"})
     code = node("const s=T.applyPreset('Ghost');s['Place.Radius']=40;process.stdout.write(T.encode('Ghost',s))")
@@ -309,6 +334,7 @@ GROUPS = [
         rights,
         custom_messages,
         import_lists_what_changed,
+        badly_shaped_codes_change_nothing,
     ]},
     {"name": "everysetting", "tests": [every_setting_through_every_way_in]},
     {"name": "brokenedit", "world": {'raw_config': '{ oops'}, "tests": [

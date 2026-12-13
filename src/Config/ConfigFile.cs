@@ -320,6 +320,14 @@ internal sealed class ConfigFile(string path, Action<string> warn, ConfigPreset?
             return null;
         }
 
+        // A code with fields of the wrong kind was not made by the configurator: it changes nothing, rather than taking an
+        // unreadable list of settings for an empty one and putting everything back to the preset.
+        if (json["part"] is not (null or JValue { Type: JTokenType.String }) || json["p"] is not (null or JValue { Type: JTokenType.String })
+            || json["s"] is not (null or JObject))
+        {
+            return null;
+        }
+
         part = (string?)json["part"] switch
         {
             null => CodePart.All,
@@ -350,9 +358,14 @@ internal sealed class ConfigFile(string path, Action<string> warn, ConfigPreset?
         var named = new List<string>();
         foreach (JProperty property in (json["s"] as JObject ?? []).Properties())
         {
-            if (!ConfigSchema.ByKey.TryGetValue(property.Name, out ConfigField? field) || (part == CodePart.Messages && !field.IsMessage))
+            if (!ConfigSchema.ByKey.TryGetValue(property.Name, out ConfigField? field))
             {
                 problems.Add(property.Name + ": unknown setting, skipped");
+            }
+            else if ((part == CodePart.Messages && !field.IsMessage) || (part == CodePart.Settings && field.IsMessage))
+            {
+                // A code of one part changes only what that part is for.
+                problems.Add(property.Name + ": does not belong in this part of the configuration, skipped");
             }
             else if (!field.FileOnly)
             {

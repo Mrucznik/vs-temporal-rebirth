@@ -89,6 +89,8 @@ public sealed class HelperModSystem : ModSystem
         Add("hurt", a => Hurt(Player(a), (int)a[1]), parsers.Word("player"), parsers.Int("damage"));
         Add("age", a => Age((string)a[0], (int)a[1]), parsers.Word("player"), parsers.Int("hours"));
         Add("checkreturns", _ => CheckReturns());
+        Add("corrupt", a => Corrupt((string)a[0], (string)a[1]), parsers.Word("savegame key"), parsers.Word("bytes to keep there"));
+        Add("savedata", a => SaveData((string)a[0]), parsers.Word("savegame key"));
         Add("claim", a => Claim(Player(a), (string)a[1], (int)a[2], (bool)a[3]), parsers.Word("player"), parsers.Word("group"), parsers.Int("size"), parsers.Bool("everyone may use"));
         Add("unclaim", _ => Unclaim());
         Add("access", a => Access(Player(a), (int)a[1]), parsers.Word("player"), parsers.Int("dx"));
@@ -682,6 +684,7 @@ public sealed class HelperModSystem : ModSystem
             {
                 name = (string)value.GetType().GetProperty("Name")!.GetValue(value)!,
                 phase = value.GetType().GetProperty("Phase")!.GetValue(value)!.ToString(),
+                online = (double)value.GetType().GetProperty("OnlineSeconds")!.GetValue(value)!,
             };
         }
 
@@ -838,6 +841,21 @@ public sealed class HelperModSystem : ModSystem
         died.SetValue(ghost, ((DateTime)died.GetValue(ghost)!).AddHours(-hours));
         return new { ok = true };
     }
+
+    /// <summary>
+    /// Puts <paramref name="text"/> under a key of the savegame on every save from now on, after Temporal Rebirth wrote
+    /// its own, so the world restarts with it as if the savegame had been damaged.
+    /// </summary>
+    private object Corrupt(string key, string text)
+    {
+        byte[] bytes = System.Text.Encoding.UTF8.GetBytes(text);
+        api.Event.GameWorldSave += () => api.WorldManager.SaveGame.StoreData(key, bytes);
+        api.WorldManager.SaveGame.StoreData(key, bytes);
+        return new { ok = true };
+    }
+
+    private object SaveData(string key) =>
+        new { text = api.WorldManager.SaveGame.GetData(key) is { } bytes ? System.Text.Encoding.UTF8.GetString(bytes) : null };
 
     private object CheckReturns()
     {

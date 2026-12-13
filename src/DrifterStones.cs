@@ -77,7 +77,7 @@ internal class DrifterStones(ICoreServerAPI api, Afterlife afterlife)
         {
             // The first stones go to a free slot of the hotbar; with none free, none until there is one.
             IInventory? hotbar = player.InventoryManager.GetHotbarInventory();
-            slot = hotbar == null ? null : Enumerable.Range(0, Math.Min(10, hotbar.Count)).Select(i => hotbar[i]).FirstOrDefault(s => s.Empty);
+            slot = hotbar == null ? null : Enumerable.Range(0, Math.Min(10, hotbar.Count)).Select(i => hotbar[i]).FirstOrDefault(s => s is { Empty: true });
             if (slot == null || Stone(lost, player.Entity) is not { } stone)
             {
                 return;
@@ -90,9 +90,9 @@ internal class DrifterStones(ICoreServerAPI api, Afterlife afterlife)
             return;
         }
 
-        if (slot.StackSize < Most && now - lastRefill.GetValueOrDefault(player.PlayerUID) >= RefillMs)
+        if (slot.Itemstack is { } stack && stack.StackSize < Most && now - lastRefill.GetValueOrDefault(player.PlayerUID) >= RefillMs)
         {
-            slot.Itemstack.StackSize++;
+            stack.StackSize++;
             slot.MarkDirty();
             lastRefill[player.PlayerUID] = now;
         }

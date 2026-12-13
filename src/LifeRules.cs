@@ -39,7 +39,10 @@ internal static class LifeRules
     /// </summary>
     internal static bool Disabled { get; set; }
 
-    internal static bool UnlimitedLives(IWorldAccessor world) => Disabled || WorldLives(world) < 0;
+    /// <summary>Set on loading a world whose players out of lives could not be read; see <see cref="Afterlife.Load"/>.</summary>
+    internal static bool SaveUnreadable { get; set; }
+
+    internal static bool UnlimitedLives(IWorldAccessor world) => Disabled || SaveUnreadable || WorldLives(world) < 0;
 
     internal static int GetExtraLives(IServerPlayer player) => player.GetModData(ExtraLivesKey, 0);
 

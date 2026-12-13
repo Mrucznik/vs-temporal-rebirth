@@ -105,7 +105,8 @@ public sealed class TemporalRebirthModSystem : ModSystem
         api.Event.SaveGameLoaded += afterlife.Load;
         api.Event.SaveGameLoaded += () => afterlife.PinOldEntries(config.Snapshot());
         api.Event.SaveGameLoaded += () => LifeRules.CurrentEpoch = Epochs.Advance(api);
-        api.Event.GameWorldSave += afterlife.Save;
+        api.Event.GameWorldSave += rebirth.OnWorldSave;
+        api.Event.PlayerDisconnect += rebirth.OnPlayerDisconnect;
         api.Event.PlayerNowPlaying += rebirth.OnPlayerNowPlaying;
         api.Event.PlayerDeath += rebirth.OnPlayerDeath;
         api.Event.PlayerRespawn += rebirth.OnPlayerRespawn;
@@ -205,8 +206,20 @@ public sealed class TemporalRebirthModSystem : ModSystem
     {
         if (sapi != null && Server is { } server)
         {
+            // The game disposes mods before its save on shutdown, so GameWorldSave never reaches us then: what changed since
+            // the last save (online time, a landing) goes into the savegame here.
+            try
+            {
+                server.Rebirth.OnWorldSave();
+            }
+            catch (Exception e)
+            {
+                sapi.Logger.ModError("Could not save on shutdown: {0}", e);
+            }
+
             sapi.Event.SaveGameLoaded -= server.Afterlife.Load;
-            sapi.Event.GameWorldSave -= server.Afterlife.Save;
+            sapi.Event.GameWorldSave -= server.Rebirth.OnWorldSave;
+            sapi.Event.PlayerDisconnect -= server.Rebirth.OnPlayerDisconnect;
             sapi.Event.PlayerNowPlaying -= server.Rebirth.OnPlayerNowPlaying;
             sapi.Event.PlayerDeath -= server.Rebirth.OnPlayerDeath;
             sapi.Event.PlayerRespawn -= server.Rebirth.OnPlayerRespawn;

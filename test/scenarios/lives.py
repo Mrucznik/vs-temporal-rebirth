@@ -1,7 +1,7 @@
 """Lives: what a death costs, what a gear gives, the limit, unlimited worlds, admin commands."""
 import time
 from harness import check
-from steps import consistent, ghost, read_config, settings, slow
+from steps import consistent, ghost, point, read_config, settings, slow
 
 
 def death_costs_a_life(w):
@@ -153,6 +153,29 @@ def lone_lives_per_gear_is_an_old_config(w):
     check(not w.log_has("unknown setting"), "nothing left to complain about")
 
 
+@slow(50)
+def unreadable_save_is_never_overwritten(w):
+    """A damaged savegame entry stays as it was through saves and restarts; without the list of players, lives are off."""
+    ala, = w.join("Uso")
+    ghost(w, ala)
+    ala.quit()
+    w.trt("corrupt temporalrebirth-ghosts {oops")
+    w.trt("corrupt temporalrebirth-points null")
+    w.restart()
+    check(w.log_has(r"Could not read temporalrebirth-ghosts .*Lives, ghosts, bans and rituals are OFF", 5), "the players' list is reported")
+    check(w.log_has(r"Could not read temporalrebirth-points .*lost at the restart"), "the marked places are reported")
+    check(w.trt("registry") == {}, "nobody is taken for out of lives")
+    ala, = w.join("Uso")
+    point(w, ala, "start")
+    w.console("/autosavenow")
+    time.sleep(4)
+    ala.quit()
+    w.restart()
+    check(w.trt("savedata temporalrebirth-ghosts")["text"] == "{oops", "the players' list kept byte for byte")
+    check(w.trt("savedata temporalrebirth-points")["text"] == "null", "the marked places kept byte for byte")
+    check(w.trt("savedata temporalrebirth-rituals")["text"] is not None, "what could be read is still saved")
+
+
 GROUPS = [
     {"name": "lives", "tests": [
         death_costs_a_life,
@@ -162,6 +185,7 @@ GROUPS = [
         lives_limit,
         old_choice_does_not_turn_gears_into_rituals,
     ]},
+    {"name": "unreadable", "tests": [unreadable_save_is_never_overwritten]},
     {"name": "oldgearlives", "world": {'config': {'RitualReviveAt': 'DeathSpot', 'RitualCooldownHours': 5, 'LivesPerGear': 3}}, "tests": [
         gears_give_configured_lives,
     ]},

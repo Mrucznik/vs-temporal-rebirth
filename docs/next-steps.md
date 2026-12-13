@@ -131,6 +131,11 @@ As of 2026-12-13, `main` has 1.0.1, released on GitHub and ModDB. mruserv still 
   file leaves out take its values. A file that exists is not rewritten, so single-player players of 1.0.0 keep Ghost. The
   web configurator and the mod's page still call Ghost the default. Checked by `test/scenes/single.py` (fresh world) and the
   `config` group (a server still starts from Ghost).
+- **1.0.2 (2026-12-13, not released yet)**: fixes from a review, checked and described in
+  `docs/review-1.0.2.md` (changelog draft `docs/release-1.0.2.md`). A savegame key the mod cannot read is never written
+  over in that session (an unreadable players' list switches lives off, `LifeRules.SaveUnreadable`); online time counts
+  from login to leave; badly shaped import codes change nothing; the game disposes mods before its save on shutdown, so
+  `Dispose` saves; no compiler warnings. Its P3 (fewer saves) was rejected: `StoreData` only fills memory.
 
 ## Decided by the user
 

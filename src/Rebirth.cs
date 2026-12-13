@@ -388,6 +388,23 @@ internal class Rebirth(ICoreServerAPI api, RebirthConfig config, Afterlife after
 
     // ---------- time ----------
 
+    /// <summary>The time since the last count is online time too.</summary>
+    public void OnPlayerDisconnect(IServerPlayer player) => afterlife.StopCount(player.PlayerUID);
+
+    /// <summary>Saves what the mod keeps, with the online time up to now.</summary>
+    public void OnWorldSave()
+    {
+        foreach (var (uid, lost) in afterlife.Players)
+        {
+            if (control.Online(uid) != null)
+            {
+                afterlife.CountOnline(uid, lost);
+            }
+        }
+
+        afterlife.Save();
+    }
+
     /// <summary>Called every few seconds.</summary>
     public void CheckReturns()
     {

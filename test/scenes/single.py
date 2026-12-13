@@ -6,7 +6,7 @@ process, as for a player without a server.
     TRT_GPU=1 test/scenes/single.py --display 7
 
 A fresh data folder next to the recording client's, with Temporal Rebirth and the test helper (server side, so it loads
-in the client's own server too). Steps: limited lives need a restart of the world; then DontStarve (the last death makes
+in the client's own server too). Steps: a fresh config starts from DontStarve; limited lives need a restart of the world; then DontStarve (the last death makes
 a ghost, which comes back alone at a rift, weaker) and Drifter (a drifter, back by itself when its time is over).
 Leaves screenshots in test/scenes/shots and the logs in the data folder.
 """
@@ -44,7 +44,9 @@ class Single:
             if key in settings.get("stringListSettings", {}):
                 settings["stringListSettings"][key] = ["Mods", str(DATA / "Mods")]
         (DATA / "clientsettings.json").write_text(json.dumps(settings, indent=2))
-        mod = max((CLIENT / "Mods").glob("temporalrebirth_*.zip"), key=lambda p: p.stat().st_mtime)
+        # The newest build: the recording client's, or a fresh one from dist/.
+        mod = max([*(CLIENT / "Mods").glob("temporalrebirth_*.zip"), *(REPO / "dist").glob("temporalrebirth_*.zip")],
+                  key=lambda p: p.stat().st_mtime)
         shutil.copy(mod, DATA / "Mods" / mod.name)
         shutil.copytree(REPO / "test/helper/bin/mod", DATA / "Mods/trt")
         log(f"data folder {DATA} with {mod.name} and the test helper")
@@ -151,6 +153,12 @@ class Single:
         first = self.state()
         log(f"first state: {first}")
         self.check("a fresh survival world has unlimited lives, so the mod waits", "DISABLED" not in self.server_log())
+        config = (DATA / "ModConfig/temporalrebirth.json").read_text()
+        starts = {k: re.search(rf'"{k}": ([^,\n]+)', config) for k in ("Duration", "Where", "HealthCost")}
+        starts = {k: m.group(1) if m else None for k, m in starts.items()}
+        self.check("single player starts from the DontStarve preset",
+                   starts == {"Duration": '"forever"', "Where": '"NearPlayer"', "HealthCost": "2"}
+                   and "written with the DontStarve preset" in self.server_log(), f"{starts}")
         self.say("/worldconfig playerlives 3")
         self.say("/autosavenow")
         time.sleep(5)

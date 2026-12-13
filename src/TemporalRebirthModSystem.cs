@@ -11,6 +11,7 @@ public sealed class TemporalRebirthModSystem : ModSystem
 {
     private const string HarmonyId = "temporalrebirth";
     private const string ConfigFileName = "temporalrebirth.json";
+    private const string SinglePlayerPreset = "DontStarve";
 
     // Harmony patches are static; these are all they can reach. One process runs both sides in singleplayer.
     internal static ServerParts? Server { get; private set; }
@@ -73,8 +74,17 @@ public sealed class TemporalRebirthModSystem : ModSystem
     public override void StartServerSide(ICoreServerAPI api)
     {
         sapi = api;
-        var file = new ConfigFile(Path.Combine(GamePaths.ModConfig, ConfigFileName), text => api.Logger.ModError("{0}", text));
+        // A single-player world (also one opened to LAN or the internet) has nobody to wait for: there the mod starts from
+        // DontStarve, where a ghost can come back alone at a rift. Only what the file does not say; a written file wins.
+        ConfigPreset? start = api.Server.IsDedicated ? null : ConfigSchema.FindPreset(SinglePlayerPreset);
+        var file = new ConfigFile(Path.Combine(GamePaths.ModConfig, ConfigFileName), text => api.Logger.ModError("{0}", text), start);
+        bool fresh = !File.Exists(file.FilePath);
         RebirthConfig config = file.Load();
+        if (fresh && start is not null)
+        {
+            api.Logger.ModNotification("Single-player world: {0} written with the {1} preset", ConfigFileName, start.Id);
+        }
+
         WarnAboutMissing(api, config);
 
         var afterlife = new Afterlife(api, config);

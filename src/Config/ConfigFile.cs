@@ -10,7 +10,7 @@ namespace TemporalRebirth;
 /// ModConfig/temporalrebirth.json. Rules: an admin's file is never overwritten when something in it could not be read,
 /// and every rewrite of an existing file leaves a .bak copy.
 /// </summary>
-internal sealed class ConfigFile(string path, Action<string> warn)
+internal sealed class ConfigFile(string path, Action<string> warn, ConfigPreset? start = null)
 {
     private static readonly string[] OldKeys =
     [
@@ -18,12 +18,21 @@ internal sealed class ConfigFile(string path, Action<string> warn)
         "RitualRiftRange", "RitualReviveAt", "RitualCooldownHours", "ReturnHealthPercent", "ReturnSatietyPercent",
     ];
 
+    public string FilePath => path;
+
     /// <summary>Where the previous file is kept.</summary>
     public string BackupName => Path.GetFileName(path) + ".bak";
 
+    /// <summary>
+    /// What the mod starts from where the file says nothing: the schema's defaults, or <c>start</c> over them
+    /// (DontStarve in a single-player world, see TemporalRebirthModSystem).
+    /// </summary>
+    public Dictionary<string, JToken> StartValues() =>
+        start is null ? ConfigSchema.Defaults() : ConfigSchema.Apply(start, ConfigSchema.Defaults());
+
     public RebirthConfig Load()
     {
-        var values = ConfigSchema.Defaults();
+        var values = StartValues();
         if (!File.Exists(path))
         {
             Write(values);

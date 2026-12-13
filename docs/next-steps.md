@@ -1,6 +1,6 @@
 # State and next steps
 
-As of 2026-12-08, `main` has 1.0.0, released on GitHub and ModDB. Previous release: 0.6.1.
+As of 2026-12-13, `main` has 1.0.1 (not released yet); 1.0.0 is released on GitHub and ModDB. Previous release: 0.6.1.
 
 ## Done
 
@@ -125,6 +125,12 @@ As of 2026-12-08, `main` has 1.0.0, released on GitHub and ModDB. Previous relea
   section), the rules of a player out of lives are put together by `Afterlife.Rules`, `Rebirth.Enter` split into steps, one log
   prefix (`ModLog`), scenarios grouped by mechanic with shared steps in `test/steps.py`.
 - **Tests**: 116 scenarios on a real server plus configurator tests. Last full run 116/116 in about 10 min.
+
+- **1.0.1 (2026-12-13): DontStarve in single player.** A world that is not a dedicated server (`IServerAPI.IsDedicated`
+  false, also one opened to LAN) starts from the DontStarve preset: a new config file is written with it, and settings a
+  file leaves out take its values. A file that exists is not rewritten, so single-player players of 1.0.0 keep Ghost. The
+  web configurator and the mod's page still call Ghost the default. Checked by `test/scenes/single.py` (fresh world) and the
+  `config` group (a server still starts from Ghost).
 
 ## Decided by the user
 

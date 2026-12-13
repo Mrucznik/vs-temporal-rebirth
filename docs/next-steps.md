@@ -1,6 +1,6 @@
 # State and next steps
 
-As of 2026-12-13, `main` has 1.0.1 (not released yet); 1.0.0 is released on GitHub and ModDB. Previous release: 0.6.1.
+As of 2026-12-13, `main` has 1.0.1, released on GitHub and ModDB. mruserv still runs 0.6.1. Previous release: 0.6.1.
 
 ## Done
 

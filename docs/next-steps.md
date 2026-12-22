@@ -136,6 +136,10 @@ As of 2026-12-13, `main` has 1.0.2, released on GitHub and ModDB. mruserv still 
   over in that session (an unreadable players' list switches lives off, `LifeRules.SaveUnreadable`); online time counts
   from login to leave; badly shaped import codes change nothing; the game disposes mods before its save on shutdown, so
   `Dispose` saves; no compiler warnings. Its P3 (fewer saves) was rejected: `StoreData` only fills memory.
+- **Game 1.22.8 (2026-12-22)**: a security release; the released 1.0.2 zip works on it unchanged, so there is no new mod version.
+  The game classes the mod patches decompile the same as in 1.22.7, the network version is still 1.22.6, the mod builds
+  without warnings, and the full run passes on a 1.22.8 server (`VINTAGE_STORY=~/.cache/vs-versions/1.22.8/vintagestory`,
+  `TRT_WORK=~/.cache/temporalrebirth-test-1.22.8`). Not seen on a 1.22.8 client.
 
 ## Decided by the user
 

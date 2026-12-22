@@ -44,7 +44,7 @@ folder. Everything needed that is not in the repository:
 | what | where the tests look for it | how to get it |
 |---|---|---|
 | .NET 10 SDK | `~/.dotnet/dotnet`, or the path in `DOTNET` | `curl -sSL https://dot.net/v1/dotnet-install.sh \| bash -s -- --channel 10.0` |
-| Vintage Story 1.22.7 | `~/Games/VintageStory`, the Flatpak install, or the folder in `VINTAGE_STORY` | the game's own download, or `flatpak install at.vintagestory.VintageStory`; no login is needed for these tests |
+| Vintage Story 1.22.8 | `~/Games/VintageStory`, the Flatpak install, or the folder in `VINTAGE_STORY` | the game's own download, or `flatpak install at.vintagestory.VintageStory`; no login is needed for these tests |
 | Python 3 | `python3` | used with 3.14, standard library only |
 | Node | `node` | used with 22; the configurator tests and some of `config.py` need it, `ui.mjs` needs at least 22 |
 | Chrome | `google-chrome` | only for `configurator/ui.mjs` and `shaders/preview.py` |

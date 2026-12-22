@@ -180,7 +180,7 @@
 
     install: {
       title: "Installation",
-      lead: "Needs Vintage Story 1.22 (1.22.0 to 1.22.7). Three steps:",
+      lead: "Needs Vintage Story 1.22 (1.22.0 to 1.22.8). Three steps:",
       list: [
         { name: "1. Install", text: 'On the <a href="https://mods.vintagestory.at/show/mod/73648" target="_blank" rel="noopener">mod\'s ModDB page</a> click <b>1-click install</b> or download the file into the <b>Mods</b> folder. On a server, upload it to the server\'s <b>Mods</b> folder: players get the mod on their own when they join.' },
         { name: "2. Limit lives", text: "The mod works only in a world with limited lives. Set them when creating the world, or type <code>/worldconfig playerlives 3</code> and restart the world." },

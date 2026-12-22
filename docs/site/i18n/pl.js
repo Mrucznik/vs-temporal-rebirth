@@ -188,7 +188,7 @@
 
     install: {
       title: "Instalacja",
-      lead: "Wymaga Vintage Story 1.22 (od 1.22.0 do 1.22.7). Trzy kroki:",
+      lead: "Wymaga Vintage Story 1.22 (od 1.22.0 do 1.22.8). Trzy kroki:",
       list: [
         { name: "1. Zainstaluj", text: 'Na <a href="https://mods.vintagestory.at/show/mod/73648" target="_blank" rel="noopener">stronie moda w ModDB</a> kliknij <b>1-click install</b> albo pobierz plik do folderu <b>Mods</b>. Na serwerze wystarczy wgrać go do folderu <b>Mods</b> serwera: gracze dostaną mod sami przy wejściu.' },
         { name: "2. Włącz limit żyć", text: "Mod działa tylko w świecie z ograniczoną liczbą żyć. Ustaw ją przy tworzeniu świata albo wpisz <code>/worldconfig playerlives 3</code> i uruchom świat ponownie." },

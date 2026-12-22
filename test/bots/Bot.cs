@@ -10,7 +10,7 @@ namespace TemporalRebirth.Bots;
 /// </summary>
 internal sealed class Bot(string name)
 {
-    // Packet ids, see ClientPackets / ClientSystemStartup / GeneralPacketHandler in VintagestoryLib 1.22.7.
+    // Packet ids, see ClientPackets / ClientSystemStartup / GeneralPacketHandler in VintagestoryLib 1.22.8.
     private const int Identify = 1, PingReply = 2, Chat = 4, RequestJoin = 11, SpecialKey = 12, Leave = 14, ClientLoaded = 26, PlayerReady = 29;
 
     private TcpClient? tcp;
@@ -31,10 +31,10 @@ internal sealed class Bot(string name)
             {
                 Playername = name,
                 PlayerUID = Uid,
-                MdProtocolVersion = "1.22.7",
+                MdProtocolVersion = "1.22.8",
                 ViewDistance = 32,
                 NetworkVersion = "1.22.6",
-                ShortGameVersion = "1.22.7",
+                ShortGameVersion = "1.22.8",
             },
         });
     }
